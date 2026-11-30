@@ -6,7 +6,8 @@
     "economy": "balance/economy.json",
     "enemy": "balance/enemy.json",
     "modifiers": "balance/modifiers.json",
-    "modes": "balance/modes.json"
+    "modes": "balance/modes.json",
+    "behavior": "balance/behavior.json"
   },
   "MODES": "modes/definitions.json",
   "TYPES": "towers/definitions.json",

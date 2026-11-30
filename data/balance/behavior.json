@@ -1,0 +1,85 @@
+{
+  "enemy": {
+    "officerAura": {
+      "multiplier": 1.35,
+      "columnRadius": 1,
+      "rowRadius": 1.6
+    },
+    "leaper": {
+      "jumpTriggerDistance": 0.85,
+      "landingOffset": 0.15
+    },
+    "mine": {
+      "triggerDistance": 0.6,
+      "damage": 10,
+      "detonationRadiusSquared": 1.6
+    },
+    "sapper": {
+      "triggerDistance": 0.85,
+      "wallDamage": 30,
+      "unitDamage": 12,
+      "hitDuration": 0.2,
+      "particleCount": 12,
+      "wallBreakParticles": 10
+    },
+    "attack": {
+      "triggerDistance": 0.85,
+      "breachOffset": 0.2
+    },
+    "medic": {
+      "columnRadius": 1,
+      "rowRadius": 1.6,
+      "particleLife": 0.4,
+      "particleSize": 0.07
+    }
+  },
+  "tower": {
+    "depot": {
+      "payoutInterval": 3,
+      "adjacentOffsets": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    "sand": {
+      "thornsColumnRadius": 1.1,
+      "thornsRowRadius": 1.1
+    },
+    "burst": {
+      "shotInterval": 0.07,
+      "endCooldownMultiplier": 1.2
+    },
+    "freeReloadCooldown": 0.15,
+    "tesla": {
+      "baseJumps": 3,
+      "damageFalloffPerJump": 0.15,
+      "searchDistanceSquared": 2.6
+    }
+  },
+  "projectile": {
+    "travelTime": 0.7,
+    "splashRadiusSquaredMultiplier": 1.6
+  },
+  "airstrike": {
+    "directDamage": 20,
+    "splashDamage": 9,
+    "columnRadius": 1,
+    "rowRadius": 0.8,
+    "delayPerRowMs": 55,
+    "rowsBeyondField": 1
+  }
+}

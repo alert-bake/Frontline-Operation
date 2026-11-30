@@ -34,3 +34,5 @@ for(const section of ['upgradeEffects','upgradeStats'])assert.ok(data.UI_TEXT.wi
 
 const spawnRules=data.BALANCE.waves.spawnRules;
 for(const key of ['scout','sapper','armor','officer','humanWave','tank','swarm','medic','shield','brute','ghost','regen','commando','leaper','insul','swarmRush','medicCorps'])assert.ok(spawnRules[key],'Missing wave spawn rule: '+key);
+
+assert.ok(data.BALANCE.behavior?.enemy&&data.BALANCE.behavior?.tower&&data.BALANCE.behavior?.projectile&&data.BALANCE.behavior?.airstrike,'Missing simulation behavior data');
