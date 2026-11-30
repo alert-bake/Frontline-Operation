@@ -1,0 +1,305 @@
+{
+  "rifle": [
+    [
+      "Crit Rounds",
+      {
+        "crit": 0.2
+      }
+    ],
+    [
+      "Twin Shot",
+      {
+        "multi": 1
+      }
+    ],
+    [
+      "Executioner",
+      {
+        "exec": 0.25
+      }
+    ],
+    [
+      "Bounty Hunter",
+      {
+        "bounty": 5,
+        "crit": 0.3
+      }
+    ]
+  ],
+  "mg": [
+    [
+      "Suppress",
+      {
+        "slow": 0.6
+      }
+    ],
+    [
+      "Wide Spray",
+      {
+        "multi": 1
+      }
+    ],
+    [
+      "Shock Rounds",
+      {
+        "slow": 1.2,
+        "dmg": 1.2
+      }
+    ],
+    [
+      "Lockdown",
+      {
+        "multi": 2,
+        "slow": 2
+      }
+    ]
+  ],
+  "arty": [
+    [
+      "Wide Blast",
+      {
+        "sp": 1.3
+      }
+    ],
+    [
+      "Stun Shells",
+      {
+        "slow": 1.5
+      }
+    ],
+    [
+      "Firestorm",
+      {
+        "burn": 0.4,
+        "sp": 1.5
+      }
+    ],
+    [
+      "Scorched Earth",
+      {
+        "burn": 0.8,
+        "sp": 1.8
+      }
+    ]
+  ],
+  "sniper": [
+    [
+      "Crosshair",
+      {
+        "crit": 0.3
+      }
+    ],
+    [
+      "Long Scope",
+      {
+        "rng": 2
+      }
+    ],
+    [
+      "Headhunter",
+      {
+        "exec": 0.35
+      }
+    ],
+    [
+      "Bounty Contract",
+      {
+        "bounty": 10,
+        "exec": 0.45
+      }
+    ]
+  ],
+  "flame": [
+    [
+      "Smolder",
+      {
+        "burn": 0.5
+      }
+    ],
+    [
+      "Choking Smoke",
+      {
+        "slow": 0.8
+      }
+    ],
+    [
+      "Fuel Tank",
+      {
+        "rng": 0.8,
+        "burn": 1
+      }
+    ],
+    [
+      "Wildfire",
+      {
+        "burn": 1.6,
+        "rate": 1.4
+      }
+    ]
+  ],
+  "tesla": [
+    [
+      "Arc Split",
+      {
+        "chain": 2
+      }
+    ],
+    [
+      "Stun Coil",
+      {
+        "slow": 0.7
+      }
+    ],
+    [
+      "Storm Cloud",
+      {
+        "chain": 4,
+        "rng": 0.8
+      }
+    ],
+    [
+      "Thor",
+      {
+        "chain": 6,
+        "slow": 1.2,
+        "dmg": 1.3
+      }
+    ]
+  ],
+  "cannon": [
+    [
+      "Hot Shot",
+      {
+        "burn": 0.3
+      }
+    ],
+    [
+      "Concussion",
+      {
+        "slow": 1
+      }
+    ],
+    [
+      "Execution Shell",
+      {
+        "exec": 0.2
+      }
+    ],
+    [
+      "Siege Master",
+      {
+        "burn": 0.7,
+        "exec": 0.3,
+        "multi": 1
+      }
+    ]
+  ],
+  "ion": [
+    [
+      "Weaken",
+      {
+        "vuln": 0.15
+      }
+    ],
+    [
+      "Deep Weaken",
+      {
+        "vuln": 0.3
+      }
+    ],
+    [
+      "Entropy",
+      {
+        "vuln": 0.45,
+        "rng": 0.8
+      }
+    ],
+    [
+      "Void",
+      {
+        "vuln": 0.7,
+        "bounty": 2
+      }
+    ]
+  ],
+  "mortar": [
+    [
+      "Smoke Shells",
+      {
+        "slow": 0.8
+      }
+    ],
+    [
+      "Incendiary",
+      {
+        "burn": 0.4
+      }
+    ],
+    [
+      "Wide Barrage",
+      {
+        "sp": 1.5
+      }
+    ],
+    [
+      "Hellfire",
+      {
+        "burn": 1,
+        "sp": 1.7,
+        "rate": 1.3
+      }
+    ]
+  ],
+  "sand": [
+    [
+      "Mend",
+      {
+        "reg": 0.4
+      }
+    ],
+    [
+      "Self Repair",
+      {
+        "reg": 1
+      }
+    ],
+    [
+      "Fortify",
+      {
+        "reg": 2
+      }
+    ],
+    [
+      "Phoenix Wall",
+      {
+        "reg": 4
+      }
+    ]
+  ],
+  "depot": [
+    [
+      "Interest",
+      {
+        "int": 0.01
+      }
+    ],
+    [
+      "Compound",
+      {
+        "int": 0.02
+      }
+    ],
+    [
+      "Venture Fund",
+      {
+        "int": 0.035
+      }
+    ],
+    [
+      "Wall Street",
+      {
+        "int": 0.05
+      }
+    ]
+  ]
+}

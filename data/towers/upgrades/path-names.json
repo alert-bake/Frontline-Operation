@@ -1,0 +1,57 @@
+{
+  "rifle": [
+    "Marksman",
+    "Full Auto",
+    "Bounty"
+  ],
+  "mg": [
+    "Armor Belt",
+    "Suppressor",
+    "Shock"
+  ],
+  "arty": [
+    "Cluster",
+    "Rocket Pods",
+    "Firestorm"
+  ],
+  "sniper": [
+    "Anti-Materiel",
+    "Ghost",
+    "Contract"
+  ],
+  "flame": [
+    "Napalm",
+    "Pressure Jets",
+    "Wildfire"
+  ],
+  "tesla": [
+    "Overload",
+    "Stun Coil",
+    "Storm"
+  ],
+  "cannon": [
+    "Siege",
+    "Gatling",
+    "Executioner"
+  ],
+  "ion": [
+    "Disruptor",
+    "Cryo Field",
+    "Entropy"
+  ],
+  "mortar": [
+    "Incendiary",
+    "Salvo",
+    "Hellfire"
+  ],
+  "sand": [
+    "Bunker",
+    "Spikes",
+    "Phoenix"
+  ],
+  "depot": [
+    "Treasury",
+    "Field Medic",
+    "Bank"
+  ]
+}

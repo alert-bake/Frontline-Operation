@@ -1,0 +1,78 @@
+{
+  "rifle": {
+    "cost": 20,
+    "hp": 6,
+    "range": 3.3,
+    "rate": 0.55,
+    "dmg": 1
+  },
+  "sand": {
+    "cost": 10,
+    "hp": 22
+  },
+  "arty": {
+    "cost": 50,
+    "hp": 4,
+    "range": 7,
+    "rate": 2.2,
+    "dmg": 3.2,
+    "splash": 0.95
+  },
+  "mg": {
+    "cost": 35,
+    "hp": 7,
+    "range": 2.4,
+    "rate": 0.13,
+    "dmg": 0.45
+  },
+  "mine": {
+    "cost": 15,
+    "hp": 1
+  },
+  "depot": {
+    "cost": 30,
+    "hp": 10
+  },
+  "sniper": {
+    "cost": 60,
+    "hp": 4,
+    "range": 9,
+    "rate": 2.4,
+    "dmg": 9
+  },
+  "flame": {
+    "cost": 45,
+    "hp": 8,
+    "range": 1.8,
+    "rate": 0.12,
+    "dmg": 0.5
+  },
+  "tesla": {
+    "cost": 70,
+    "hp": 5,
+    "range": 3.2,
+    "rate": 1.3,
+    "dmg": 2
+  },
+  "cannon": {
+    "cost": 40,
+    "hp": 8,
+    "range": 3.8,
+    "rate": 0.9,
+    "dmg": 2.5
+  },
+  "ion": {
+    "cost": 75,
+    "hp": 5,
+    "range": 2.8,
+    "rate": 0.8,
+    "dmg": 0.8
+  },
+  "mortar": {
+    "cost": 55,
+    "hp": 4,
+    "range": 6,
+    "rate": 1.8,
+    "dmg": 2
+  }
+}

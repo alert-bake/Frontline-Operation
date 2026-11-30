@@ -1,0 +1,15 @@
+{
+  "rifle": "Reliable all-rounder.",
+  "sand": "Cheap wall. Stalls enemies; tanks crush it.",
+  "arty": "Long-range splash shells.",
+  "mg": "Short range, very fast fire.",
+  "mine": "One-shot blast when stepped on.",
+  "depot": "THE best tower in the game. Earns supply, heals neighbours.",
+  "sniper": "Huge damage, targets the toughest enemy in range.",
+  "flame": "Burns every enemy in short range.",
+  "tesla": "Lightning chains between enemies, ignores armor.",
+  "cannon": "Balanced mid-range gun. Full damage vs armor.",
+  "ion": "Pulses everything in range and slows it 50%. Ignores armor.",
+  "mortar": "Cheap long-range splash. Great vs clumps.",
+  "air": "Airstrike: clears a lane. Charges from kills."
+}

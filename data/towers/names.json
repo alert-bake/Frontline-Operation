@@ -1,0 +1,13 @@
+{
+  "sniper": "SNIPER",
+  "flame": "FLAMETHROWER",
+  "tesla": "TESLA COIL",
+  "mg": "MACHINE GUN",
+  "arty": "ARTILLERY",
+  "mine": "MINEFIELD",
+  "air": "AIRSTRIKE",
+  "depot": "SUPPLY DEPOT",
+  "cannon": "CANNON",
+  "ion": "ION CANNON",
+  "mortar": "MORTAR"
+}
