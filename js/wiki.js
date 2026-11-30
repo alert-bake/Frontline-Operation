@@ -32,7 +32,7 @@ function statLine(t,p,n){const X=WT.upgradeStats,hp=fmt(X.hp,{percent:Math.round
  return (s?s+' ':'')+hp;
 }
 const FDS=WT.upgradeEffects;
-function fdesc(f){return Object.keys(f).filter(k=>FDS[k]).map(k=>fmt(FDS[k],{value:f[k],percent:Math.round(f[k]*100)})).join('; ');}
+function fdesc(f){return Object.keys(f).filter(k=>FDS[k]).map(k=>fmt(FDS[k],{value:f[k],percent:Math.round(f[k]*100),percent1:(f[k]*100).toFixed(1)})).join('; ');}
 function pathTable(t,p){const T=TYPES[t],nm=PTN[t][p];let r='<div class="sh">Path '+'ABC'[p]+' — '+nm+'</div><table class="wk"><tr><th>Tier</th><th>Name</th><th>Cost</th><th>Effect</th></tr>';let prev={};for(let i=0;i<4;i++){let f={};if(p===2)f=PCT[t][i][1];else if(SXP[t]&&i>=2){f=Object.assign({},SXP[t][p?'B':'A'][i-2]);}
  const cost=Math.max(BALANCE.combat.upgradeCostMinimum,Math.round(T.cost*BALANCE.combat.upgradeCostMultiplier*(i+1)));let d=p===2?'Special: '+fdesc(f)+(i?' (replaces earlier values where higher).':'.'):statLine(t,p,i+1);if(p<2&&i>=2){const x=fdesc(f);if(x)d+=' <b>Special:</b> '+x+'.';}else if(p<2)d=d;if(p===2)d+=' '+statLine(t,2,i+1);r+='<tr><td>'+(i+1)+'</td><td>'+UP[t][p][i]+'</td><td>⛁'+cost+'</td><td>'+d+'</td></tr>';}return r+'</table>';}
 function towerPage(t){const T=TYPES[t],tw=TW[t];let r='<table class="ib"><caption>'+tname(t)+'</caption><tr><td colspan="2">'+wimg(t,0)+'</td></tr>'+row('Type',t==='air'?'Ability':'Tower');
