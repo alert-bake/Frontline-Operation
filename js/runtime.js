@@ -14,7 +14,7 @@ cv.addEventListener('pointerdown',e=>{e.preventDefault();const p=cellAt(e);if(SB
 cv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const p=cellAt(e);if(p.c>=0&&p.c<COLS&&p.r>=0&&p.r<ROWS)S.cur=p;},{passive:false});
 cv.addEventListener('pointerup',e=>e.preventDefault(),{passive:false});cv.addEventListener('pointercancel',e=>e.preventDefault(),{passive:false});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
-const keys={},GAME=['Space','Enter','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyA','KeyS','KeyD','KeyH','Digit8','Digit9','Digit0','Digit1','Digit2','Digit3','Digit4','Digit5','Digit6','Digit7','Digit8','Digit9','Digit0'];
+const keys={},GAME=['Space','Enter','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyA','KeyS','KeyD','KeyH','Digit1','Digit2','Digit3','Digit4','Digit5','Digit6','Digit7','Digit8','Digit9','Digit0'];
 addEventListener('keydown',e=>{if(e.metaKey||e.altKey||e.ctrlKey||e.target.tagName==='INPUT')return;if(GAME.includes(e.code))e.preventDefault();setUI(false);initAudio();if(inMenu){if(e.code==='Enter'&&$('wiki').style.display!=='block'&&$('menu').firstChild&&$('menu').querySelector('[data-a="play"]'))menuView('play');return;}keys[e.code]=1;if(e.repeat&&!e.code.startsWith('Arrow'))return;
  const cu=S.cur,m={ArrowUp:[0,-1],KeyW:[0,-1],ArrowDown:[0,1],KeyS:[0,1],ArrowLeft:[-1,0],KeyA:[-1,0],ArrowRight:[1,0],KeyD:[1,0]}[e.code];
  if(m){cu.c=Math.max(0,Math.min(COLS-1,cu.c+m[0]));cu.r=Math.max(0,Math.min(ROWS-1,cu.r+m[1]));}
