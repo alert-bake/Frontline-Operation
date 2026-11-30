@@ -39,7 +39,7 @@
   [
     "SWARM RUSH",
     "From wave 4",
-    "70% of the wave becomes Swarm, spawning in triples.",
+    "About 70% of spawn slots become Swarm. Swarm units can arrive in groups of three on alternating slots.",
     [
       "swarm"
     ],
