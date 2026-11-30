@@ -8,7 +8,7 @@
   "compact": {
     "name": "Compact",
     "cols": 5,
-    "desc": "Base gameplay but with less rows.",
+    "desc": "The same rules on a narrower five-lane battlefield.",
     "col": "#7cf0a0"
   },
   "dark": {
