@@ -29,3 +29,5 @@ for(const e of wiki.waveModifiers)assert.ok(Array.isArray(e)&&e.length===5,'Inva
 console.log('Game data tree valid: '+Object.keys(data.TYPES).length+' towers, '+Object.keys(data.ETYPES).length+' enemies, '+Object.keys(data.MODES).length+' modes, '+wiki.waveModifiers.length+' modifiers.');
 
 for(const section of ['menu','sandbox','graphics'])assert.ok(data.UI_TEXT[section]&&typeof data.UI_TEXT[section]==='object','Missing UI text section: '+section);
+
+for(const section of ['upgradeEffects','upgradeStats'])assert.ok(data.UI_TEXT.wiki?.[section]&&typeof data.UI_TEXT.wiki[section]==='object','Missing wiki text section: '+section);

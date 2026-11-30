@@ -21,7 +21,7 @@ Enable GitHub Pages with **GitHub Actions** as the build and deployment source i
 - `data/modes/` — mode definitions.
 - `data/waves/` — wave modifier definitions.
 - `data/progression/` — rank/progression data.
-- `data/ui/` — shared UI palette.
+- `data/ui/` — shared UI palette and interface text, including menu, sandbox and upgrade descriptions.
 - `data/wiki/` — individual strategy, mode, guide and update content files.
 - `js/data.js` — runtime derivations and shared game state constants.
 - `js/engine.js` — canvas setup, shared state, audio and responsive layout.

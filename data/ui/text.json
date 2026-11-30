@@ -47,5 +47,42 @@
     "low": "LOW",
     "medium": "MEDIUM",
     "high": "HIGH"
+  },
+  "wiki": {
+    "upgradeEffects": {
+      "crit": "{percent}% chance to deal triple damage",
+      "multi": "hits {value} extra enemy(ies) in range each shot",
+      "exec": "instantly kills non-Juggernauts below {percent}% HP",
+      "slow": "slows hit enemies for {value}s",
+      "burn": "ignites for 3s, burning {percent}% of the hit damage every second",
+      "bounty": "+⛁{value} per kill",
+      "sp": "splash radius x{value}",
+      "rng": "+{value} range",
+      "rate": "fire rate x{value}",
+      "dmg": "damage x{value}",
+      "chain": "+{value} extra chain jumps",
+      "vuln": "enemies take +{percent}% damage from everything",
+      "reg": "heals itself {value} HP/s",
+      "int": "earns {percent}% of banked supply on each payout (max ⛁12)",
+      "pierce": "shots pass through up to {value} more enemies in the lane (70% damage)",
+      "burst": "fires {value}-round bursts (full auto)",
+      "salvo": "launches {value} extra shells at random enemies (70% damage)",
+      "cluster": "splits into {value} bomblets (45% damage) around the target",
+      "push": "knocks enemies back {value} tiles per tick",
+      "thorns": "deals {value} damage/s to adjacent enemies",
+      "free": "{percent}% chance to reload instantly",
+      "slowb": "slow lasts {value}s"
+    },
+    "upgradeStats": {
+      "hp": "+{percent}% max HP per tier.",
+      "wall": "Wall durability only.",
+      "depotPayout": "+{value} supply per payout (now +{tier}).",
+      "damage": "+{percent}% damage per tier (now +{total}%).",
+      "armorBreak": " Bullets stop being reduced by armor.",
+      "finalDamage": " Final tier gives an extra x{value} damage.",
+      "depotHeal": "Heals neighbours +{value} HP more per pulse (now +{total}).",
+      "fireRange": "+{percent}% fire rate and +{range} range per tier (now +{totalPercent}% / +{totalRange}).",
+      "ionSlow": " Slow lasts +{value}s longer per tier."
+    }
   }
 }
