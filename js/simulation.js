@@ -4,9 +4,8 @@ function update(dt){
  if(bannerT>0&&(bannerT-=dt)<=0)hideBanner();
  if(stop>0){stop-=dt;return;}
  S.time+=dt;shake=Math.max(0,shake-dt*40);flash=Math.max(0,flash-dt*2);
- for(const f of fx){f.life-=dt;f.x+=f.vx*CS*dt;f.y+=f.vy*CS*dt;if(f.kind!==1){f.vx*=.92;f.vy*=.92;}}
- for(let i=fx.length-1;i>=0;i--)if(fx[i].life<=0)fx.splice(i,1);
- for(const t of texts){t.life-=dt;t.y-=dt*CS*.8;}for(let i=texts.length-1;i>=0;i--)if(texts[i].life<=0)texts.splice(i,1);
+ let fw=0;for(let i=0;i<fx.length;i++){const f=fx[i];f.life-=dt;f.x+=f.vx*CS*dt;f.y+=f.vy*CS*dt;if(f.kind!==1){f.vx*=.92;f.vy*=.92;}if(f.life>0)fx[fw++]=f;}fx.length=fw;
+ let tw=0;for(let i=0;i<texts.length;i++){const t=texts[i];t.life-=dt;t.y-=dt*CS*.8;if(t.life>0)texts[tw++]=t;}texts.length=tw;
  if(S.over){S.over-=dt;if(S.over<=0){reset();}return;}
  S.supply+=dt*BALANCE.economy.passiveSupplyPerSecondPerOpenRow*(ROWS-S.frontier);
  
@@ -38,9 +37,9 @@ if(u.t==='sand'&&pcx(u).thorns){const th=pcx(u).thorns*dt;for(const e of S.enemi
    for(let k=0;k<(px_.salvo|0);k++){const o=S.enemies[(Math.random()*S.enemies.length)|0];if(o&&o.hp>0&&o.y>-.3&&(o.c-c)**2+(o.y-r)**2<=rg*rg)S.shells.push({x0:cx_(c),y0:cy_(r),c:o.c,y:o.y+o.spd*.7,t:-.08*(k+1),dmg:dmg*.7,u});}
    for(let k=0;k<(px_.cluster|0);k++)S.shells.push({x0:cx_(c),y0:cy_(r),c:tg.c+(Math.random()-.5)*2.4,y:ty+(Math.random()-.5)*2.4,t:-.05*(k+1),dmg:dmg*.45,u});}}
  for(const e of S.enemies)if(e.burn>0){e.burn-=dt;hurt(e,e.bd*dt);}if(SB.on){S.breakT=99;if(SB.inf)S.supply=99999;}if(SB.on!==SB.shown){SB.shown=SB.on;sbxRender();}
- for(const s of S.shells){s.t+=dt/BALANCE.behavior.projectile.travelTime;if(s.t>=1){const x=cx_(s.c),y=cy_(s.y);boom(x,y,14,false);shake=Math.max(shake,4);noise(.3,.3,800);
-  const sm=(s.u&&pcx(s.u).sp)||1;for(const e of S.enemies){const dx=e.c-s.c,dy=e.y-s.y;if(dx*dx+dy*dy<TYPES.arty.splash*TYPES.arty.splash*BALANCE.behavior.projectile.splashRadiusSquaredMultiplier*sm*sm)hurt(e,s.dmg,s.u);}}}
- S.shells=S.shells.filter(s=>s.t<1);S.enemies=S.enemies.filter(e=>e.hp>0);
+ let sw=0;for(let i=0;i<S.shells.length;i++){const s=S.shells[i];s.t+=dt/BALANCE.behavior.projectile.travelTime;if(s.t>=1){const x=cx_(s.c),y=cy_(s.y);boom(x,y,14,false);shake=Math.max(shake,4);noise(.3,.3,800);
+  const sm=(s.u&&pcx(s.u).sp)||1;for(const e of S.enemies){const dx=e.c-s.c,dy=e.y-s.y;if(dx*dx+dy*dy<TYPES.arty.splash*TYPES.arty.splash*BALANCE.behavior.projectile.splashRadiusSquaredMultiplier*sm*sm)hurt(e,s.dmg,s.u);}}else S.shells[sw++]=s;}S.shells.length=sw;
+ let ew=0;for(let i=0;i<S.enemies.length;i++){const e=S.enemies[i];if(e.hp>0)S.enemies[ew++]=e;}S.enemies.length=ew;
  updUI(true);
 }
 function detonate(c,r,dmg){S.cells[r][c]=null;const x=cx_(c),y=cy_(r);boom(x,y,18,true);shake=Math.max(shake,9);noise(.4,.4,600);tone(70,.3,'sawtooth',.15,.5);
@@ -48,9 +47,10 @@ function detonate(c,r,dmg){S.cells[r][c]=null;const x=cx_(c),y=cy_(r);boom(x,y,1
 function bot(dt){S.botT-=dt;if(S.botT>0)return;S.botT=.8+Math.random();const opts=['rifle','rifle','sand'];if(unlocked('mg'))opts.push('mg');if(unlocked('arty')&&S.supply>60)opts.push('arty');S.sel=opts[Math.floor(Math.random()*opts.length)];
  const r=S.sel==='arty'?ROWS-1-Math.floor(Math.random()*2):S.frontier+Math.floor(Math.random()*Math.min(3,ROWS-S.frontier));const c=Math.floor(Math.random()*COLS);
  if(S.supply>=TYPES[S.sel].cost&&!S.cells[r][c])place(c,r);S.cur={c,r};}
+const towerButtons=[...document.querySelectorAll('.btn')];
 let uiCache='';
 function updUI(light){const s=Math.floor(S.supply)+'|'+S.hq+'|'+S.wave+'|'+S.sel+'|'+(S.strike*20|0)+S.mod;if(light&&s===uiCache)return;uiCache=s;
  $('sup').textContent='⛁ '+Math.floor(S.supply);$('wv').textContent='WAVE '+Math.max(1,S.wave);$('hq').textContent='HQ ♥'+S.hq;
  $('sub').textContent=RANKS[Math.min(9,Math.floor(best/2))]+(best?' · BEST '+best:'')+' · RANK '+Math.min(10,Math.max(1,Math.floor(S.wave/2)+1))+(S.mod?' · '+S.mod:'');
- document.querySelectorAll('.btn').forEach(b=>{const t=b.dataset.t;b.classList.toggle('sel',S.sel===t);b.classList.toggle('lock',false);b.classList.toggle('poor',t!=='air'&&S.supply<TYPES[t].cost);if(t==='air')b.querySelector('i').style.width=(S.strike*100)+'%';});}
+ towerButtons.forEach(b=>{const t=b.dataset.t;b.classList.toggle('sel',S.sel===t);b.classList.toggle('lock',false);b.classList.toggle('poor',t!=='air'&&S.supply<TYPES[t].cost);if(t==='air')b.querySelector('i').style.width=(S.strike*100)+'%';});}
 function select(t){S.sel=t;tone(700,.05,'square',.06);updUI();}
