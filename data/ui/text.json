@@ -68,9 +68,9 @@
       "burst": "fires {value}-round bursts (full auto)",
       "salvo": "launches {value} extra shells at random enemies (70% damage)",
       "cluster": "splits into {value} bomblets (45% damage) around the target",
-      "push": "knocks enemies back {value} tiles per tick",
+      "push": "knocks enemies back {value} tiles per hit",
       "thorns": "deals {value} damage/s to adjacent enemies",
-      "free": "{percent}% chance to reload instantly",
+      "free": "{percent}% chance to shorten the reload to 0.15s",
       "slowb": "slow lasts {value}s"
     },
     "upgradeStats": {
