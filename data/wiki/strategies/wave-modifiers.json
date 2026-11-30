@@ -89,7 +89,7 @@
     [
       "leaper"
     ],
-    "Build a second line behind the wall. Mines will not stop them."
+    "Mines still trigger beneath Leapers. Use them along the route, with a second line to catch jumpers."
   ],
   [
     "GROUNDED",
