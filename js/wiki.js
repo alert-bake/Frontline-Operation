@@ -22,7 +22,7 @@ let wp='main',wq='';
 const WL=(p,s)=>'<a data-p="'+p+'">'+s+'</a>';
 const wimg=(t,foe,n)=>'<img src="'+icon(t,foe)+'"'+(n?'':' alt=""')+'>';
 const row=(k,v)=>'<tr><th>'+k+'</th><td>'+v+'</td></tr>';
-const firstWave=t=>{const m=/Wave (\d+)\+/.exec(DE[t]);return m?+m[1]:t==='boss'?5:1;};
+const firstWave=t=>({inf:1,scout:WR.scout.wave,sapper:WR.sapper.wave,armor:WR.armor.wave,officer:WR.officer.wave,tank:WR.tank.wave,swarm:WR.swarm.wave,medic:WR.medic.wave,shield:WR.shield.wave,brute:WR.brute.wave,ghost:WR.ghost.wave,regen:WR.regen.wave,commando:WR.commando.wave,leaper:WR.leaper.wave,insul:WR.insul.wave,boss:BALANCE.waves.bossEvery}[t]??1);
 const TLIST=Object.keys(DT),ELIST=Object.keys(DE);
 const grid=(l,foe)=>'<div class="gr">'+l.map(t=>'<a data-p="'+(foe?'e:':'t:')+t+'">'+wimg(t,foe)+(foe?ename(t):tname(t))+'</a>').join('')+'</div>';
 const WT=UI_TEXT.wiki;
