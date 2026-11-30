@@ -1,13 +1,34 @@
 {
-  "BALANCE": "balance.json",
-  "TOWERS": "towers.json",
-  "ENEMIES": "enemies.json",
-  "MODES": "modes.json",
-  "WAVES": "waves.json",
-  "PROGRESSION": "progression.json",
-  "UI": "ui.json",
+  "BALANCE": {
+    "world": "balance/world.json",
+    "waves": "balance/waves.json",
+    "combat": "balance/combat.json",
+    "economy": "balance/economy.json",
+    "enemy": "balance/enemy.json",
+    "modifiers": "balance/modifiers.json",
+    "modes": "balance/modes.json"
+  },
+  "MODES": "modes/definitions.json",
+  "TYPES": "towers/definitions.json",
+  "UNLOCK": "towers/unlocks.json",
+  "UP": "towers/upgrades/paths.json",
+  "PCT": "towers/upgrades/path-costs.json",
+  "SXP": "towers/upgrades/special-effects.json",
+  "PTN": "towers/upgrades/path-names.json",
+  "DT": "towers/descriptions.json",
+  "NAMES": "towers/names.json",
+  "UC": "towers/upgrades/costs.json",
+  "ETYPES": "enemies/types.json",
+  "DE": "enemies/descriptions.json",
+  "MODS": "waves/modifiers.json",
+  "RANKS": "progression/ranks.json",
+  "PAL": "ui/palette.json",
   "WIKI": {
-    "strategies": "wiki/strategies.json",
-    "reference": "wiki/reference.json"
+    "towerStrategy": "wiki/strategies/towers.json",
+    "enemyStrategy": "wiki/strategies/enemies.json",
+    "waveModifiers": "wiki/strategies/wave-modifiers.json",
+    "modeInfo": "wiki/modes.json",
+    "guide": "wiki/guide.html",
+    "updates": "wiki/updates.html"
   }
 }

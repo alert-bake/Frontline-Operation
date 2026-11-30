@@ -14,15 +14,15 @@ Enable GitHub Pages with **GitHub Actions** as the build and deployment source i
 
 - `index.html` — page shell and ordered script loading.
 - `css/style.css` — game styling and safe-area layout.
-- `data/manifest.json` — data-tree entry point.
-- `data/balance.json` — grouped world, wave, combat, economy, enemy, modifier and mode tuning.
-- `data/towers.json` — tower definitions, unlocks, descriptions and upgrade tables.
-- `data/enemies.json` — enemy definitions and descriptions.
-- `data/modes.json` — mode definitions.
-- `data/waves.json` — wave modifier definitions.
-- `data/progression.json` — rank/progression data.
-- `data/ui.json` — shared UI palette.
-- `data/wiki/` — strategies, mode reference, guide and update history.
+- `data/manifest.json` — data-tree entry point mapping runtime sections to individual files.
+- `data/balance/` — world, waves, combat, economy, enemy, modifier and mode tuning.
+- `data/towers/` — tower definitions, names, unlocks, descriptions and individual upgrade tables.
+- `data/enemies/` — enemy types and descriptions.
+- `data/modes/` — mode definitions.
+- `data/waves/` — wave modifier definitions.
+- `data/progression/` — rank/progression data.
+- `data/ui/` — shared UI palette.
+- `data/wiki/` — individual strategy, mode, guide and update content files.
 - `js/data.js` — runtime derivations and shared game state constants.
 - `js/engine.js` — canvas setup, shared state, audio and responsive layout.
 - `js/actions.js` — tower placement, combat actions, upgrades and related UI.

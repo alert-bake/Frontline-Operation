@@ -13,8 +13,7 @@ function load(node,label='manifest'){
  assert.ok(node&&typeof node==='object','Invalid manifest node: '+label);
  return Object.fromEntries(Object.entries(node).map(([k,v])=>[k,load(v,label+'.'+k)]));
 }
-const parts=load(manifest);
-const data={BALANCE:parts.BALANCE,...parts.TOWERS,...parts.ENEMIES,...parts.MODES,...parts.WAVES,...parts.PROGRESSION,...parts.UI,WIKI:{...parts.WIKI.strategies,...parts.WIKI.reference}};
+const data=load(manifest);
 const required=['BALANCE','MODES','TYPES','ETYPES','UP','PCT','SXP','PTN','DT','DE','NAMES','MODS','RANKS','UC','PAL','WIKI'];
 for(const key of required)assert.ok(data[key]&&typeof data[key]==='object','Missing game data section: '+key);
 const wiki=data.WIKI;
@@ -27,4 +26,4 @@ for(const key of Object.keys(data.MODES))assert.ok(wiki.modeInfo[key],'Missing m
 for(const [key,e] of Object.entries(wiki.towerStrategy))assert.ok(Array.isArray(e)&&e.length===3,'Invalid tower strategy: '+key);
 for(const [key,e] of Object.entries(wiki.enemyStrategy))assert.ok(Array.isArray(e)&&e.length===2,'Invalid enemy strategy: '+key);
 for(const e of wiki.waveModifiers)assert.ok(Array.isArray(e)&&e.length===5,'Invalid wave modifier entry');
-console.log('Game data tree valid: '+Object.keys(data.TYPES).length+' towers, '+Object.keys(data.ETYPES).length+' enemies, '+Object.keys(data.MODES).length+' modes.');
+console.log('Game data tree valid: '+Object.keys(data.TYPES).length+' towers, '+Object.keys(data.ETYPES).length+' enemies, '+Object.keys(data.MODES).length+' modes, '+wiki.waveModifiers.length+' modifiers.');
