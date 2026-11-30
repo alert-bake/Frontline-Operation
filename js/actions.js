@@ -21,9 +21,6 @@ function place(c,r){if(S.over||!S.sel)return;if(r<S.frontier||r>=ROWS||c<0||c>=C
  if(!unlocked(S.sel)){deny(x,y,'LOCKED');return;}
  const T=TYPES[S.sel],u=S.cells[r][c];
  if(u){S.pick={c,r};drawUp();tone(600,.05,'square',.06);return;}
- if(u){if(u.t!==S.sel||u.t==='mine'||u.lvl>=3||u.t==='sand'&&u.hp>=u.max){deny(x,y,u.lvl>=3?'MAX':'OCCUPIED');return;}
-  const cost=u.t==='sand'?BALANCE.combat.repairCost:T.cost*u.lvl;if(S.supply<cost){deny(x,y,'NEED '+cost);return;}
-  S.supply-=cost;if(u.t!=='sand')u.lvl++;u.max=T.hp*(1+BALANCE.combat.towerRankHpBonus*(u.lvl-1));u.hp=u.max;u.punch=1;txt(x,y-CS*.4,u.t==='sand'?'REPAIRED':'RANK '+u.lvl,PAL.gold);tone(520+u.lvl*120,.15,'triangle',.15,1.5);updUI();return;}
  if(S.supply<T.cost){deny(x,y,'NEED '+T.cost);return;}
  S.supply-=T.cost;S.pick=null;drawUp();S.cells[r][c]={t:S.sel,pa:0,pb:0,spent:T.cost,hp:T.hp,max:T.hp,cd:Math.random()*.3,punch:1,aim:-Math.PI/2};
  for(let i=0;i<8;i++)part(x,y+CS*.3,(Math.random()-.5)*2,-Math.random(),.4,'#9fc9a0',.05);
