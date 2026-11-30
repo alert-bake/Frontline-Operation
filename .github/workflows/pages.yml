@@ -27,6 +27,7 @@ jobs:
           test -f index.html
           test -f css/style.css
           test -f js/game.js
+          node --check js/game.js
           ! grep -R -n -E 'NanogramAndroid|__ngGRP|grp-manifest|ng-runtime.js|grp-bridge.js|\bGRP\.' index.html css js
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
