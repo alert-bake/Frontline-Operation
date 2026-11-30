@@ -52,7 +52,7 @@
     "upgradeEffects": {
       "crit": "{percent}% chance to deal triple damage",
       "multi": "hits {value} extra enemy(ies) in range each shot",
-      "exec": "instantly kills non-Juggernauts below {percent}% HP",
+      "exec": "instantly kills non-Juggernauts below {percent}% of their base HP",
       "slow": "slows hit enemies for {value}s",
       "burn": "ignites for 3s, burning {percent}% of the hit damage every second",
       "bounty": "+⛁{value} per kill",
