@@ -40,7 +40,7 @@ function hurt(e,d,u){if(e.hp<=0)return;const D=ETYPES[e.t];if(e.vuln)d*=1+e.vuln
 function breach(e){const D=ETYPES[e.t];if(!(SB.on&&SB.invhq))S.hq-=D.dmgHQ;e.hp=0;shake=12;flash=.4;tone(110,.5,'sawtooth',.2,.5);noise(.4,.4,500);
  if(S.frontier<ROWS-2&&modeBalance().frontierAdvances){for(let c=0;c<COLS;c++)if(S.cells[S.frontier][c]){boom(cx_(c),cy_(S.frontier),8);S.cells[S.frontier][c]=null;}S.frontier++;txt(W/2,cy_(S.frontier),'TERRITORY LOST','#ff6b5a',1.2);}
  if(S.hq<=0)gameOver();updUI();}
-function gameOver(){S.hq=0;S.over=2.8;const prev=best;if(S.wave>best){best=S.wave;store.setItem('flc_best',best);S.newBest=true;}
+function gameOver(){S.hq=0;S.over=2.8;if(S.wave>best){best=S.wave;store.setItem('flc_best',best);S.newBest=true;}
  banner(S.newBest?'NEW BEST!\nREACHED WAVE '+S.wave:'FRONT COLLAPSED\nWAVE '+S.wave+' · BEST '+best+(best-S.wave<=2?'\nSO CLOSE — '+(best-S.wave+1)+' MORE':''),3);
  for(let i=0;i<6;i++)setTimeout(()=>{if(S)boom(Math.random()*W,OY+CS*ROWS*Math.random(),14,true)},i*120);
  tone(S.newBest?523:200,.8,'triangle',.18,S.newBest?2:.4);}
