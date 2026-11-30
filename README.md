@@ -14,7 +14,7 @@ Enable GitHub Pages with **GitHub Actions** as the build and deployment source i
 
 - `index.html` — page shell and ordered script loading.
 - `css/style.css` — game styling and safe-area layout.
-- `js/data.js` — game balance data, tower/enemy definitions and shared constants.
+- `js/data.js` — tower/enemy definitions, upgrade data, mode rules and centralized balance tuning.
 - `js/engine.js` — canvas setup, shared state, audio and responsive layout.
 - `js/actions.js` — tower placement, combat actions, upgrades and related UI.
 - `js/wiki.js` — integrated field wiki and generated unit icons.
@@ -23,6 +23,10 @@ Enable GitHub Pages with **GitHub Actions** as the build and deployment source i
 - `js/simulation.js` — wave simulation, enemy movement and tower behaviour.
 - `js/render.js` — canvas rendering.
 - `js/runtime.js` — browser input, animation loop and page lifecycle.
+
+## Data-driven balance
+
+Tower and enemy base stats, upgrade paths, special effects, wave scaling, economy values, combat formulas and mode-specific multipliers are defined in `js/data.js`. Gameplay code reads those definitions instead of owning duplicate tuning literals. The integrated wiki reads the same balance definitions for its stat explanations.
 
 ## Script architecture
 

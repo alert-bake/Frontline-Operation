@@ -10,7 +10,7 @@ sets.pmax=Math.max(60,Math.min(240,+sets.pmax||120));
 let S;
 function reset(){
  COLS=MODES[mode].cols;SB.on=SB.want;resize();
- S={supply:START_SUPPLY,hq:HQ_MAX,wave:0,frontier:mode==='dark'?ROWS-6:ROWS-4,cells:[],enemies:[],shells:[],toSpawn:[],spawnT:0,breakT:2,sel:'rifle',strike:0,streak:0,lastKill:-9,time:0,over:0,kills:0,cur:{c:COLS>>1,r:ROWS-2},botT:1,mod:'',newBest:false};
+ S={supply:START_SUPPLY,hq:HQ_MAX,wave:0,frontier:ROWS-(modeBalance().frontierAdvances?BALANCE.world.frontierRows:BALANCE.world.darkFrontierRows),cells:[],enemies:[],shells:[],toSpawn:[],spawnT:0,breakT:2,sel:'rifle',strike:0,streak:0,lastKill:-9,time:0,over:0,kills:0,cur:{c:COLS>>1,r:ROWS-2},botT:1,mod:'',newBest:false};
  for(let r=0;r<ROWS;r++)S.cells.push(new Array(COLS).fill(null));
  fx.length=0;texts.length=0;shake=0;stop=0;flash=0;
  hideBanner();updUI();S.pick=null;drawUp();

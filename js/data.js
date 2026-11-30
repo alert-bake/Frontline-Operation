@@ -1,6 +1,21 @@
 // Game data and shared constants. Loaded in order by index.html.
 const store=(()=>{let m={};try{const t="__t";localStorage.setItem(t,t);localStorage.removeItem(t);return localStorage}catch(e){return{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]}}}})();
-let COLS=7,mode='base';const ROWS=12,START_SUPPLY=60,HQ_MAX=10,STRIKE_KILLS=14;
+let COLS=7,mode='base';
+const BALANCE={
+ world:{rows:12,startSupply:60,hqMax:10,strikeKills:14,frontierRows:4,darkFrontierRows:6},
+ waves:{baseCount:4,perWave:2,modifierFromWave:4,modifierChance:.55,enemyHpPerWave:.13,enemySpeedPerWave:.02,bossEvery:5,spawnInitialDelay:.5,spawnBase:1.7,spawnPerWave:.1,spawnMinimum:.42,spawnJitterMin:.6,spawnJitterRange:.8,humanWaveMultiplier:1.6},
+ combat:{upgradeCostMultiplier:.6,upgradeCostMinimum:10,repairCost:5,towerRankHpBonus:.5,towerUpgradeHpBonus:.35,damagePerPathATier:.45,finalPathADamageMultiplier:1.5,fireRatePerPathBTier:.3,rangePerPathBTier:.35,streakWindow:1.6,streakBonusCap:5},
+ economy:{passiveSupplyPerSecondPerOpenRow:.175,frontierBonusBase:10,frontierBonusPerRow:5,depotBasePayout:2,depotPayoutPerPathATier:1,depotDiminishingPerExtra:.05,depotMinimumMultiplier:.4,depotInterestCap:12,depotHealBase:1.5,depotHealPerPathBTier:.75},
+ enemy:{regenPerSecond:1.5,medicHeal:2,medicInterval:1,slowSpeedMultiplier:.5,attackInterval:.5,tankVsWallMultiplier:2,ionSlowBase:1.5,ionSlowPerPathBTier:.5},
+ modifiers:{blitzSpeedBonus:.35},
+ modes:{
+  base:{enemyHpMultiplier:1,enemySpeedMultiplier:1,depotMultiplier:1,depotHealMultiplier:1,sandUpgradeHpBonus:.35,frontierAdvances:true},
+  compact:{enemyHpMultiplier:1,enemySpeedMultiplier:1,depotMultiplier:1,depotHealMultiplier:1,sandUpgradeHpBonus:.35,frontierAdvances:true},
+  dark:{enemyHpMultiplier:2.5,enemySpeedMultiplier:1.5,depotMultiplier:1.5,depotHealMultiplier:1.5,sandUpgradeHpBonus:.5,frontierAdvances:false}
+ }
+};
+const modeBalance=()=>BALANCE.modes[mode]||BALANCE.modes.base;
+const ROWS=BALANCE.world.rows,START_SUPPLY=BALANCE.world.startSupply,HQ_MAX=BALANCE.world.hqMax,STRIKE_KILLS=BALANCE.world.strikeKills;
 const MODES={base:{name:'Base Game',cols:7,desc:'The base game, endless, with ranks.',col:'#4fc3ff'},compact:{name:'Compact',cols:5,desc:'Base gameplay but with less rows.',col:'#7cf0a0'},dark:{name:'Darkness Overtaken',cols:7,desc:'Eternal Midnight fell, now we have to survive, stronger enemies, but better support.',col:'#8a4fd8'}};
 const TYPES={
  rifle:{cost:20,hp:6,range:3.3,rate:.55,dmg:1},
