@@ -12,5 +12,93 @@
   "spawnMinimum": 0.42,
   "spawnJitterMin": 0.6,
   "spawnJitterRange": 0.8,
-  "humanWaveMultiplier": 1.6
+  "humanWaveMultiplier": 1.6,
+  "spawnRules": {
+    "scout": {
+      "wave": 2,
+      "chance": 0.25
+    },
+    "sapper": {
+      "wave": 6,
+      "chance": 0.36,
+      "modifier": "NIGHT RAID",
+      "modifierChance": 0.55
+    },
+    "armor": {
+      "wave": 7,
+      "chance": 0.46,
+      "modifier": "ARMORED COLUMN",
+      "modifierChance": 0.65
+    },
+    "officer": {
+      "wave": 9,
+      "chance": 0.52
+    },
+    "humanWave": {
+      "modifier": "HUMAN WAVE",
+      "chance": 0.5
+    },
+    "tank": {
+      "wave": 4,
+      "every": 6,
+      "offset": 5,
+      "randomWave": 8,
+      "randomChance": 0.1
+    },
+    "swarm": {
+      "wave": 3,
+      "chance": 0.1,
+      "extraOnOdd": 2
+    },
+    "medic": {
+      "wave": 5,
+      "chance": 0.08
+    },
+    "shield": {
+      "wave": 7,
+      "chance": 0.1
+    },
+    "brute": {
+      "wave": 12,
+      "chance": 0.08
+    },
+    "ghost": {
+      "wave": 6,
+      "chance": 0.08,
+      "modifier": "GHOST SQUAD",
+      "modifierChance": 0.5
+    },
+    "regen": {
+      "wave": 8,
+      "chance": 0.08,
+      "modifier": "REGENERATION",
+      "modifierChance": 0.35
+    },
+    "commando": {
+      "wave": 9,
+      "chance": 0.07,
+      "modifier": "ELITE FORCE",
+      "modifierChance": 0.3
+    },
+    "leaper": {
+      "wave": 10,
+      "chance": 0.08,
+      "modifier": "LEAP ASSAULT",
+      "modifierChance": 0.5
+    },
+    "insul": {
+      "wave": 7,
+      "chance": 0.09,
+      "modifier": "GROUNDED",
+      "modifierChance": 0.5
+    },
+    "swarmRush": {
+      "modifier": "SWARM RUSH",
+      "chance": 0.7
+    },
+    "medicCorps": {
+      "modifier": "MEDIC CORPS",
+      "chance": 0.2
+    }
+  }
 }

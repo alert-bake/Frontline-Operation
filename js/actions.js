@@ -1,17 +1,18 @@
 // Placement, combat actions and upgrades. Loaded in order by index.html.
 // game
+const WR=BALANCE.waves.spawnRules;
 function unlocked(t){return (UNLOCK[t]||0)<=Math.max(best,S.wave);}
 function startWave(){S.wave++;const w=S.wave;S.mod=w>=BALANCE.waves.modifierFromWave&&Math.random()<BALANCE.waves.modifierChance?MODS[Math.floor(Math.random()*MODS.length)]:'';
  let n=BALANCE.waves.baseCount+BALANCE.waves.perWave*w;if(S.mod==='HUMAN WAVE')n=Math.round(n*BALANCE.waves.humanWaveMultiplier);S.toSpawn=[];
  for(let i=0;i<n;i++){let t='inf';const q=Math.random();
-  if(w>=2&&q<.25)t='scout';else if((w>=6&&q<.36)||(S.mod==='NIGHT RAID'&&q<.55))t='sapper';else if((w>=7&&q<.46)||(S.mod==='ARMORED COLUMN'&&q<.65))t='armor';else if(w>=9&&q<.52)t='officer';
-  if(S.mod==='HUMAN WAVE'&&Math.random()<.5)t='inf';
-  if(w>=4&&i%6===5)t='tank';if(w>=8&&Math.random()<.1)t='tank';
-  if(w>=3&&Math.random()<.1)t='swarm';if(w>=5&&Math.random()<.08)t='medic';if(w>=7&&Math.random()<.1)t='shield';if(w>=12&&Math.random()<.08)t='brute';
-  if(w>=6&&Math.random()<.08)t='ghost';if(w>=8&&Math.random()<.08)t='regen';if(w>=9&&Math.random()<.07)t='commando';if(w>=10&&Math.random()<.08)t='leaper';
-  if(S.mod==='GHOST SQUAD'&&Math.random()<.5)t='ghost';if(S.mod==='ELITE FORCE'&&Math.random()<.3)t='commando';if(S.mod==='REGENERATION'&&Math.random()<.35)t='regen';if(S.mod==='LEAP ASSAULT'&&Math.random()<.5)t='leaper';if(w>=7&&Math.random()<.09)t='insul';if(S.mod==='GROUNDED'&&Math.random()<.5)t='insul';
-  if(S.mod==='SWARM RUSH'&&Math.random()<.7)t='swarm';if(S.mod==='MEDIC CORPS'&&Math.random()<.2)t='medic';
-  S.toSpawn.push(t);if(t==='swarm'&&i%2)S.toSpawn.push('swarm','swarm');}
+  if(w>=WR.scout.wave&&q<WR.scout.chance)t='scout';else if((w>=WR.sapper.wave&&q<WR.sapper.chance)||(S.mod===WR.sapper.modifier&&q<WR.sapper.modifierChance))t='sapper';else if((w>=WR.armor.wave&&q<WR.armor.chance)||(S.mod===WR.armor.modifier&&q<WR.armor.modifierChance))t='armor';else if(w>=WR.officer.wave&&q<WR.officer.chance)t='officer';
+  if(S.mod===WR.humanWave.modifier&&Math.random()<WR.humanWave.chance)t='inf';
+  if(w>=WR.tank.wave&&i%WR.tank.every===WR.tank.offset)t='tank';if(w>=WR.tank.randomWave&&Math.random()<WR.tank.randomChance)t='tank';
+  if(w>=WR.swarm.wave&&Math.random()<WR.swarm.chance)t='swarm';if(w>=WR.medic.wave&&Math.random()<WR.medic.chance)t='medic';if(w>=WR.shield.wave&&Math.random()<WR.shield.chance)t='shield';if(w>=WR.brute.wave&&Math.random()<WR.brute.chance)t='brute';
+  if(w>=WR.ghost.wave&&Math.random()<WR.ghost.chance)t='ghost';if(w>=WR.regen.wave&&Math.random()<WR.regen.chance)t='regen';if(w>=WR.commando.wave&&Math.random()<WR.commando.chance)t='commando';if(w>=WR.leaper.wave&&Math.random()<WR.leaper.chance)t='leaper';
+  if(S.mod===WR.ghost.modifier&&Math.random()<WR.ghost.modifierChance)t='ghost';if(S.mod===WR.commando.modifier&&Math.random()<WR.commando.modifierChance)t='commando';if(S.mod===WR.regen.modifier&&Math.random()<WR.regen.modifierChance)t='regen';if(S.mod===WR.leaper.modifier&&Math.random()<WR.leaper.modifierChance)t='leaper';if(w>=WR.insul.wave&&Math.random()<WR.insul.chance)t='insul';if(S.mod===WR.insul.modifier&&Math.random()<WR.insul.modifierChance)t='insul';
+  if(S.mod===WR.swarmRush.modifier&&Math.random()<WR.swarmRush.chance)t='swarm';if(S.mod===WR.medicCorps.modifier&&Math.random()<WR.medicCorps.chance)t='medic';
+  S.toSpawn.push(t);if(t==='swarm'&&i%2)for(let j=0;j<WR.swarm.extraOnOdd;j++)S.toSpawn.push('swarm');}
  if(w%BALANCE.waves.bossEvery===0)S.toSpawn.splice(Math.floor(n/2),0,'boss');
  S.spawnT=BALANCE.waves.spawnInitialDelay;banner('WAVE '+w+(w%BALANCE.waves.bossEvery===0?'\n☠ JUGGERNAUT ☠':'')+(S.mod?'\n⚠ '+S.mod:''),1.9);tone(220,.4,'sawtooth',.12,1.5);updUI();}
 function spawn(t,lc,ly){const d=ETYPES[t],sc=1+BALANCE.waves.enemyHpPerWave*(Math.max(S.wave,1)-1);S.enemies.push({t,c:lc!==undefined?lc:t==='boss'?COLS>>1:Math.floor(Math.random()*COLS),y:ly!==undefined?ly:-.7,hp:d.hp*sc*modeBalance().enemyHpMultiplier,max:d.hp*sc*modeBalance().enemyHpMultiplier,spd:d.spd*(1+BALANCE.waves.enemySpeedPerWave*S.wave)*(S.mod==='BLITZ'?1+BALANCE.modifiers.blitzSpeedBonus:1)*modeBalance().enemySpeedMultiplier,atk:0,hit:0,jx:(Math.random()-.5)*.18,cloak:t==='ghost'});}

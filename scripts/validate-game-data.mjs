@@ -31,3 +31,6 @@ console.log('Game data tree valid: '+Object.keys(data.TYPES).length+' towers, '+
 for(const section of ['menu','sandbox','graphics'])assert.ok(data.UI_TEXT[section]&&typeof data.UI_TEXT[section]==='object','Missing UI text section: '+section);
 
 for(const section of ['upgradeEffects','upgradeStats'])assert.ok(data.UI_TEXT.wiki?.[section]&&typeof data.UI_TEXT.wiki[section]==='object','Missing wiki text section: '+section);
+
+const spawnRules=data.BALANCE.waves.spawnRules;
+for(const key of ['scout','sapper','armor','officer','humanWave','tank','swarm','medic','shield','brute','ghost','regen','commando','leaper','insul','swarmRush','medicCorps'])assert.ok(spawnRules[key],'Missing wave spawn rule: '+key);
