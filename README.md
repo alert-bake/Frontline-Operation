@@ -12,9 +12,21 @@ Enable GitHub Pages with **GitHub Actions** as the build and deployment source i
 
 ## Project structure
 
-- `index.html` — page shell and UI markup.
+- `index.html` — page shell and ordered script loading.
 - `css/style.css` — game styling and safe-area layout.
-- `js/game.js` — game logic, canvas rendering, menus, towers, enemies, upgrades, waves, and integrated wiki.
+- `js/data.js` — game balance data, tower/enemy definitions and shared constants.
+- `js/engine.js` — canvas setup, shared state, audio and responsive layout.
+- `js/actions.js` — tower placement, combat actions, upgrades and related UI.
+- `js/wiki.js` — integrated field wiki and generated unit icons.
+- `js/sandbox.js` — sandbox controls and testing tools.
+- `js/menu.js` — main menu, mode selection, settings and menu input.
+- `js/simulation.js` — wave simulation, enemy movement and tower behaviour.
+- `js/render.js` — canvas rendering.
+- `js/runtime.js` — browser input, animation loop and page lifecycle.
+
+## Script architecture
+
+The files are loaded as ordered classic scripts. They intentionally share the existing global lexical scope, so this is a structural split rather than a rewrite of the game's state model. Keep the order in `index.html` intact until the code is deliberately migrated to modules.
 
 ## Standalone migration
 

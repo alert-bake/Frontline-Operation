@@ -1,0 +1,28 @@
+// Browser lifecycle and input. Loaded in order by index.html.
+// Standalone browser loop. Host lifecycle callbacks are not needed on GitHub Pages.
+let running=false,raf=0,last=0,spd=1;
+function loop(t){if(!running){raf=0;return;}raf=requestAnimationFrame(loop);const dt=Math.min(0.033,(t-last)/1000);last=t;if(!inMenu)update(dt*spd);render();}
+const startLoop=()=>{if(raf)return;running=true;last=performance.now();raf=requestAnimationFrame(loop);},stopLoop=()=>{running=false;if(raf){cancelAnimationFrame(raf);raf=0;}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopLoop();if(AC&&AC.state==='running')AC.suspend();}else{if(AC&&AC.state==='suspended'&&!inMenu)AC.resume();startLoop();}});
+// input
+function setUI(touch){const pc=!touch;if(document.body.classList.contains('pc')!==pc){document.body.classList.toggle('pc',pc);resize();}}
+setUI(('ontouchstart' in window)||navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches);
+addEventListener('pointerdown',e=>{if(e.button===0)setUI(e.pointerType!=='mouse');initAudio();});
+document.querySelectorAll('.btn').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();select(b.dataset.t);},{passive:false}));
+function cellAt(e){return{c:Math.floor((e.clientX-OX)/CS),r:Math.floor((e.clientY-OY)/CS)};}
+cv.addEventListener('pointerdown',e=>{e.preventDefault();const p=cellAt(e);if(SB.on&&SB.lane&&p.c>=0&&p.c<COLS&&p.r>=0&&p.r<S.frontier){spawn(SB.sel,p.c,p.r+.5);tone(300,.08,'square',.05,1);return;}if(p.c>=0&&p.c<COLS&&p.r>=0&&p.r<ROWS){S.cur=p;place(p.c,p.r);}},{passive:false});
+cv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const p=cellAt(e);if(p.c>=0&&p.c<COLS&&p.r>=0&&p.r<ROWS)S.cur=p;},{passive:false});
+cv.addEventListener('pointerup',e=>e.preventDefault(),{passive:false});cv.addEventListener('pointercancel',e=>e.preventDefault(),{passive:false});
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+const keys={},GAME=['Space','Enter','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyA','KeyS','KeyD','KeyH','Digit8','Digit9','Digit0','Digit1','Digit2','Digit3','Digit4','Digit5','Digit6','Digit7','Digit8','Digit9','Digit0'];
+addEventListener('keydown',e=>{if(e.metaKey||e.altKey||e.ctrlKey||e.target.tagName==='INPUT')return;if(GAME.includes(e.code))e.preventDefault();setUI(false);initAudio();if(inMenu){if(e.code==='Enter'&&$('wiki').style.display!=='block'&&$('menu').firstChild&&$('menu').querySelector('[data-a="play"]'))menuView('play');return;}keys[e.code]=1;if(e.repeat&&!e.code.startsWith('Arrow'))return;
+ const cu=S.cur,m={ArrowUp:[0,-1],KeyW:[0,-1],ArrowDown:[0,1],KeyS:[0,1],ArrowLeft:[-1,0],KeyA:[-1,0],ArrowRight:[1,0],KeyD:[1,0]}[e.code];
+ if(m){cu.c=Math.max(0,Math.min(COLS-1,cu.c+m[0]));cu.r=Math.max(0,Math.min(ROWS-1,cu.r+m[1]));}
+ else if(e.code==='Space'||e.code==='Enter')place(cu.c,cu.r);
+ else if({KeyZ:1,KeyX:1,KeyC:1}[e.code])select({KeyZ:'cannon',KeyX:'ion',KeyC:'mortar'}[e.code]);
+ else{const i=['Digit1','Digit2','Digit3','Digit4','Digit5','Digit6','Digit7','Digit8','Digit9','Digit0'].indexOf(e.code);if(i>=0)select(['rifle','sand','arty','air','mg','mine','depot','sniper','flame','tesla'][i]);}});
+addEventListener('keyup',e=>{delete keys[e.code];});
+const clearKeys=()=>{for(const k in keys)delete keys[k];};addEventListener('blur',clearKeys);document.addEventListener('visibilitychange',()=>{if(document.hidden)clearKeys();});
+addEventListener('resize',resize);addEventListener('orientationchange',()=>setTimeout(resize,100));
+SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;resize();reset();menuView('main');
+render();startLoop();

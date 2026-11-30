@@ -26,8 +26,10 @@ jobs:
         run: |
           test -f index.html
           test -f css/style.css
-          test -f js/game.js
-          node --check js/game.js
+          for file in js/data.js js/engine.js js/actions.js js/wiki.js js/sandbox.js js/menu.js js/simulation.js js/render.js js/runtime.js; do
+            test -f "$file"
+            node --check "$file"
+          done
           ! grep -R -n -E 'NanogramAndroid|__ngGRP|grp-manifest|ng-runtime.js|grp-bridge.js|\bGRP\.' index.html css js
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
