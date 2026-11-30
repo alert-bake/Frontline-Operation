@@ -14,7 +14,7 @@ function load(node,label='manifest'){
  return Object.fromEntries(Object.entries(node).map(([k,v])=>[k,load(v,label+'.'+k)]));
 }
 const data=load(manifest);
-const required=['BALANCE','MODES','TYPES','ETYPES','UP','PCT','SXP','PTN','DT','DE','NAMES','MODS','RANKS','UC','PAL','WIKI'];
+const required=['BALANCE','MODES','TYPES','ETYPES','UP','PCT','SXP','PTN','DT','DE','NAMES','MODS','RANKS','UC','PAL','UI_TEXT','WIKI'];
 for(const key of required)assert.ok(data[key]&&typeof data[key]==='object','Missing game data section: '+key);
 const wiki=data.WIKI;
 for(const key of ['towerStrategy','enemyStrategy','waveModifiers','modeInfo','guide','updates'])assert.ok(wiki[key],'Missing wiki content: '+key);
@@ -27,3 +27,5 @@ for(const [key,e] of Object.entries(wiki.towerStrategy))assert.ok(Array.isArray(
 for(const [key,e] of Object.entries(wiki.enemyStrategy))assert.ok(Array.isArray(e)&&e.length===2,'Invalid enemy strategy: '+key);
 for(const e of wiki.waveModifiers)assert.ok(Array.isArray(e)&&e.length===5,'Invalid wave modifier entry');
 console.log('Game data tree valid: '+Object.keys(data.TYPES).length+' towers, '+Object.keys(data.ETYPES).length+' enemies, '+Object.keys(data.MODES).length+' modes, '+wiki.waveModifiers.length+' modifiers.');
+
+for(const section of ['menu','sandbox','graphics'])assert.ok(data.UI_TEXT[section]&&typeof data.UI_TEXT[section]==='object','Missing UI text section: '+section);

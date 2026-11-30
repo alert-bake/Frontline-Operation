@@ -1,7 +1,7 @@
 // Game data and shared constants. Loaded in order by index.html.
 const store=(()=>{let m={};try{const t="__t";localStorage.setItem(t,t);localStorage.removeItem(t);return localStorage}catch(e){return{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]}}}})();
 let COLS=7,mode='base';
-const {BALANCE,MODES,TYPES,UNLOCK,UP,PCT,SXP,PTN,DT,DE,NAMES,MODS,RANKS,UC,ETYPES,PAL,WIKI:GAME_WIKI}=window.GAME_DATA;
+const {BALANCE,MODES,TYPES,UNLOCK,UP,PCT,SXP,PTN,DT,DE,NAMES,MODS,RANKS,UC,ETYPES,PAL,UI_TEXT,WIKI:GAME_WIKI}=window.GAME_DATA;
 const modeBalance=()=>BALANCE.modes[mode]||BALANCE.modes.base;
 const ROWS=BALANCE.world.rows,START_SUPPLY=BALANCE.world.startSupply,HQ_MAX=BALANCE.world.hqMax,STRIKE_KILLS=BALANCE.world.strikeKills;
 const PCL={},E0={};for(const t in PCT){UP[t][2]=PCT[t].map(x=>x[0]);const acc={};PCL[t]=[E0];for(const x of PCT[t]){Object.assign(acc,x[1]);PCL[t].push(Object.assign({},acc));}}

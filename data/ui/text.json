@@ -1,0 +1,51 @@
+{
+  "menu": {
+    "modeSelect": "SELECT MODE",
+    "replaceRun": "TAP AGAIN TO REPLACE YOUR RUN",
+    "newRun": "Starts a new run",
+    "sandboxLabel": "Sandbox: {state}",
+    "sandboxDescription": "Toggle it, then pick a mode. Spawn enemies, set money and HQ.",
+    "back": "‹ BACK",
+    "settings": "SETTINGS",
+    "particleMax": "Particle max",
+    "sfxVolume": "SFX volume",
+    "screenShake": "Screen shake",
+    "damagePopups": "Damage and supply popups",
+    "hitFlash": "Hit and strike flash",
+    "enemyHealthBars": "Enemy health bars",
+    "scanlines": "Scanlines",
+    "vignette": "Screen vignette",
+    "graphicsQuality": "Graphics quality",
+    "title": "FRONTLINE",
+    "tagline": "Hold the grid. Protect the HQ.",
+    "resume": "▶ RESUME WAVE {wave}",
+    "newRunButton": "✚ NEW RUN",
+    "play": "▶ PLAY",
+    "settingsButton": "⚙ SETTINGS",
+    "wikiButton": "? WIKI",
+    "bestWave": "BEST WAVE {wave}",
+    "lanesBest": "{lanes} LANES · BEST WAVE {best}",
+    "sandboxOn": "ON",
+    "sandboxOff": "OFF"
+  },
+  "sandbox": {
+    "title": "SANDBOX",
+    "pickLane": "Pick lane: {state}",
+    "laneOn": "ON — tap enemy area",
+    "laneOff": "OFF (random)",
+    "money": "Money",
+    "hq": "HQ",
+    "set": "SET",
+    "infiniteMoney": "Infinite money {state}",
+    "infiniteHQ": "Infinite HQ {state}",
+    "clearEnemies": "Clear enemies",
+    "on": "ON",
+    "off": "OFF",
+    "juggernaut": "Juggernaut"
+  },
+  "graphics": {
+    "low": "LOW",
+    "medium": "MEDIUM",
+    "high": "HIGH"
+  }
+}
