@@ -28,7 +28,7 @@
     "enemyStrategy": "wiki/strategies/enemies.json",
     "waveModifiers": "wiki/strategies/wave-modifiers.json",
     "modeInfo": "wiki/modes.json",
-    "guide": "wiki/guide.html",
-    "updates": "wiki/updates.html"
+    "guide": "wiki/guide.json",
+    "updates": "wiki/updates.json"
   }
 }
