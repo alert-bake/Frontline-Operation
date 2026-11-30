@@ -11,5 +11,5 @@
   "cannon": "Balanced mid-range gun. Full damage vs armor.",
   "ion": "Pulses everything in range and slows it 50%. Ignores armor.",
   "mortar": "Cheap long-range splash. Great vs clumps.",
-  "air": "Airstrike: clears a lane. Charges from kills."
+  "air": "Airstrike: strikes a three-lane-wide column as it travels down the field. Charges from kills."
 }
