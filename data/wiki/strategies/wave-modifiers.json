@@ -21,7 +21,7 @@
   [
     "ARMORED COLUMN",
     "From wave 4",
-    "Up to 65% of the wave is Armor.",
+    "Armor appears more often during this modifier; Scout and Sapper spawn checks can still take priority.",
     [
       "armor"
     ],
@@ -30,7 +30,7 @@
   [
     "NIGHT RAID",
     "From wave 4",
-    "Many Sappers that explode on your first tower.",
+    "More Sappers appear. They sacrifice themselves to damage the first tower or wall in their lane.",
     [
       "sapper"
     ],
