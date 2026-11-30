@@ -3,7 +3,7 @@
   "scout": "Fast and fragile.",
   "tank": "Slow, heavy, crushes walls.",
   "armor": "Rifles/MG/Sniper deal 55% less. Use artillery, flame, tesla or AP upgrades.",
-  "sapper": "Suicides into a tower or wall.",
+  "sapper": "Sacrifices itself to damage the first tower or wall in its lane.",
   "officer": "Speeds up nearby allies.",
   "boss": "Juggernaut every 5 waves.",
   "swarm": "Tiny, fast, come in numbers. Flame and artillery shred them.",
