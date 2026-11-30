@@ -15,7 +15,7 @@ async function loadNode(node){
 const manifestResponse=await fetch(new URL('manifest.json',dataRoot));
 if(!manifestResponse.ok)throw new Error('Could not load data manifest: '+manifestResponse.status);
 const parts=await loadNode(await manifestResponse.json());
-const gameData={...parts.BALANCE,...parts.TOWERS,...parts.ENEMIES,...parts.MODES,...parts.WAVES,...parts.PROGRESSION,...parts.UI,WIKI:{...parts.WIKI.strategies,...parts.WIKI.reference}};
+const gameData={BALANCE:parts.BALANCE,...parts.TOWERS,...parts.ENEMIES,...parts.MODES,...parts.WAVES,...parts.PROGRESSION,...parts.UI,WIKI:{...parts.WIKI.strategies,...parts.WIKI.reference}};
 if(!gameData.BALANCE||!gameData.TYPES||!gameData.ETYPES)throw new Error('Game data is incomplete.');
 window.GAME_DATA=gameData;
 const scripts=['data.js','engine.js','actions.js','wiki.js','sandbox.js','menu.js','simulation.js','render.js','runtime.js'];

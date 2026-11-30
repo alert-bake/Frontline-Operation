@@ -14,7 +14,7 @@ function load(node,label='manifest'){
  return Object.fromEntries(Object.entries(node).map(([k,v])=>[k,load(v,label+'.'+k)]));
 }
 const parts=load(manifest);
-const data={...parts.BALANCE,...parts.TOWERS,...parts.ENEMIES,...parts.MODES,...parts.WAVES,...parts.PROGRESSION,...parts.UI,WIKI:{...parts.WIKI.strategies,...parts.WIKI.reference}};
+const data={BALANCE:parts.BALANCE,...parts.TOWERS,...parts.ENEMIES,...parts.MODES,...parts.WAVES,...parts.PROGRESSION,...parts.UI,WIKI:{...parts.WIKI.strategies,...parts.WIKI.reference}};
 const required=['BALANCE','MODES','TYPES','ETYPES','UP','PCT','SXP','PTN','DT','DE','NAMES','MODS','RANKS','UC','PAL','WIKI'];
 for(const key of required)assert.ok(data[key]&&typeof data[key]==='object','Missing game data section: '+key);
 const wiki=data.WIKI;
