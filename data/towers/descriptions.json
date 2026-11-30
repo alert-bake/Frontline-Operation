@@ -4,7 +4,7 @@
   "arty": "Long-range splash shells.",
   "mg": "Short range, very fast fire.",
   "mine": "One-shot blast when stepped on.",
-  "depot": "THE best tower in the game. Earns supply, heals neighbours.",
+  "depot": "Generates supply over time and periodically heals adjacent towers.",
   "sniper": "Huge damage, targets the toughest enemy in range.",
   "flame": "Burns every enemy in short range.",
   "tesla": "Lightning chains between enemies, ignores armor.",
