@@ -4,20 +4,22 @@ A browser-based tower defense game with an integrated field wiki.
 
 ## Play
 
-The site can be hosted with GitHub Pages from the `main` branch and repository root. The entry point is `index.html`.
+The entry point is `index.html`. To publish it, enable GitHub Pages in **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/(root)`, then save.
 
-## Source layout
+## Project structure
 
-- `index.html` — original standalone game build, preserved intact as the initial baseline.
+- `index.html` — page shell and UI markup.
+- `css/style.css` — original game styling.
+- `js/ng-runtime.js` — Nanogram runtime compatibility layer (audio, input, saves, HUD, timing, and lifecycle helpers).
+- `js/grp-bridge.js` — Nanogram GRP host integration and standalone-browser bridge.
+- `js/game.js` — game logic, canvas rendering, menus, towers, enemies, upgrades, waves, and integrated wiki.
 
-## Notes
+## Assets and dependencies
 
-The source includes the canvas renderer, game logic, menus, upgrade system, wave and enemy definitions, save handling, and the in-game wiki. Tower and enemy illustrations are generated at runtime with canvas data URLs.
+The supplied build does not reference external scripts, stylesheets, or image/audio files. Tower and enemy wiki illustrations are generated at runtime using canvas data URLs. No asset directory or third-party package installation is needed for this version.
 
-The HTML does not reference external scripts, stylesheets, or image/audio files, so no separate asset directory is needed for this baseline.
+## Migration notes
 
-The source still contains Nanogram's GRP host-integration bridge. It also has standalone-browser fallbacks; that integration can be isolated or removed in a later compatibility pass after testing.
+The original inline source was split into separate files without intentionally changing its game logic or styling. The Nanogram GRP bridge and runtime were retained for compatibility; the game also contains standalone-browser fallbacks.
 
-## Migration approach
-
-Preserve the working game first. Refactor the original script into maintainable modules only after testing the browser baseline, so gameplay and wiki behavior are not accidentally changed during the move.
+The next step is to test the GitHub Pages build in a normal browser, then isolate or remove host-specific behavior only where testing proves it is safe.
