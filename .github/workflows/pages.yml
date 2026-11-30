@@ -25,7 +25,7 @@ jobs:
       - name: Validate standalone site
         run: |
           test -f index.html
-          node -e "const d=JSON.parse(require('fs').readFileSync('data/game.json','utf8')); for (const k of ['BALANCE','MODES','TYPES','ETYPES','UP','PCT','SXP','PTN','DT','DE']) if (!(k in d)) throw new Error('Missing game data section: '+k);"
+          node scripts/validate-game-data.mjs
           test -f css/style.css
           for file in js/loader.mjs js/data.js js/engine.js js/actions.js js/wiki.js js/sandbox.js js/menu.js js/simulation.js js/render.js js/runtime.js; do
             test -f "$file"
