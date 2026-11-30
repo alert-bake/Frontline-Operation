@@ -15,7 +15,7 @@ Enable GitHub Pages with **GitHub Actions** as the build and deployment source i
 - `index.html` — page shell and ordered script loading.
 - `css/style.css` — game styling and safe-area layout.
 - `data/manifest.json` — data-tree entry point mapping runtime sections to individual files.
-- `data/balance/` — world, waves, combat, economy, enemy, modifier and mode tuning.
+- `data/balance/` — world, waves, combat, economy, enemy, modifier, mode and simulation-behaviour tuning.
 - `data/towers/` — tower definitions, names, unlocks, descriptions and individual upgrade tables.
 - `data/enemies/` — enemy types and descriptions.
 - `data/modes/` — mode definitions.
@@ -35,7 +35,7 @@ Enable GitHub Pages with **GitHub Actions** as the build and deployment source i
 
 ## Data-driven balance
 
-Tower/enemy definitions, upgrade data, mode rules, balance values and wiki prose are stored in the focused files mapped by `data/manifest.json`. JavaScript retains executable behavior and derives runtime values from that data.
+Tower/enemy definitions, upgrade data, mode rules, balance values, simulation behaviour and wiki prose are stored in the focused files mapped by `data/manifest.json`. JavaScript retains executable behavior and derives runtime values from that data.
 
 ## Script architecture
 
