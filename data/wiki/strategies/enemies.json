@@ -57,7 +57,7 @@
   ],
   "leaper": [
     "A second line behind the wall",
-    "Hops over the first tower. Mines do not stop it."
+    "Jumps over the first non-Mine tower. A Mine still triggers beneath it and can stop the Leaper."
   ],
   "insul": [
     "Cannon, Artillery, Flame, Mines",
