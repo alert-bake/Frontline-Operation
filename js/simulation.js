@@ -51,5 +51,5 @@ let uiCache='';
 function updUI(light){const s=Math.floor(S.supply)+'|'+S.hq+'|'+S.wave+'|'+S.sel+'|'+(S.strike*20|0)+S.mod;if(light&&s===uiCache)return;uiCache=s;
  $('sup').textContent='⛁ '+Math.floor(S.supply);$('wv').textContent='WAVE '+Math.max(1,S.wave);$('hq').textContent='HQ ♥'+S.hq;
  $('sub').textContent=RANKS[Math.min(9,Math.floor(best/2))]+(best?' · BEST '+best:'')+' · RANK '+Math.min(10,Math.max(1,Math.floor(S.wave/2)+1))+(S.mod?' · '+S.mod:'');
- towerButtons.forEach(b=>{const t=b.dataset.t;b.classList.toggle('sel',S.sel===t);b.classList.toggle('lock',false);b.classList.toggle('poor',t!=='air'&&S.supply<TYPES[t].cost);if(t==='air')b.querySelector('i').style.width=(S.strike*100)+'%';});}
+ towerButtons.forEach(b=>{const t=b.dataset.t;b.classList.toggle('sel',S.sel===t);b.classList.toggle('lock',!unlocked(t));b.classList.toggle('poor',t!=='air'&&S.supply<TYPES[t].cost);if(t==='air')b.querySelector('i').style.width=(S.strike*100)+'%';});}
 function select(t){S.sel=S.sel===t?null:t;S.pick=null;drawUp();tone(700,.05,'square',.06);updUI();}
