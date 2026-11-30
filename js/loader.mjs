@@ -1,8 +1,15 @@
 // Loads the data tree before the ordered classic game scripts.
+// Bump this when publishing data changes so browsers cannot keep stale JSON.
+const DATA_VERSION='1.0.0';
 const dataRoot=new URL('../data/',import.meta.url);
+function dataUrl(path){
+ const url=new URL(path,dataRoot);
+ url.searchParams.set('v',DATA_VERSION);
+ return url;
+}
 async function loadNode(node){
  if(typeof node==='string'){
-  const response=await fetch(new URL(node,dataRoot));
+  const response=await fetch(dataUrl(node),{cache:'no-store'});
   if(!response.ok)throw new Error('Could not load data/'+node+': '+response.status);
   return response.json().catch(error=>{throw new Error('Invalid JSON in data/'+node+': '+error.message);});
  }
@@ -12,7 +19,7 @@ async function loadNode(node){
  }
  throw new Error('Invalid data manifest entry.');
 }
-const manifestResponse=await fetch(new URL('manifest.json',dataRoot));
+const manifestResponse=await fetch(dataUrl('manifest.json'),{cache:'no-store'});
 if(!manifestResponse.ok)throw new Error('Could not load data manifest: '+manifestResponse.status);
 const gameData=await loadNode(await manifestResponse.json());
 if(!gameData.BALANCE||!gameData.TYPES||!gameData.ETYPES||!gameData.WIKI)throw new Error('Game data is incomplete.');
