@@ -60,8 +60,8 @@
     "Cheap long-range splash. Great value in numbers."
   ],
   "air": [
-    "Bosses, whole lanes",
-    "Nothing (needs charge)",
-    "Charges from kills. Save it for a boss or a crowded lane."
+    "Bosses and crowded three-lane corridors",
+    "No charge available",
+    "Charges from kills. The strike travels down the selected lane and also hits adjacent lanes. Save it for a boss or a dense group."
   ]
 }
