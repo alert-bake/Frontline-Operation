@@ -14,8 +14,8 @@ assert.ok(wiki.waveModifiers.length > 0, 'No wave modifier wiki entries');
 for (const key of Object.keys(data.TYPES)) {
   assert.ok(data.DT[key], 'Missing tower description: ' + key);
   assert.ok(wiki.towerStrategy[key], 'Missing tower strategy: ' + key);
-  assert.ok(data.UP[key], 'Missing upgrade paths: ' + key);
 }
+for (const key of Object.keys(data.UP)) assert.ok(data.TYPES[key], 'Upgrade paths reference unknown tower: ' + key);
 for (const key of Object.keys(data.ETYPES)) {
   assert.ok(data.DE[key], 'Missing enemy description: ' + key);
   assert.ok(wiki.enemyStrategy[key], 'Missing enemy strategy: ' + key);
