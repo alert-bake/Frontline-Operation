@@ -24,5 +24,5 @@ addEventListener('keydown',e=>{if(e.metaKey||e.altKey||e.ctrlKey||e.target.tagNa
 addEventListener('keyup',e=>{delete keys[e.code];});
 const clearKeys=()=>{for(const k in keys)delete keys[k];};addEventListener('blur',clearKeys);document.addEventListener('visibilitychange',()=>{if(document.hidden)clearKeys();});
 addEventListener('resize',resize);addEventListener('orientationchange',()=>setTimeout(resize,100));
-SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;resize();reset();menuView('main');
+resize();reset();menuView('main');
 render();startLoop();
