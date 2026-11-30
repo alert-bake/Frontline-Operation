@@ -1,0 +1,14 @@
+{
+  "RANKS": [
+    "RECRUIT",
+    "PRIVATE",
+    "CORPORAL",
+    "SERGEANT",
+    "LIEUTENANT",
+    "CAPTAIN",
+    "MAJOR",
+    "COLONEL",
+    "GENERAL",
+    "MARSHAL"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "BALANCE": "balance.json",
+  "TOWERS": "towers.json",
+  "ENEMIES": "enemies.json",
+  "MODES": "modes.json",
+  "WAVES": "waves.json",
+  "PROGRESSION": "progression.json",
+  "UI": "ui.json",
+  "WIKI": {
+    "strategies": "wiki/strategies.json",
+    "reference": "wiki/reference.json"
+  }
+}

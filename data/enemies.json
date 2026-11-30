@@ -1,0 +1,154 @@
+{
+  "ETYPES": {
+    "inf": {
+      "hp": 3,
+      "spd": 0.55,
+      "dps": 1.2,
+      "reward": 3,
+      "dmgHQ": 1,
+      "r": 0.3
+    },
+    "scout": {
+      "hp": 2,
+      "spd": 1.15,
+      "dps": 0.8,
+      "reward": 3,
+      "dmgHQ": 1,
+      "r": 0.26
+    },
+    "tank": {
+      "hp": 15,
+      "spd": 0.3,
+      "dps": 4,
+      "reward": 10,
+      "dmgHQ": 3,
+      "r": 0.4
+    },
+    "armor": {
+      "hp": 10,
+      "spd": 0.38,
+      "dps": 2.5,
+      "reward": 8,
+      "dmgHQ": 2,
+      "r": 0.38,
+      "arm": 0.45
+    },
+    "sapper": {
+      "hp": 2.5,
+      "spd": 0.9,
+      "dps": 0,
+      "reward": 5,
+      "dmgHQ": 1,
+      "r": 0.28
+    },
+    "officer": {
+      "hp": 6,
+      "spd": 0.45,
+      "dps": 1,
+      "reward": 12,
+      "dmgHQ": 2,
+      "r": 0.34
+    },
+    "swarm": {
+      "hp": 1,
+      "spd": 0.85,
+      "dps": 0.5,
+      "reward": 1,
+      "dmgHQ": 1,
+      "r": 0.2
+    },
+    "medic": {
+      "hp": 5,
+      "spd": 0.4,
+      "dps": 0.6,
+      "reward": 9,
+      "dmgHQ": 1,
+      "r": 0.3
+    },
+    "shield": {
+      "hp": 9,
+      "spd": 0.35,
+      "dps": 2,
+      "reward": 9,
+      "dmgHQ": 2,
+      "r": 0.36,
+      "arm": 0.3
+    },
+    "brute": {
+      "hp": 35,
+      "spd": 0.25,
+      "dps": 6,
+      "reward": 20,
+      "dmgHQ": 4,
+      "r": 0.45
+    },
+    "ghost": {
+      "hp": 6,
+      "spd": 0.6,
+      "dps": 1.5,
+      "reward": 8,
+      "dmgHQ": 2,
+      "r": 0.3
+    },
+    "regen": {
+      "hp": 14,
+      "spd": 0.4,
+      "dps": 2,
+      "reward": 10,
+      "dmgHQ": 2,
+      "r": 0.36
+    },
+    "commando": {
+      "hp": 22,
+      "spd": 0.42,
+      "dps": 5,
+      "reward": 16,
+      "dmgHQ": 3,
+      "r": 0.4,
+      "arm": 0.6
+    },
+    "leaper": {
+      "hp": 4,
+      "spd": 0.55,
+      "dps": 1.2,
+      "reward": 7,
+      "dmgHQ": 1,
+      "r": 0.28
+    },
+    "insul": {
+      "hp": 16,
+      "spd": 0.4,
+      "dps": 2,
+      "reward": 11,
+      "dmgHQ": 2,
+      "r": 0.37,
+      "emr": 0.2
+    },
+    "boss": {
+      "hp": 90,
+      "spd": 0.16,
+      "dps": 10,
+      "reward": 60,
+      "dmgHQ": 5,
+      "r": 0.5
+    }
+  },
+  "DE": {
+    "inf": "Basic foot soldier.",
+    "scout": "Fast and fragile.",
+    "tank": "Slow, heavy, crushes walls.",
+    "armor": "Rifles/MG/Sniper deal 55% less. Use artillery, flame, tesla or AP upgrades.",
+    "sapper": "Suicides into a tower or wall.",
+    "officer": "Speeds up nearby allies.",
+    "boss": "Juggernaut every 5 waves.",
+    "swarm": "Tiny, fast, come in numbers. Flame and artillery shred them.",
+    "medic": "Heals nearby enemies. Kill first, sniper loves this.",
+    "shield": "Heavy shield: rifles/MG/Sniper deal 70% less.",
+    "brute": "Wave 12+: massive and brutal.",
+    "ghost": "Wave 6+: cloaked, first hit does half damage.",
+    "regen": "Wave 8+: heals over time. Burst it down.",
+    "commando": "Wave 9+: elite, tough, hits hard.",
+    "leaper": "Wave 10+: hops over the first tower it meets.",
+    "insul": "Wave 7+: rubber-coated. Tesla deals 80% less. Use Cannon, Artillery, Flame or Mines."
+  }
+}

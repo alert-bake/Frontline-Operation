@@ -1,0 +1,22 @@
+{
+  "MODES": {
+    "base": {
+      "name": "Base Game",
+      "cols": 7,
+      "desc": "The base game, endless, with ranks.",
+      "col": "#4fc3ff"
+    },
+    "compact": {
+      "name": "Compact",
+      "cols": 5,
+      "desc": "Base gameplay but with less rows.",
+      "col": "#7cf0a0"
+    },
+    "dark": {
+      "name": "Darkness Overtaken",
+      "cols": 7,
+      "desc": "Eternal Midnight fell, now we have to survive, stronger enemies, but better support.",
+      "col": "#8a4fd8"
+    }
+  }
+}

@@ -1,0 +1,919 @@
+{
+  "TYPES": {
+    "rifle": {
+      "cost": 20,
+      "hp": 6,
+      "range": 3.3,
+      "rate": 0.55,
+      "dmg": 1
+    },
+    "sand": {
+      "cost": 10,
+      "hp": 22
+    },
+    "arty": {
+      "cost": 50,
+      "hp": 4,
+      "range": 7,
+      "rate": 2.2,
+      "dmg": 3.2,
+      "splash": 0.95
+    },
+    "mg": {
+      "cost": 35,
+      "hp": 7,
+      "range": 2.4,
+      "rate": 0.13,
+      "dmg": 0.45
+    },
+    "mine": {
+      "cost": 15,
+      "hp": 1
+    },
+    "depot": {
+      "cost": 30,
+      "hp": 10
+    },
+    "sniper": {
+      "cost": 60,
+      "hp": 4,
+      "range": 9,
+      "rate": 2.4,
+      "dmg": 9
+    },
+    "flame": {
+      "cost": 45,
+      "hp": 8,
+      "range": 1.8,
+      "rate": 0.12,
+      "dmg": 0.5
+    },
+    "tesla": {
+      "cost": 70,
+      "hp": 5,
+      "range": 3.2,
+      "rate": 1.3,
+      "dmg": 2
+    },
+    "cannon": {
+      "cost": 40,
+      "hp": 8,
+      "range": 3.8,
+      "rate": 0.9,
+      "dmg": 2.5
+    },
+    "ion": {
+      "cost": 75,
+      "hp": 5,
+      "range": 2.8,
+      "rate": 0.8,
+      "dmg": 0.8
+    },
+    "mortar": {
+      "cost": 55,
+      "hp": 4,
+      "range": 6,
+      "rate": 1.8,
+      "dmg": 2
+    }
+  },
+  "UNLOCK": {
+    "mg": 0,
+    "arty": 0,
+    "mine": 0,
+    "air": 0,
+    "depot": 0,
+    "sniper": 0,
+    "flame": 0,
+    "tesla": 0,
+    "cannon": 0,
+    "mortar": 0,
+    "ion": 0
+  },
+  "UP": {
+    "rifle": [
+      [
+        "Hollow Point",
+        "Armor Piercing",
+        "Marksman",
+        "Deadeye"
+      ],
+      [
+        "Fast Bolt",
+        "Long Barrel",
+        "Rapid Fire",
+        "Hail of Lead"
+      ],
+      [
+        "Crit Rounds",
+        "Twin Shot",
+        "Executioner",
+        "Bounty Hunter"
+      ]
+    ],
+    "mg": [
+      [
+        "Heavy Rounds",
+        "AP Belt",
+        "Tracer Fire",
+        "Minigun"
+      ],
+      [
+        "Cooled Barrel",
+        "Drum Mag",
+        "Overdrive",
+        "Storm"
+      ],
+      [
+        "Suppress",
+        "Wide Spray",
+        "Shock Rounds",
+        "Lockdown"
+      ]
+    ],
+    "arty": [
+      [
+        "HE Shells",
+        "Heavy Shells",
+        "Cluster",
+        "Nuke Shell"
+      ],
+      [
+        "Auto-loader",
+        "Spotter",
+        "Rocket Pods",
+        "Barrage"
+      ],
+      [
+        "Wide Blast",
+        "Stun Shells",
+        "Firestorm",
+        "Scorched Earth"
+      ]
+    ],
+    "sniper": [
+      [
+        "Match Rounds",
+        "AP Rounds",
+        "Anti-Materiel",
+        "One Shot"
+      ],
+      [
+        "Bolt Action",
+        "Scope",
+        "Drone Spotter",
+        "Ghost"
+      ],
+      [
+        "Crosshair",
+        "Long Scope",
+        "Headhunter",
+        "Bounty Contract"
+      ]
+    ],
+    "flame": [
+      [
+        "Napalm",
+        "Thermite",
+        "Inferno",
+        "Dragon Breath"
+      ],
+      [
+        "Pressure",
+        "Long Nozzle",
+        "Twin Jets",
+        "Hellstorm"
+      ],
+      [
+        "Smolder",
+        "Choking Smoke",
+        "Fuel Tank",
+        "Wildfire"
+      ]
+    ],
+    "tesla": [
+      [
+        "Voltage",
+        "Overcharge",
+        "Chain Surge",
+        "Thunder God"
+      ],
+      [
+        "Capacitors",
+        "Coil Range",
+        "Fast Arc",
+        "Storm Lord"
+      ],
+      [
+        "Arc Split",
+        "Stun Coil",
+        "Storm Cloud",
+        "Thor"
+      ]
+    ],
+    "cannon": [
+      [
+        "Heavy Shot",
+        "Piercing Shell",
+        "Siege Round",
+        "Titan Shell"
+      ],
+      [
+        "Quick Load",
+        "Extended Barrel",
+        "Double Barrel",
+        "Gatling Cannon"
+      ],
+      [
+        "Hot Shot",
+        "Concussion",
+        "Execution Shell",
+        "Siege Master"
+      ]
+    ],
+    "ion": [
+      [
+        "Ion Charge",
+        "Disruptor",
+        "Shield Breaker",
+        "Overload"
+      ],
+      [
+        "Cryo Field",
+        "Wide Field",
+        "Stasis",
+        "Time Lock"
+      ],
+      [
+        "Weaken",
+        "Deep Weaken",
+        "Entropy",
+        "Void"
+      ]
+    ],
+    "mortar": [
+      [
+        "Frag Shells",
+        "Big Blast",
+        "Napalm Mortar",
+        "Bunker Buster"
+      ],
+      [
+        "Quick Crank",
+        "Long Tube",
+        "Salvo",
+        "Rain of Fire"
+      ],
+      [
+        "Smoke Shells",
+        "Incendiary",
+        "Wide Barrage",
+        "Hellfire"
+      ]
+    ],
+    "sand": [
+      [
+        "Reinforced",
+        "Steel Plate",
+        "Bunker",
+        "Fortress"
+      ],
+      [
+        "Barbed Wire",
+        "Spikes",
+        "Razor Coil",
+        "Shredder"
+      ],
+      [
+        "Mend",
+        "Self Repair",
+        "Fortify",
+        "Phoenix Wall"
+      ]
+    ],
+    "depot": [
+      [
+        "Stockpile",
+        "Black Market",
+        "War Bonds",
+        "Treasury"
+      ],
+      [
+        "Medic Tent",
+        "Field Hospital",
+        "Repair Crew",
+        "Miracle Ward"
+      ],
+      [
+        "Interest",
+        "Compound",
+        "Venture Fund",
+        "Wall Street"
+      ]
+    ]
+  },
+  "PCT": {
+    "rifle": [
+      [
+        "Crit Rounds",
+        {
+          "crit": 0.2
+        }
+      ],
+      [
+        "Twin Shot",
+        {
+          "multi": 1
+        }
+      ],
+      [
+        "Executioner",
+        {
+          "exec": 0.25
+        }
+      ],
+      [
+        "Bounty Hunter",
+        {
+          "bounty": 5,
+          "crit": 0.3
+        }
+      ]
+    ],
+    "mg": [
+      [
+        "Suppress",
+        {
+          "slow": 0.6
+        }
+      ],
+      [
+        "Wide Spray",
+        {
+          "multi": 1
+        }
+      ],
+      [
+        "Shock Rounds",
+        {
+          "slow": 1.2,
+          "dmg": 1.2
+        }
+      ],
+      [
+        "Lockdown",
+        {
+          "multi": 2,
+          "slow": 2
+        }
+      ]
+    ],
+    "arty": [
+      [
+        "Wide Blast",
+        {
+          "sp": 1.3
+        }
+      ],
+      [
+        "Stun Shells",
+        {
+          "slow": 1.5
+        }
+      ],
+      [
+        "Firestorm",
+        {
+          "burn": 0.4,
+          "sp": 1.5
+        }
+      ],
+      [
+        "Scorched Earth",
+        {
+          "burn": 0.8,
+          "sp": 1.8
+        }
+      ]
+    ],
+    "sniper": [
+      [
+        "Crosshair",
+        {
+          "crit": 0.3
+        }
+      ],
+      [
+        "Long Scope",
+        {
+          "rng": 2
+        }
+      ],
+      [
+        "Headhunter",
+        {
+          "exec": 0.35
+        }
+      ],
+      [
+        "Bounty Contract",
+        {
+          "bounty": 10,
+          "exec": 0.45
+        }
+      ]
+    ],
+    "flame": [
+      [
+        "Smolder",
+        {
+          "burn": 0.5
+        }
+      ],
+      [
+        "Choking Smoke",
+        {
+          "slow": 0.8
+        }
+      ],
+      [
+        "Fuel Tank",
+        {
+          "rng": 0.8,
+          "burn": 1
+        }
+      ],
+      [
+        "Wildfire",
+        {
+          "burn": 1.6,
+          "rate": 1.4
+        }
+      ]
+    ],
+    "tesla": [
+      [
+        "Arc Split",
+        {
+          "chain": 2
+        }
+      ],
+      [
+        "Stun Coil",
+        {
+          "slow": 0.7
+        }
+      ],
+      [
+        "Storm Cloud",
+        {
+          "chain": 4,
+          "rng": 0.8
+        }
+      ],
+      [
+        "Thor",
+        {
+          "chain": 6,
+          "slow": 1.2,
+          "dmg": 1.3
+        }
+      ]
+    ],
+    "cannon": [
+      [
+        "Hot Shot",
+        {
+          "burn": 0.3
+        }
+      ],
+      [
+        "Concussion",
+        {
+          "slow": 1
+        }
+      ],
+      [
+        "Execution Shell",
+        {
+          "exec": 0.2
+        }
+      ],
+      [
+        "Siege Master",
+        {
+          "burn": 0.7,
+          "exec": 0.3,
+          "multi": 1
+        }
+      ]
+    ],
+    "ion": [
+      [
+        "Weaken",
+        {
+          "vuln": 0.15
+        }
+      ],
+      [
+        "Deep Weaken",
+        {
+          "vuln": 0.3
+        }
+      ],
+      [
+        "Entropy",
+        {
+          "vuln": 0.45,
+          "rng": 0.8
+        }
+      ],
+      [
+        "Void",
+        {
+          "vuln": 0.7,
+          "bounty": 2
+        }
+      ]
+    ],
+    "mortar": [
+      [
+        "Smoke Shells",
+        {
+          "slow": 0.8
+        }
+      ],
+      [
+        "Incendiary",
+        {
+          "burn": 0.4
+        }
+      ],
+      [
+        "Wide Barrage",
+        {
+          "sp": 1.5
+        }
+      ],
+      [
+        "Hellfire",
+        {
+          "burn": 1,
+          "sp": 1.7,
+          "rate": 1.3
+        }
+      ]
+    ],
+    "sand": [
+      [
+        "Mend",
+        {
+          "reg": 0.4
+        }
+      ],
+      [
+        "Self Repair",
+        {
+          "reg": 1
+        }
+      ],
+      [
+        "Fortify",
+        {
+          "reg": 2
+        }
+      ],
+      [
+        "Phoenix Wall",
+        {
+          "reg": 4
+        }
+      ]
+    ],
+    "depot": [
+      [
+        "Interest",
+        {
+          "int": 0.01
+        }
+      ],
+      [
+        "Compound",
+        {
+          "int": 0.02
+        }
+      ],
+      [
+        "Venture Fund",
+        {
+          "int": 0.035
+        }
+      ],
+      [
+        "Wall Street",
+        {
+          "int": 0.05
+        }
+      ]
+    ]
+  },
+  "SXP": {
+    "rifle": {
+      "A": [
+        {
+          "pierce": 1
+        },
+        {
+          "pierce": 2
+        }
+      ],
+      "B": [
+        {
+          "burst": 2
+        },
+        {
+          "burst": 4,
+          "dmg": 0.8
+        }
+      ]
+    },
+    "mg": {
+      "A": [
+        {
+          "pierce": 1
+        },
+        {
+          "pierce": 2
+        }
+      ],
+      "B": [
+        {
+          "burst": 3,
+          "dmg": 0.8
+        },
+        {
+          "burst": 6,
+          "dmg": 0.7
+        }
+      ]
+    },
+    "sniper": {
+      "A": [
+        {
+          "pierce": 3
+        },
+        {
+          "pierce": 6
+        }
+      ],
+      "B": [
+        {
+          "rng": 1
+        },
+        {
+          "free": 0.35
+        }
+      ]
+    },
+    "cannon": {
+      "A": [
+        {
+          "pierce": 1
+        },
+        {
+          "pierce": 2
+        }
+      ],
+      "B": [
+        {
+          "burst": 2,
+          "dmg": 0.8
+        },
+        {
+          "burst": 4,
+          "dmg": 0.7
+        }
+      ]
+    },
+    "arty": {
+      "A": [
+        {
+          "cluster": 3
+        },
+        {
+          "cluster": 5,
+          "sp": 1.2
+        }
+      ],
+      "B": [
+        {
+          "salvo": 2
+        },
+        {
+          "salvo": 4
+        }
+      ]
+    },
+    "mortar": {
+      "A": [
+        {
+          "burn": 0.3
+        },
+        {
+          "burn": 0.6
+        }
+      ],
+      "B": [
+        {
+          "salvo": 2
+        },
+        {
+          "salvo": 4
+        }
+      ]
+    },
+    "flame": {
+      "A": [
+        {
+          "burn": 0.6
+        },
+        {
+          "burn": 1.2
+        }
+      ],
+      "B": [
+        {
+          "push": 0.12
+        },
+        {
+          "push": 0.25
+        }
+      ]
+    },
+    "tesla": {
+      "A": [
+        {
+          "chain": 1
+        },
+        {
+          "chain": 2
+        }
+      ],
+      "B": [
+        {
+          "slow": 0.6
+        },
+        {
+          "slow": 1.2
+        }
+      ]
+    },
+    "ion": {
+      "A": [
+        {
+          "vuln": 0.1
+        },
+        {
+          "vuln": 0.25
+        }
+      ],
+      "B": [
+        {
+          "slowb": 3
+        },
+        {
+          "slowb": 5
+        }
+      ]
+    },
+    "sand": {
+      "A": [
+        {
+          "reg": 0.8
+        },
+        {
+          "reg": 2
+        }
+      ],
+      "B": [
+        {
+          "thorns": 5
+        },
+        {
+          "thorns": 14
+        }
+      ]
+    },
+    "depot": {
+      "A": [
+        {
+          "int": 0.005
+        },
+        {
+          "int": 0.012
+        }
+      ],
+      "B": [
+        {},
+        {}
+      ]
+    }
+  },
+  "PTN": {
+    "rifle": [
+      "Marksman",
+      "Full Auto",
+      "Bounty"
+    ],
+    "mg": [
+      "Armor Belt",
+      "Suppressor",
+      "Shock"
+    ],
+    "arty": [
+      "Cluster",
+      "Rocket Pods",
+      "Firestorm"
+    ],
+    "sniper": [
+      "Anti-Materiel",
+      "Ghost",
+      "Contract"
+    ],
+    "flame": [
+      "Napalm",
+      "Pressure Jets",
+      "Wildfire"
+    ],
+    "tesla": [
+      "Overload",
+      "Stun Coil",
+      "Storm"
+    ],
+    "cannon": [
+      "Siege",
+      "Gatling",
+      "Executioner"
+    ],
+    "ion": [
+      "Disruptor",
+      "Cryo Field",
+      "Entropy"
+    ],
+    "mortar": [
+      "Incendiary",
+      "Salvo",
+      "Hellfire"
+    ],
+    "sand": [
+      "Bunker",
+      "Spikes",
+      "Phoenix"
+    ],
+    "depot": [
+      "Treasury",
+      "Field Medic",
+      "Bank"
+    ]
+  },
+  "DT": {
+    "rifle": "Reliable all-rounder.",
+    "sand": "Cheap wall. Stalls enemies; tanks crush it.",
+    "arty": "Long-range splash shells.",
+    "mg": "Short range, very fast fire.",
+    "mine": "One-shot blast when stepped on.",
+    "depot": "THE best tower in the game. Earns supply, heals neighbours.",
+    "sniper": "Huge damage, targets the toughest enemy in range.",
+    "flame": "Burns every enemy in short range.",
+    "tesla": "Lightning chains between enemies, ignores armor.",
+    "cannon": "Balanced mid-range gun. Full damage vs armor.",
+    "ion": "Pulses everything in range and slows it 50%. Ignores armor.",
+    "mortar": "Cheap long-range splash. Great vs clumps.",
+    "air": "Airstrike: clears a lane. Charges from kills."
+  },
+  "NAMES": {
+    "sniper": "SNIPER",
+    "flame": "FLAMETHROWER",
+    "tesla": "TESLA COIL",
+    "mg": "MACHINE GUN",
+    "arty": "ARTILLERY",
+    "mine": "MINEFIELD",
+    "air": "AIRSTRIKE",
+    "depot": "SUPPLY DEPOT",
+    "cannon": "CANNON",
+    "ion": "ION CANNON",
+    "mortar": "MORTAR"
+  },
+  "UC": {
+    "sniper": "#ffffff",
+    "flame": "#ff9b3d",
+    "tesla": "#d6b8ff",
+    "rifle": "#4fc3ff",
+    "mg": "#b38cff",
+    "arty": "#7cf0c0",
+    "depot": "#ffd85a",
+    "cannon": "#ffb347",
+    "ion": "#6df0ff",
+    "mortar": "#c9e87c"
+  }
+}

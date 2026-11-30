@@ -1,0 +1,15 @@
+{
+  "PAL": {
+    "bg": "#132219",
+    "bg2": "#18301f",
+    "line": "#2a4a33",
+    "contour": "#1f3b28",
+    "own": "rgba(60,170,255,.13)",
+    "ownLine": "#4fc3ff",
+    "foe": "rgba(255,70,50,.06)",
+    "friend": "#4fc3ff",
+    "hostile": "#ff4a3a",
+    "gold": "#ffd85a",
+    "fire": "#ff9b3d"
+  }
+}

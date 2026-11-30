@@ -1,0 +1,238 @@
+{
+  "towerStrategy": {
+    "rifle": [
+      "Infantry, Scouts, Sappers",
+      "Armor, Shield",
+      "Cheap backbone of the front line. Take Path A to pierce armor."
+    ],
+    "sand": [
+      "Infantry, Sappers (stalls them)",
+      "Tanks, Brutes (crush it)",
+      "Pair with Flame so stalled enemies burn. Put Mines in front."
+    ],
+    "arty": [
+      "Swarms, clumps, Armor",
+      "Fast Scouts, Leapers",
+      "Long-range splash. Keep it in the rear and protect it with walls."
+    ],
+    "mg": [
+      "Infantry, Scouts",
+      "Armor, Shield",
+      "Fires extremely fast but short range. Needs a wall in front."
+    ],
+    "mine": [
+      "Tanks, Insulators, Brutes",
+      "Leapers (hop over it)",
+      "Ignores all resistances. Bury a row in front of your Sand."
+    ],
+    "depot": [
+      "Your economy",
+      "Sappers, Tanks",
+      "Earns supply and heals neighbours. Build 6-8 in the rear rows first."
+    ],
+    "sniper": [
+      "Medics, Officers, Bosses",
+      "Swarms, Scouts",
+      "Always targets the toughest enemy in range."
+    ],
+    "flame": [
+      "Swarms, Ghosts, Infantry",
+      "Anything out of range",
+      "Burns everything close. Excellent behind Sand walls."
+    ],
+    "tesla": [
+      "Armor, groups, Ghosts",
+      "Insulators (80% resisted)",
+      "Chain lightning ignores armor but loses power each jump."
+    ],
+    "cannon": [
+      "Armor, Insulators, Regen",
+      "Swarms",
+      "Full damage versus armor; the balanced answer to most things."
+    ],
+    "ion": [
+      "Everything (slows 50%)",
+      "Nothing in particular",
+      "Pulses and slows all in range. Stack it before Flame or Mortar."
+    ],
+    "mortar": [
+      "Clumps, Swarms, Commandos",
+      "Fast Scouts",
+      "Cheap long-range splash. Great value in numbers."
+    ],
+    "air": [
+      "Bosses, whole lanes",
+      "Nothing (needs charge)",
+      "Charges from kills. Save it for a boss or a crowded lane."
+    ]
+  },
+  "enemyStrategy": {
+    "inf": [
+      "Rifle, MG",
+      "Basic filler wave."
+    ],
+    "scout": [
+      "Anything; Flame, MG",
+      "Rushes the weak side before your guns warm up."
+    ],
+    "tank": [
+      "Mines, Cannon, Artillery",
+      "Crushes walls, so do not rely on Sand alone."
+    ],
+    "armor": [
+      "Artillery, Flame, Tesla, Cannon",
+      "Bullet towers deal 55% less damage."
+    ],
+    "sapper": [
+      "Kill early; Sand soaks it",
+      "Explodes on the first tower or wall it touches."
+    ],
+    "officer": [
+      "Sniper",
+      "Speeds up allies nearby. Remove it first."
+    ],
+    "boss": [
+      "Airstrike, Sniper, everything",
+      "Appears every 5 waves. Save your Strike charge."
+    ],
+    "swarm": [
+      "Flame, Artillery, Mortar",
+      "Tiny and fast but only 1 HP each."
+    ],
+    "medic": [
+      "Sniper",
+      "Heals other enemies. Kill it before the group."
+    ],
+    "shield": [
+      "Artillery, Flame, Tesla",
+      "Rifles, MG and Sniper deal 70% less."
+    ],
+    "brute": [
+      "Mines, Artillery, Sniper, Strike",
+      "Huge health and damage. Needs layered defence."
+    ],
+    "ghost": [
+      "Ion, Flame",
+      "Cloaked: the first hit only does half damage."
+    ],
+    "regen": [
+      "Sniper, Cannon burst",
+      "Heals over time, so chip damage fails."
+    ],
+    "commando": [
+      "Artillery, Mortar, Tesla",
+      "Elite and tough; resists bullets heavily."
+    ],
+    "leaper": [
+      "A second line behind the wall",
+      "Hops over the first tower. Mines do not stop it."
+    ],
+    "insul": [
+      "Cannon, Artillery, Flame, Mines",
+      "Rubber-coated: Tesla deals 80% less."
+    ]
+  },
+  "waveModifiers": [
+    [
+      "BLITZ",
+      "From wave 4",
+      "All enemies move 35% faster.",
+      [
+        "scout",
+        "inf"
+      ],
+      "Slow them with Ion and stack Flame or MG near the front so they die before reaching your line."
+    ],
+    [
+      "HUMAN WAVE",
+      "From wave 4",
+      "60% more units, half of them basic infantry.",
+      [
+        "inf"
+      ],
+      "Splash wins: Artillery, Mortar and Flame. Walls buy time."
+    ],
+    [
+      "ARMORED COLUMN",
+      "From wave 4",
+      "Up to 65% of the wave is Armor.",
+      [
+        "armor"
+      ],
+      "Bullets do 55% less. Use Cannon, Artillery, Flame and Tesla."
+    ],
+    [
+      "NIGHT RAID",
+      "From wave 4",
+      "Many Sappers that explode on your first tower.",
+      [
+        "sapper"
+      ],
+      "Kill them early or feed them cheap Sand walls in front."
+    ],
+    [
+      "SWARM RUSH",
+      "From wave 4",
+      "70% of the wave becomes Swarm, spawning in triples.",
+      [
+        "swarm"
+      ],
+      "Flame, Artillery and Mortar clear them. Snipers are wasted."
+    ],
+    [
+      "MEDIC CORPS",
+      "From wave 4",
+      "Many Medics healing the rest of the wave.",
+      [
+        "medic",
+        "inf"
+      ],
+      "Snipe the Medics first, then the group is easy."
+    ],
+    [
+      "GHOST SQUAD",
+      "From wave 4",
+      "Half the wave is cloaked Ghosts.",
+      [
+        "ghost"
+      ],
+      "The first hit does half damage. Ion and Flame strip the cloak fast."
+    ],
+    [
+      "ELITE FORCE",
+      "From wave 4",
+      "Commandos appear in 30% of spawns.",
+      [
+        "commando"
+      ],
+      "Artillery, Mortar and Tesla. Bullets are heavily resisted."
+    ],
+    [
+      "REGENERATION",
+      "From wave 4",
+      "Many Regen units that heal over time.",
+      [
+        "regen"
+      ],
+      "Burst damage: Sniper and Cannon. Chip damage fails."
+    ],
+    [
+      "LEAP ASSAULT",
+      "From wave 4",
+      "Half the wave are Leapers that hop your first tower.",
+      [
+        "leaper"
+      ],
+      "Build a second line behind the wall. Mines will not stop them."
+    ],
+    [
+      "GROUNDED",
+      "From wave 4",
+      "Half the wave are rubber-coated Insulators.",
+      [
+        "insul"
+      ],
+      "Tesla deals 80% less. Use Cannon, Artillery, Flame and Mines."
+    ]
+  ]
+}
