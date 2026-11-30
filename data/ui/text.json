@@ -63,7 +63,7 @@
       "chain": "+{value} extra chain jumps",
       "vuln": "enemies take +{percent}% damage from everything",
       "reg": "heals itself {value} HP/s",
-      "int": "earns {percent}% of banked supply on each payout (max ⛁12)",
+      "int": "earns {percent1}% of banked supply on each payout (max ⛁12)",
       "pierce": "shots pass through up to {value} more enemies in the lane (70% damage)",
       "burst": "fires {value}-round bursts (full auto)",
       "salvo": "launches {value} extra shells at random enemies (70% damage)",
