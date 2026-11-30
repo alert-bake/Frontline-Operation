@@ -375,7 +375,7 @@ function render(){ctx.setTransform(DPR,0,0,DPR,0,0);ctx.drawImage(bgc,0,0,W,H);
 let running=false,raf=0,last=0,spd=1;
 function loop(t){if(!running){raf=0;return;}raf=requestAnimationFrame(loop);const dt=Math.min(0.033,(t-last)/1000);last=t;if(!inMenu)update(dt*spd);render();}
 const startLoop=()=>{if(raf)return;running=true;last=performance.now();raf=requestAnimationFrame(loop);},stopLoop=()=>{running=false;if(raf){cancelAnimationFrame(raf);raf=0;}};
-document.addEventListener('visibilitychange',()=>{if(document.hidden){if(AC&&AC.state==='running')AC.suspend();}else if(AC&&AC.state==='suspended'&&!inMenu)AC.resume();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopLoop();if(AC&&AC.state==='running')AC.suspend();}else{if(AC&&AC.state==='suspended'&&!inMenu)AC.resume();startLoop();}});
 // input
 function setUI(touch){const pc=!touch;if(document.body.classList.contains('pc')!==pc){document.body.classList.toggle('pc',pc);resize();}}
 setUI(('ontouchstart' in window)||navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches);
