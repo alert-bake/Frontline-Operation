@@ -13,6 +13,6 @@
   "ghost": "Wave 6+: cloaked, first hit does half damage.",
   "regen": "Wave 8+: heals over time. Burst it down.",
   "commando": "Wave 9+: elite, tough, hits hard.",
-  "leaper": "Wave 10+: hops over the first tower it meets.",
+  "leaper": "Jumps over the first non-Mine tower it meets. Mines still trigger beneath it.",
   "insul": "Wave 7+: rubber-coated. Tesla deals 80% less. Use Cannon, Artillery, Flame or Mines."
 }
