@@ -4,22 +4,20 @@ A browser-based tower defense game with an integrated field wiki.
 
 ## Play
 
-The entry point is `index.html`. To publish it, enable GitHub Pages in **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/(root)`, then save.
+GitHub Actions deploys the site to GitHub Pages whenever changes reach `main`.
+
+Expected URL: https://alert-bake.github.io/Frontline-Operation/
+
+Enable GitHub Pages with **GitHub Actions** as the build and deployment source in Settings → Pages.
 
 ## Project structure
 
 - `index.html` — page shell and UI markup.
-- `css/style.css` — original game styling.
-- `js/ng-runtime.js` — Nanogram runtime compatibility layer (audio, input, saves, HUD, timing, and lifecycle helpers).
-- `js/grp-bridge.js` — Nanogram GRP host integration and standalone-browser bridge.
+- `css/style.css` — game styling and safe-area layout.
 - `js/game.js` — game logic, canvas rendering, menus, towers, enemies, upgrades, waves, and integrated wiki.
 
-## Assets and dependencies
+## Standalone migration
 
-The supplied build does not reference external scripts, stylesheets, or image/audio files. Tower and enemy wiki illustrations are generated at runtime using canvas data URLs. No asset directory or third-party package installation is needed for this version.
+The game no longer loads Nanogram's GRP bridge or NG runtime. Host callbacks, session messaging, telemetry, and host save integration have been removed. Game progress and settings use browser-local storage; browser visibility events manage audio suspension.
 
-## Migration notes
-
-The original inline source was split into separate files without intentionally changing its game logic or styling. The Nanogram GRP bridge and runtime were retained for compatibility; the game also contains standalone-browser fallbacks.
-
-The next step is to test the GitHub Pages build in a normal browser, then isolate or remove host-specific behavior only where testing proves it is safe.
+The game creates its own interactive canvas in JavaScript. The unused empty canvas from the original page shell has been removed so it cannot sit above the gameplay canvas and intercept pointer input.
