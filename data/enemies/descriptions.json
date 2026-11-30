@@ -1,0 +1,18 @@
+{
+  "inf": "Basic foot soldier.",
+  "scout": "Fast and fragile.",
+  "tank": "Slow, heavy, crushes walls.",
+  "armor": "Rifles/MG/Sniper deal 55% less. Use artillery, flame, tesla or AP upgrades.",
+  "sapper": "Suicides into a tower or wall.",
+  "officer": "Speeds up nearby allies.",
+  "boss": "Juggernaut every 5 waves.",
+  "swarm": "Tiny, fast, come in numbers. Flame and artillery shred them.",
+  "medic": "Heals nearby enemies. Kill first, sniper loves this.",
+  "shield": "Heavy shield: rifles/MG/Sniper deal 70% less.",
+  "brute": "Wave 12+: massive and brutal.",
+  "ghost": "Wave 6+: cloaked, first hit does half damage.",
+  "regen": "Wave 8+: heals over time. Burst it down.",
+  "commando": "Wave 9+: elite, tough, hits hard.",
+  "leaper": "Wave 10+: hops over the first tower it meets.",
+  "insul": "Wave 7+: rubber-coated. Tesla deals 80% less. Use Cannon, Artillery, Flame or Mines."
+}
