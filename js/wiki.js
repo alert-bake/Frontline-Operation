@@ -72,4 +72,4 @@ function openWiki(on,p){wikiOn=on;const w=$('wiki');w.style.display=on?'block':'
  w.innerHTML='<div class="wh"><b class="wl" data-p="main">★ FRONTLINE WIKI</b><span class="wx" data-x="1">✕ CLOSE</span></div><input id="wsq" placeholder="Search towers, enemies…" autocomplete="off"><div class="wn"><a data-p="main">Main</a><a data-p="towers">Towers</a><a data-p="enemies">Enemies</a><a data-p="waves">Waves</a><a data-p="modes">Modes</a><a data-p="guides">Guides</a><a data-p="updates">Log</a></div><div id="wb"></div>';wikiFill();}
 $('wiki').addEventListener('click',e=>{if(e.target.closest('[data-x]')){openWiki(false);return;}const a=e.target.closest('[data-p]');if(!a)return;wp=a.dataset.p;wq='';$('wsq').value='';wikiFill();});
 $('wiki').addEventListener('input',e=>{if(e.target.id!=='wsq')return;wq=e.target.value.trim();wikiFill();});
-$('wk').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();openWiki(!wikiOn);});
+$('wk').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openWiki(!wikiOn);});

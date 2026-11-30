@@ -16,7 +16,7 @@ function startWave(){S.wave++;const w=S.wave;S.mod=w>=BALANCE.waves.modifierFrom
  if(w%BALANCE.waves.bossEvery===0)S.toSpawn.splice(Math.floor(n/2),0,'boss');
  S.spawnT=BALANCE.waves.spawnInitialDelay;banner('WAVE '+w+(w%BALANCE.waves.bossEvery===0?'\n☠ JUGGERNAUT ☠':'')+(S.mod?'\n⚠ '+S.mod:''),1.9);tone(220,.4,'sawtooth',.12,1.5);updUI();}
 function spawn(t,lc,ly){const d=ETYPES[t],sc=1+BALANCE.waves.enemyHpPerWave*(Math.max(S.wave,1)-1);S.enemies.push({t,c:lc!==undefined?lc:t==='boss'?COLS>>1:Math.floor(Math.random()*COLS),y:ly!==undefined?ly:-.7,hp:d.hp*sc*modeBalance().enemyHpMultiplier,max:d.hp*sc*modeBalance().enemyHpMultiplier,spd:d.spd*(1+BALANCE.waves.enemySpeedPerWave*S.wave)*(S.mod==='BLITZ'?1+BALANCE.modifiers.blitzSpeedBonus:1)*modeBalance().enemySpeedMultiplier,atk:0,hit:0,jx:(Math.random()-.5)*.18,cloak:t==='ghost'});}
-function place(c,r){if(S.over)return;if(r<S.frontier||r>=ROWS||c<0||c>=COLS)return;const x=cx_(c),y=cy_(r);
+function place(c,r){if(S.over||!S.sel)return;if(r<S.frontier||r>=ROWS||c<0||c>=COLS)return;const x=cx_(c),y=cy_(r);
  if(S.sel==='air'){if(!unlocked('air')||S.strike<1){deny(x,y,'CHARGING');return;}S.strike=0;airstrike(c);S.sel='rifle';updUI();return;}
  if(!unlocked(S.sel)){deny(x,y,'LOCKED');return;}
  const T=TYPES[S.sel],u=S.cells[r][c];
