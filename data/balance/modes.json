@@ -1,0 +1,26 @@
+{
+  "base": {
+    "enemyHpMultiplier": 1,
+    "enemySpeedMultiplier": 1,
+    "depotMultiplier": 1,
+    "depotHealMultiplier": 1,
+    "sandUpgradeHpBonus": 0.35,
+    "frontierAdvances": true
+  },
+  "compact": {
+    "enemyHpMultiplier": 1,
+    "enemySpeedMultiplier": 1,
+    "depotMultiplier": 1,
+    "depotHealMultiplier": 1,
+    "sandUpgradeHpBonus": 0.35,
+    "frontierAdvances": true
+  },
+  "dark": {
+    "enemyHpMultiplier": 2.5,
+    "enemySpeedMultiplier": 1.5,
+    "depotMultiplier": 1.5,
+    "depotHealMultiplier": 1.5,
+    "sandUpgradeHpBonus": 0.5,
+    "frontierAdvances": false
+  }
+}

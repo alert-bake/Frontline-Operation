@@ -1,0 +1,12 @@
+{
+  "passiveSupplyPerSecondPerOpenRow": 0.175,
+  "frontierBonusBase": 10,
+  "frontierBonusPerRow": 5,
+  "depotBasePayout": 2,
+  "depotPayoutPerPathATier": 1,
+  "depotDiminishingPerExtra": 0.05,
+  "depotMinimumMultiplier": 0.4,
+  "depotInterestCap": 12,
+  "depotHealBase": 1.5,
+  "depotHealPerPathBTier": 0.75
+}

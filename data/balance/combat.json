@@ -1,0 +1,13 @@
+{
+  "upgradeCostMultiplier": 0.6,
+  "upgradeCostMinimum": 10,
+  "repairCost": 5,
+  "towerRankHpBonus": 0.5,
+  "towerUpgradeHpBonus": 0.35,
+  "damagePerPathATier": 0.45,
+  "finalPathADamageMultiplier": 1.5,
+  "fireRatePerPathBTier": 0.3,
+  "rangePerPathBTier": 0.35,
+  "streakWindow": 1.6,
+  "streakBonusCap": 5
+}

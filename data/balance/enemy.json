@@ -1,0 +1,10 @@
+{
+  "regenPerSecond": 1.5,
+  "medicHeal": 2,
+  "medicInterval": 1,
+  "slowSpeedMultiplier": 0.5,
+  "attackInterval": 0.5,
+  "tankVsWallMultiplier": 2,
+  "ionSlowBase": 1.5,
+  "ionSlowPerPathBTier": 0.5
+}

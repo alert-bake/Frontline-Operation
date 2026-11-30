@@ -1,0 +1,16 @@
+{
+  "baseCount": 4,
+  "perWave": 2,
+  "modifierFromWave": 4,
+  "modifierChance": 0.55,
+  "enemyHpPerWave": 0.13,
+  "enemySpeedPerWave": 0.02,
+  "bossEvery": 5,
+  "spawnInitialDelay": 0.5,
+  "spawnBase": 1.7,
+  "spawnPerWave": 0.1,
+  "spawnMinimum": 0.42,
+  "spawnJitterMin": 0.6,
+  "spawnJitterRange": 0.8,
+  "humanWaveMultiplier": 1.6
+}
