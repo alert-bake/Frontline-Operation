@@ -1,0 +1,17 @@
+{
+  "base": [
+    "The full battlefield: seven lanes wide, twelve rows deep. Plenty of room for wide Depot banks, layered defence and second lines. The reference experience that every other mode is balanced against.",
+    "Wide lines let you spread Depots, walls and splash towers. Flank coverage matters: enemies can spawn in any of the seven lanes.",
+    "Players learning the game, economy builders and rank chasers."
+  ],
+  "compact": [
+    "The same rules, enemies, waves and ranks on a narrower grid: five lanes instead of seven. Everything is closer together, so enemies are concentrated and every tile matters.",
+    "Splash towers (Artillery, Mortar, Flame) get much stronger because enemies clump. Space is tight, so fewer Depots fit: favour quality over quantity. Bosses and Leapers have less room to be dodged.",
+    "Veterans wanting a tighter, faster challenge and bigger tiles on small screens."
+  ],
+  "dark": [
+    "Eternal Midnight has fallen. You begin with six rows of land and the frontier never moves: breaches cost HQ health only, and clearing a wave does not advance it. The first three rows of enemy territory are swallowed by darkness, so enemies are invisible until they reach row four.",
+    "Enemies have 2.5x health and move 1.5x faster. In return, Depots earn and heal 1.5x as much, and Sandbag walls gain +50% max HP per upgrade tier instead of +35%. Build a deep economy, use Ion slows and long-range splash (Artillery, Mortar) to hit enemies you cannot see yet, and keep Mines and walls at the front.",
+    "Experienced players who want a tense, high-health survival challenge."
+  ]
+}

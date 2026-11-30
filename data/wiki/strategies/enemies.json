@@ -1,0 +1,66 @@
+{
+  "inf": [
+    "Rifle, MG",
+    "Basic filler wave."
+  ],
+  "scout": [
+    "Anything; Flame, MG",
+    "Rushes the weak side before your guns warm up."
+  ],
+  "tank": [
+    "Mines, Cannon, Artillery",
+    "Crushes walls, so do not rely on Sand alone."
+  ],
+  "armor": [
+    "Artillery, Flame, Tesla, Cannon",
+    "Bullet towers deal 55% less damage."
+  ],
+  "sapper": [
+    "Kill early; Sand soaks it",
+    "Explodes on the first tower or wall it touches."
+  ],
+  "officer": [
+    "Sniper",
+    "Speeds up allies nearby. Remove it first."
+  ],
+  "boss": [
+    "Airstrike, Sniper, everything",
+    "Appears every 5 waves. Save your Strike charge."
+  ],
+  "swarm": [
+    "Flame, Artillery, Mortar",
+    "Tiny and fast but only 1 HP each."
+  ],
+  "medic": [
+    "Sniper",
+    "Heals other enemies. Kill it before the group."
+  ],
+  "shield": [
+    "Artillery, Flame, Tesla",
+    "Rifles, MG and Sniper deal 70% less."
+  ],
+  "brute": [
+    "Mines, Artillery, Sniper, Strike",
+    "Huge health and damage. Needs layered defence."
+  ],
+  "ghost": [
+    "Ion, Flame",
+    "Cloaked: the first hit only does half damage."
+  ],
+  "regen": [
+    "Sniper, Cannon burst",
+    "Heals over time, so chip damage fails."
+  ],
+  "commando": [
+    "Artillery, Mortar, Tesla",
+    "Elite and tough; resists bullets heavily."
+  ],
+  "leaper": [
+    "A second line behind the wall",
+    "Hops over the first tower. Mines do not stop it."
+  ],
+  "insul": [
+    "Cannon, Artillery, Flame, Mines",
+    "Rubber-coated: Tesla deals 80% less."
+  ]
+}

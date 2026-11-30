@@ -1,0 +1,67 @@
+{
+  "rifle": [
+    "Infantry, Scouts, Sappers",
+    "Armor, Shield",
+    "Cheap backbone of the front line. Take Path A to pierce armor."
+  ],
+  "sand": [
+    "Infantry, Sappers (stalls them)",
+    "Tanks, Brutes (crush it)",
+    "Pair with Flame so stalled enemies burn. Put Mines in front."
+  ],
+  "arty": [
+    "Swarms, clumps, Armor",
+    "Fast Scouts, Leapers",
+    "Long-range splash. Keep it in the rear and protect it with walls."
+  ],
+  "mg": [
+    "Infantry, Scouts",
+    "Armor, Shield",
+    "Fires extremely fast but short range. Needs a wall in front."
+  ],
+  "mine": [
+    "Tanks, Insulators, Brutes",
+    "Leapers (hop over it)",
+    "Ignores all resistances. Bury a row in front of your Sand."
+  ],
+  "depot": [
+    "Your economy",
+    "Sappers, Tanks",
+    "Earns supply and heals neighbours. Build 6-8 in the rear rows first."
+  ],
+  "sniper": [
+    "Medics, Officers, Bosses",
+    "Swarms, Scouts",
+    "Always targets the toughest enemy in range."
+  ],
+  "flame": [
+    "Swarms, Ghosts, Infantry",
+    "Anything out of range",
+    "Burns everything close. Excellent behind Sand walls."
+  ],
+  "tesla": [
+    "Armor, groups, Ghosts",
+    "Insulators (80% resisted)",
+    "Chain lightning ignores armor but loses power each jump."
+  ],
+  "cannon": [
+    "Armor, Insulators, Regen",
+    "Swarms",
+    "Full damage versus armor; the balanced answer to most things."
+  ],
+  "ion": [
+    "Everything (slows 50%)",
+    "Nothing in particular",
+    "Pulses and slows all in range. Stack it before Flame or Mortar."
+  ],
+  "mortar": [
+    "Clumps, Swarms, Commandos",
+    "Fast Scouts",
+    "Cheap long-range splash. Great value in numbers."
+  ],
+  "air": [
+    "Bosses, whole lanes",
+    "Nothing (needs charge)",
+    "Charges from kills. Save it for a boss or a crowded lane."
+  ]
+}

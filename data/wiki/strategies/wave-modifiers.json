@@ -1,0 +1,103 @@
+[
+  [
+    "BLITZ",
+    "From wave 4",
+    "All enemies move 35% faster.",
+    [
+      "scout",
+      "inf"
+    ],
+    "Slow them with Ion and stack Flame or MG near the front so they die before reaching your line."
+  ],
+  [
+    "HUMAN WAVE",
+    "From wave 4",
+    "60% more units, half of them basic infantry.",
+    [
+      "inf"
+    ],
+    "Splash wins: Artillery, Mortar and Flame. Walls buy time."
+  ],
+  [
+    "ARMORED COLUMN",
+    "From wave 4",
+    "Up to 65% of the wave is Armor.",
+    [
+      "armor"
+    ],
+    "Bullets do 55% less. Use Cannon, Artillery, Flame and Tesla."
+  ],
+  [
+    "NIGHT RAID",
+    "From wave 4",
+    "Many Sappers that explode on your first tower.",
+    [
+      "sapper"
+    ],
+    "Kill them early or feed them cheap Sand walls in front."
+  ],
+  [
+    "SWARM RUSH",
+    "From wave 4",
+    "70% of the wave becomes Swarm, spawning in triples.",
+    [
+      "swarm"
+    ],
+    "Flame, Artillery and Mortar clear them. Snipers are wasted."
+  ],
+  [
+    "MEDIC CORPS",
+    "From wave 4",
+    "Many Medics healing the rest of the wave.",
+    [
+      "medic",
+      "inf"
+    ],
+    "Snipe the Medics first, then the group is easy."
+  ],
+  [
+    "GHOST SQUAD",
+    "From wave 4",
+    "Half the wave is cloaked Ghosts.",
+    [
+      "ghost"
+    ],
+    "The first hit does half damage. Ion and Flame strip the cloak fast."
+  ],
+  [
+    "ELITE FORCE",
+    "From wave 4",
+    "Commandos appear in 30% of spawns.",
+    [
+      "commando"
+    ],
+    "Artillery, Mortar and Tesla. Bullets are heavily resisted."
+  ],
+  [
+    "REGENERATION",
+    "From wave 4",
+    "Many Regen units that heal over time.",
+    [
+      "regen"
+    ],
+    "Burst damage: Sniper and Cannon. Chip damage fails."
+  ],
+  [
+    "LEAP ASSAULT",
+    "From wave 4",
+    "Half the wave are Leapers that hop your first tower.",
+    [
+      "leaper"
+    ],
+    "Build a second line behind the wall. Mines will not stop them."
+  ],
+  [
+    "GROUNDED",
+    "From wave 4",
+    "Half the wave are rubber-coated Insulators.",
+    [
+      "insul"
+    ],
+    "Tesla deals 80% less. Use Cannon, Artillery, Flame and Mines."
+  ]
+]
