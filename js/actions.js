@@ -137,7 +137,7 @@ function drawUp() {
         '●'.repeat(k) +
         '○'.repeat(4 - k) +
         '</b><br>' +
-        (k >= 4 ? 'MAXED' : lk ? 'LOCKED' : '<span title=\"' + U.paths['ABC'[i]].upgrades[k].description.replaceAll('&', '&amp;').replaceAll('\"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;') + '\">' + U.paths['ABC'[i]].upgrades[k].name + '</span><br>⛁' + upCost(u, i)) +
+        (k >= 4 ? 'MAXED' : lk ? 'LOCKED' : '<span title="' + U.paths['ABC'[i]].upgrades[k].description.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;') + '">' + U.paths['ABC'[i]].upgrades[k].name + '</span><br>⛁' + upCost(u, i)) +
         '</div>';
     }
   h += '<div class="ub" data-a="s">SELL<br>⛁' + Math.floor(u.spent * 0.6) + '</div>';
