@@ -1,4 +1,5 @@
 // Game data and shared constants. Loaded in order by index.html.
+// Storage adapter: use localStorage when available, otherwise keep settings for this page session.
 const store = (() => {
   let m = {};
   try {
@@ -21,6 +22,7 @@ const store = (() => {
 let COLS = 7,
   mode = 'base';
 const fmt = (s, v = {}) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ''));
+// The loader publishes all JSON data before these scripts execute; keep the game data centralized there.
 const {
   BALANCE,
   MODES,
@@ -61,6 +63,7 @@ const pcm = {},
   pcmax = (o, s) => {
     for (const k in s) o[k] = Math.max(o[k] || 0, s[k]);
   };
+// Merge the effects granted by a unit's two upgrade paths and its crosspath level.
 function pcmk(u) {
   const o = {},
     t = u.t;
@@ -78,12 +81,14 @@ function pcmk(u) {
   if (PCL[t]) pcmax(o, PCL[t][u.pc | 0]);
   return o;
 }
+// Cache the merged upgrade effects because combat asks for them repeatedly.
 const pcx = (u) => {
   if (!PCL[u.t]) return E0;
   const k = u.t + u.pa + u.pb + (u.pc | 0);
   return pcm[k] || (pcm[k] = pcmk(u));
 };
 const pv = (u, i) => [u.pa, u.pb, u.pc | 0][i];
+// A path is capped at level 4; reaching level 3 on another path blocks further investment here.
 const lockd = (u, i) => {
   const p = [u.pa, u.pb, u.pc | 0];
   return p[i] >= 4 || (p[i] >= 2 && p.some((v, j) => j !== i && v > 2));
