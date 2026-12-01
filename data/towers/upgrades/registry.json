@@ -10,36 +10,50 @@
               "path": "A",
               "tier": 1,
               "name": "Hollow Point",
-              "description": "Increases attack damage.",
+              "description": "+45% damage.",
               "cost": 12,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "damageBonus": 0.45
+              }
             },
             {
               "path": "A",
               "tier": 2,
               "name": "Armor Piercing",
-              "description": "Increases attack damage.",
+              "description": "+45% damage. ignores standard bullet armor reduction.",
               "cost": 24,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "damageBonus": 0.45,
+                "armorPierce": true
+              }
             },
             {
               "path": "A",
               "tier": 3,
               "name": "Marksman",
-              "description": "Increases attack damage. Shots pass through 1 additional enemies.",
+              "description": "+45% damage. shots pass through 1 additional enemies.",
               "cost": 36,
               "effects": {
                 "pierce": 1
+              },
+              "modifiers": {
+                "damageBonus": 0.45
               }
             },
             {
               "path": "A",
               "tier": 4,
               "name": "Deadeye",
-              "description": "Increases attack damage. Shots pass through 2 additional enemies.",
+              "description": "+45% damage. final-tier damage multiplier x1.5. shots pass through 2 additional enemies.",
               "cost": 48,
               "effects": {
                 "pierce": 2
+              },
+              "modifiers": {
+                "damageBonus": 0.45,
+                "finalDamageMultiplier": 1.5
               }
             }
           ]
@@ -51,37 +65,53 @@
               "path": "B",
               "tier": 1,
               "name": "Fast Bolt",
-              "description": "Improves firing speed and range.",
+              "description": "+30% fire rate and +0.35 range.",
               "cost": 12,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "fireRateBonus": 0.3,
+                "rangeBonus": 0.35
+              }
             },
             {
               "path": "B",
               "tier": 2,
               "name": "Long Barrel",
-              "description": "Improves firing speed and range.",
+              "description": "+30% fire rate and +0.35 range.",
               "cost": 24,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "fireRateBonus": 0.3,
+                "rangeBonus": 0.35
+              }
             },
             {
               "path": "B",
               "tier": 3,
               "name": "Rapid Fire",
-              "description": "Improves firing speed and range. Fires in bursts of 2 rounds.",
+              "description": "+30% fire rate and +0.35 range. fires in bursts of 2 rounds.",
               "cost": 36,
               "effects": {
                 "burst": 2
+              },
+              "modifiers": {
+                "fireRateBonus": 0.3,
+                "rangeBonus": 0.35
               }
             },
             {
               "path": "B",
               "tier": 4,
               "name": "Hail of Lead",
-              "description": "Improves firing speed and range. Fires in bursts of 4 rounds. Multiplies damage by 0.8.",
+              "description": "+30% fire rate and +0.35 range. fires in bursts of 4 rounds. multiplies damage by 0.8.",
               "cost": 48,
               "effects": {
                 "burst": 4,
                 "dmg": 0.8
+              },
+              "modifiers": {
+                "fireRateBonus": 0.3,
+                "rangeBonus": 0.35
               }
             }
           ]
@@ -93,42 +123,46 @@
               "path": "C",
               "tier": 1,
               "name": "Crit Rounds",
-              "description": "Adds a specialized upgrade effect. 20% chance to deal triple damage.",
+              "description": "20% chance to deal triple damage.",
               "cost": 12,
               "effects": {
                 "crit": 0.2
-              }
+              },
+              "modifiers": {}
             },
             {
               "path": "C",
               "tier": 2,
               "name": "Twin Shot",
-              "description": "Adds a specialized upgrade effect. Hits 1 additional target per shot.",
+              "description": "hits 1 additional enemies per shot.",
               "cost": 24,
               "effects": {
                 "multi": 1
-              }
+              },
+              "modifiers": {}
             },
             {
               "path": "C",
               "tier": 3,
               "name": "Executioner",
-              "description": "Adds a specialized upgrade effect. Executes non-boss enemies below 25% of base health.",
+              "description": "executes non-boss enemies below 25% of base health.",
               "cost": 36,
               "effects": {
                 "exec": 0.25
-              }
+              },
+              "modifiers": {}
             },
             {
               "path": "C",
               "tier": 4,
               "name": "Bounty Hunter",
-              "description": "Adds a specialized upgrade effect. Awards 5 extra supply per kill. 30% chance to deal triple damage.",
+              "description": "awards 5 extra supply per kill. 30% chance to deal triple damage.",
               "cost": 48,
               "effects": {
                 "bounty": 5,
                 "crit": 0.3
-              }
+              },
+              "modifiers": {}
             }
           ]
         }
@@ -143,36 +177,50 @@
               "path": "A",
               "tier": 1,
               "name": "Heavy Rounds",
-              "description": "Increases attack damage.",
+              "description": "+45% damage.",
               "cost": 21,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "damageBonus": 0.45
+              }
             },
             {
               "path": "A",
               "tier": 2,
               "name": "AP Belt",
-              "description": "Increases attack damage.",
+              "description": "+45% damage. ignores standard bullet armor reduction.",
               "cost": 42,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "damageBonus": 0.45,
+                "armorPierce": true
+              }
             },
             {
               "path": "A",
               "tier": 3,
               "name": "Tracer Fire",
-              "description": "Increases attack damage. Shots pass through 1 additional enemies.",
+              "description": "+45% damage. shots pass through 1 additional enemies.",
               "cost": 63,
               "effects": {
                 "pierce": 1
+              },
+              "modifiers": {
+                "damageBonus": 0.45
               }
             },
             {
               "path": "A",
               "tier": 4,
               "name": "Minigun",
-              "description": "Increases attack damage. Shots pass through 2 additional enemies.",
+              "description": "+45% damage. final-tier damage multiplier x1.5. shots pass through 2 additional enemies.",
               "cost": 84,
               "effects": {
                 "pierce": 2
+              },
+              "modifiers": {
+                "damageBonus": 0.45,
+                "finalDamageMultiplier": 1.5
               }
             }
           ]
@@ -184,38 +232,54 @@
               "path": "B",
               "tier": 1,
               "name": "Cooled Barrel",
-              "description": "Improves firing speed and range.",
+              "description": "+30% fire rate and +0.35 range.",
               "cost": 21,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "fireRateBonus": 0.3,
+                "rangeBonus": 0.35
+              }
             },
             {
               "path": "B",
               "tier": 2,
               "name": "Drum Mag",
-              "description": "Improves firing speed and range.",
+              "description": "+30% fire rate and +0.35 range.",
               "cost": 42,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "fireRateBonus": 0.3,
+                "rangeBonus": 0.35
+              }
             },
             {
               "path": "B",
               "tier": 3,
               "name": "Overdrive",
-              "description": "Improves firing speed and range. Fires in bursts of 3 rounds. Multiplies damage by 0.8.",
+              "description": "+30% fire rate and +0.35 range. fires in bursts of 3 rounds. multiplies damage by 0.8.",
               "cost": 63,
               "effects": {
                 "burst": 3,
                 "dmg": 0.8
+              },
+              "modifiers": {
+                "fireRateBonus": 0.3,
+                "rangeBonus": 0.35
               }
             },
             {
               "path": "B",
               "tier": 4,
               "name": "Storm",
-              "description": "Improves firing speed and range. Fires in bursts of 6 rounds. Multiplies damage by 0.7.",
+              "description": "+30% fire rate and +0.35 range. fires in bursts of 6 rounds. multiplies damage by 0.7.",
               "cost": 84,
               "effects": {
                 "burst": 6,
                 "dmg": 0.7
+              },
+              "modifiers": {
+                "fireRateBonus": 0.3,
+                "rangeBonus": 0.35
               }
             }
           ]
@@ -227,43 +291,47 @@
               "path": "C",
               "tier": 1,
               "name": "Suppress",
-              "description": "Adds a specialized upgrade effect. Slows enemies for 0.6 seconds.",
+              "description": "slows enemies for 0.6s.",
               "cost": 21,
               "effects": {
                 "slow": 0.6
-              }
+              },
+              "modifiers": {}
             },
             {
               "path": "C",
               "tier": 2,
               "name": "Wide Spray",
-              "description": "Adds a specialized upgrade effect. Hits 1 additional target per shot.",
+              "description": "hits 1 additional enemies per shot.",
               "cost": 42,
               "effects": {
                 "multi": 1
-              }
+              },
+              "modifiers": {}
             },
             {
               "path": "C",
               "tier": 3,
               "name": "Shock Rounds",
-              "description": "Adds a specialized upgrade effect. Slows enemies for 1.2 seconds. Multiplies damage by 1.2.",
+              "description": "slows enemies for 1.2s. multiplies damage by 1.2.",
               "cost": 63,
               "effects": {
                 "slow": 1.2,
                 "dmg": 1.2
-              }
+              },
+              "modifiers": {}
             },
             {
               "path": "C",
               "tier": 4,
               "name": "Lockdown",
-              "description": "Adds a specialized upgrade effect. Hits 2 additional targets per shot. Slows enemies for 2 seconds.",
+              "description": "hits 2 additional enemies per shot. slows enemies for 2s.",
               "cost": 84,
               "effects": {
                 "multi": 2,
                 "slow": 2
-              }
+              },
+              "modifiers": {}
             }
           ]
         }
@@ -278,37 +346,50 @@
               "path": "A",
               "tier": 1,
               "name": "HE Shells",
-              "description": "Increases attack damage.",
+              "description": "+45% damage.",
               "cost": 30,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "damageBonus": 0.45
+              }
             },
             {
               "path": "A",
               "tier": 2,
               "name": "Heavy Shells",
-              "description": "Increases attack damage.",
+              "description": "+45% damage.",
               "cost": 60,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "damageBonus": 0.45
+              }
             },
             {
               "path": "A",
               "tier": 3,
               "name": "Cluster",
-              "description": "Increases attack damage. Splits shells into 3 bomblets.",
+              "description": "+45% damage. splits shells into 3 bomblets.",
               "cost": 90,
               "effects": {
                 "cluster": 3
+              },
+              "modifiers": {
+                "damageBonus": 0.45
               }
             },
             {
               "path": "A",
               "tier": 4,
               "name": "Nuke Shell",
-              "description": "Increases attack damage. Splits shells into 5 bomblets. Increases splash radius by 1.2x.",
+              "description": "+45% damage. final-tier damage multiplier x1.5. splits shells into 5 bomblets. increases splash radius by 1.2x.",
               "cost": 120,
               "effects": {
                 "cluster": 5,
                 "sp": 1.2
+              },
+              "modifiers": {
+                "damageBonus": 0.45,
+                "finalDamageMultiplier": 1.5
               }
             }
           ]
@@ -320,36 +401,52 @@
               "path": "B",
               "tier": 1,
               "name": "Auto-loader",
-              "description": "Improves firing speed and range.",
+              "description": "+30% fire rate and +0.35 range.",
               "cost": 30,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "fireRateBonus": 0.3,
+                "rangeBonus": 0.35
+              }
             },
             {
               "path": "B",
               "tier": 2,
               "name": "Spotter",
-              "description": "Improves firing speed and range.",
+              "description": "+30% fire rate and +0.35 range.",
               "cost": 60,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "fireRateBonus": 0.3,
+                "rangeBonus": 0.35
+              }
             },
             {
               "path": "B",
               "tier": 3,
               "name": "Rocket Pods",
-              "description": "Improves firing speed and range. Adds 2 extra shells to each salvo.",
+              "description": "+30% fire rate and +0.35 range. adds 2 extra shells to each salvo.",
               "cost": 90,
               "effects": {
                 "salvo": 2
+              },
+              "modifiers": {
+                "fireRateBonus": 0.3,
+                "rangeBonus": 0.35
               }
             },
             {
               "path": "B",
               "tier": 4,
               "name": "Barrage",
-              "description": "Improves firing speed and range. Adds 4 extra shells to each salvo.",
+              "description": "+30% fire rate and +0.35 range. adds 4 extra shells to each salvo.",
               "cost": 120,
               "effects": {
                 "salvo": 4
+              },
+              "modifiers": {
+                "fireRateBonus": 0.3,
+                "rangeBonus": 0.35
               }
             }
           ]
@@ -361,43 +458,47 @@
               "path": "C",
               "tier": 1,
               "name": "Wide Blast",
-              "description": "Adds a specialized upgrade effect. Increases splash radius by 1.3x.",
+              "description": "increases splash radius by 1.3x.",
               "cost": 30,
               "effects": {
                 "sp": 1.3
-              }
+              },
+              "modifiers": {}
             },
             {
               "path": "C",
               "tier": 2,
               "name": "Stun Shells",
-              "description": "Adds a specialized upgrade effect. Slows enemies for 1.5 seconds.",
+              "description": "slows enemies for 1.5s.",
               "cost": 60,
               "effects": {
                 "slow": 1.5
-              }
+              },
+              "modifiers": {}
             },
             {
               "path": "C",
               "tier": 3,
               "name": "Firestorm",
-              "description": "Adds a specialized upgrade effect. Burns for 3 seconds at 40% of hit damage per second. Increases splash radius by 1.5x.",
+              "description": "burns for 3s at 40% of hit damage per second. increases splash radius by 1.5x.",
               "cost": 90,
               "effects": {
                 "burn": 0.4,
                 "sp": 1.5
-              }
+              },
+              "modifiers": {}
             },
             {
               "path": "C",
               "tier": 4,
               "name": "Scorched Earth",
-              "description": "Adds a specialized upgrade effect. Burns for 3 seconds at 80% of hit damage per second. Increases splash radius by 1.8x.",
+              "description": "burns for 3s at 80% of hit damage per second. increases splash radius by 1.8x.",
               "cost": 120,
               "effects": {
                 "burn": 0.8,
                 "sp": 1.8
-              }
+              },
+              "modifiers": {}
             }
           ]
         }
@@ -412,36 +513,50 @@
               "path": "A",
               "tier": 1,
               "name": "Match Rounds",
-              "description": "Increases attack damage.",
+              "description": "+45% damage.",
               "cost": 36,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "damageBonus": 0.45
+              }
             },
             {
               "path": "A",
               "tier": 2,
               "name": "AP Rounds",
-              "description": "Increases attack damage.",
+              "description": "+45% damage. ignores standard bullet armor reduction.",
               "cost": 72,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "damageBonus": 0.45,
+                "armorPierce": true
+              }
             },
             {
               "path": "A",
               "tier": 3,
               "name": "Anti-Materiel",
-              "description": "Increases attack damage. Shots pass through 3 additional enemies.",
+              "description": "+45% damage. shots pass through 3 additional enemies.",
               "cost": 108,
               "effects": {
                 "pierce": 3
+              },
+              "modifiers": {
+                "damageBonus": 0.45
               }
             },
             {
               "path": "A",
               "tier": 4,
               "name": "One Shot",
-              "description": "Increases attack damage. Shots pass through 6 additional enemies.",
+              "description": "+45% damage. final-tier damage multiplier x1.5. shots pass through 6 additional enemies.",
               "cost": 144,
               "effects": {
                 "pierce": 6
+              },
+              "modifiers": {
+                "damageBonus": 0.45,
+                "finalDamageMultiplier": 1.5
               }
             }
           ]
@@ -453,36 +568,52 @@
               "path": "B",
               "tier": 1,
               "name": "Bolt Action",
-              "description": "Improves firing speed and range.",
+              "description": "+30% fire rate and +0.35 range.",
               "cost": 36,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "fireRateBonus": 0.3,
+                "rangeBonus": 0.35
+              }
             },
             {
               "path": "B",
               "tier": 2,
               "name": "Scope",
-              "description": "Improves firing speed and range.",
+              "description": "+30% fire rate and +0.35 range.",
               "cost": 72,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "fireRateBonus": 0.3,
+                "rangeBonus": 0.35
+              }
             },
             {
               "path": "B",
               "tier": 3,
               "name": "Drone Spotter",
-              "description": "Improves firing speed and range. Adds 1 range.",
+              "description": "+30% fire rate and +0.35 range. adds 1 range.",
               "cost": 108,
               "effects": {
                 "rng": 1
+              },
+              "modifiers": {
+                "fireRateBonus": 0.3,
+                "rangeBonus": 0.35
               }
             },
             {
               "path": "B",
               "tier": 4,
               "name": "Ghost",
-              "description": "Improves firing speed and range. 35% chance of a greatly shortened reload.",
+              "description": "+30% fire rate and +0.35 range. 35% chance of a shortened reload.",
               "cost": 144,
               "effects": {
                 "free": 0.35
+              },
+              "modifiers": {
+                "fireRateBonus": 0.3,
+                "rangeBonus": 0.35
               }
             }
           ]
@@ -494,42 +625,46 @@
               "path": "C",
               "tier": 1,
               "name": "Crosshair",
-              "description": "Adds a specialized upgrade effect. 30% chance to deal triple damage.",
+              "description": "30% chance to deal triple damage.",
               "cost": 36,
               "effects": {
                 "crit": 0.3
-              }
+              },
+              "modifiers": {}
             },
             {
               "path": "C",
               "tier": 2,
               "name": "Long Scope",
-              "description": "Adds a specialized upgrade effect. Adds 2 range.",
+              "description": "adds 2 range.",
               "cost": 72,
               "effects": {
                 "rng": 2
-              }
+              },
+              "modifiers": {}
             },
             {
               "path": "C",
               "tier": 3,
               "name": "Headhunter",
-              "description": "Adds a specialized upgrade effect. Executes non-boss enemies below 35% of base health.",
+              "description": "executes non-boss enemies below 35% of base health.",
               "cost": 108,
               "effects": {
                 "exec": 0.35
-              }
+              },
+              "modifiers": {}
             },
             {
               "path": "C",
               "tier": 4,
               "name": "Bounty Contract",
-              "description": "Adds a specialized upgrade effect. Awards 10 extra supply per kill. Executes non-boss enemies below 45% of base health.",
+              "description": "awards 10 extra supply per kill. executes non-boss enemies below 45% of base health.",
               "cost": 144,
               "effects": {
                 "bounty": 10,
                 "exec": 0.45
-              }
+              },
+              "modifiers": {}
             }
           ]
         }
@@ -544,36 +679,49 @@
               "path": "A",
               "tier": 1,
               "name": "Napalm",
-              "description": "Increases attack damage.",
+              "description": "+45% damage.",
               "cost": 27,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "damageBonus": 0.45
+              }
             },
             {
               "path": "A",
               "tier": 2,
               "name": "Thermite",
-              "description": "Increases attack damage.",
+              "description": "+45% damage.",
               "cost": 54,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "damageBonus": 0.45
+              }
             },
             {
               "path": "A",
               "tier": 3,
               "name": "Inferno",
-              "description": "Increases attack damage. Burns for 3 seconds at 60% of hit damage per second.",
+              "description": "+45% damage. burns for 3s at 60% of hit damage per second.",
               "cost": 81,
               "effects": {
                 "burn": 0.6
+              },
+              "modifiers": {
+                "damageBonus": 0.45
               }
             },
             {
               "path": "A",
               "tier": 4,
               "name": "Dragon Breath",
-              "description": "Increases attack damage. Burns for 3 seconds at 120% of hit damage per second.",
+              "description": "+45% damage. final-tier damage multiplier x1.5. burns for 3s at 120% of hit damage per second.",
               "cost": 108,
               "effects": {
                 "burn": 1.2
+              },
+              "modifiers": {
+                "damageBonus": 0.45,
+                "finalDamageMultiplier": 1.5
               }
             }
           ]
@@ -585,36 +733,52 @@
               "path": "B",
               "tier": 1,
               "name": "Pressure",
-              "description": "Improves firing speed and range.",
+              "description": "+30% fire rate and +0.35 range.",
               "cost": 27,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "fireRateBonus": 0.3,
+                "rangeBonus": 0.35
+              }
             },
             {
               "path": "B",
               "tier": 2,
               "name": "Long Nozzle",
-              "description": "Improves firing speed and range.",
+              "description": "+30% fire rate and +0.35 range.",
               "cost": 54,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "fireRateBonus": 0.3,
+                "rangeBonus": 0.35
+              }
             },
             {
               "path": "B",
               "tier": 3,
               "name": "Twin Jets",
-              "description": "Improves firing speed and range. Knocks enemies back 0.12 tiles.",
+              "description": "+30% fire rate and +0.35 range. knocks enemies back 0.12 tiles.",
               "cost": 81,
               "effects": {
                 "push": 0.12
+              },
+              "modifiers": {
+                "fireRateBonus": 0.3,
+                "rangeBonus": 0.35
               }
             },
             {
               "path": "B",
               "tier": 4,
               "name": "Hellstorm",
-              "description": "Improves firing speed and range. Knocks enemies back 0.25 tiles.",
+              "description": "+30% fire rate and +0.35 range. knocks enemies back 0.25 tiles.",
               "cost": 108,
               "effects": {
                 "push": 0.25
+              },
+              "modifiers": {
+                "fireRateBonus": 0.3,
+                "rangeBonus": 0.35
               }
             }
           ]
@@ -626,43 +790,47 @@
               "path": "C",
               "tier": 1,
               "name": "Smolder",
-              "description": "Adds a specialized upgrade effect. Burns for 3 seconds at 50% of hit damage per second.",
+              "description": "burns for 3s at 50% of hit damage per second.",
               "cost": 27,
               "effects": {
                 "burn": 0.5
-              }
+              },
+              "modifiers": {}
             },
             {
               "path": "C",
               "tier": 2,
               "name": "Choking Smoke",
-              "description": "Adds a specialized upgrade effect. Slows enemies for 0.8 seconds.",
+              "description": "slows enemies for 0.8s.",
               "cost": 54,
               "effects": {
                 "slow": 0.8
-              }
+              },
+              "modifiers": {}
             },
             {
               "path": "C",
               "tier": 3,
               "name": "Fuel Tank",
-              "description": "Adds a specialized upgrade effect. Adds 0.8 range. Burns for 3 seconds at 100% of hit damage per second.",
+              "description": "adds 0.8 range. burns for 3s at 100% of hit damage per second.",
               "cost": 81,
               "effects": {
                 "rng": 0.8,
                 "burn": 1
-              }
+              },
+              "modifiers": {}
             },
             {
               "path": "C",
               "tier": 4,
               "name": "Wildfire",
-              "description": "Adds a specialized upgrade effect. Burns for 3 seconds at 160% of hit damage per second. Increases fire rate by 1.4x.",
+              "description": "burns for 3s at 160% of hit damage per second. multiplies fire rate by 1.4.",
               "cost": 108,
               "effects": {
                 "burn": 1.6,
                 "rate": 1.4
-              }
+              },
+              "modifiers": {}
             }
           ]
         }
@@ -677,36 +845,53 @@
               "path": "A",
               "tier": 1,
               "name": "Voltage",
-              "description": "Increases attack damage.",
+              "description": "+45% damage. adds a chain jump every two tiers.",
               "cost": 42,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "damageBonus": 0.45,
+                "chainTierBonus": 0.5
+              }
             },
             {
               "path": "A",
               "tier": 2,
               "name": "Overcharge",
-              "description": "Increases attack damage.",
+              "description": "+45% damage. adds a chain jump every two tiers.",
               "cost": 84,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "damageBonus": 0.45,
+                "chainTierBonus": 0.5
+              }
             },
             {
               "path": "A",
               "tier": 3,
               "name": "Chain Surge",
-              "description": "Increases attack damage. Adds 1 chain jumps.",
+              "description": "+45% damage. adds a chain jump every two tiers. adds 1 chain jumps.",
               "cost": 126,
               "effects": {
                 "chain": 1
+              },
+              "modifiers": {
+                "damageBonus": 0.45,
+                "chainTierBonus": 0.5
               }
             },
             {
               "path": "A",
               "tier": 4,
               "name": "Thunder God",
-              "description": "Increases attack damage. Adds 2 chain jumps.",
+              "description": "+45% damage. final-tier damage multiplier x1.5. adds a chain jump every two tiers. adds 2 chain jumps.",
               "cost": 168,
               "effects": {
                 "chain": 2
+              },
+              "modifiers": {
+                "damageBonus": 0.45,
+                "chainTierBonus": 0.5,
+                "finalDamageMultiplier": 1.5
               }
             }
           ]
@@ -718,36 +903,52 @@
               "path": "B",
               "tier": 1,
               "name": "Capacitors",
-              "description": "Improves firing speed and range.",
+              "description": "+30% fire rate and +0.35 range.",
               "cost": 42,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "fireRateBonus": 0.3,
+                "rangeBonus": 0.35
+              }
             },
             {
               "path": "B",
               "tier": 2,
               "name": "Coil Range",
-              "description": "Improves firing speed and range.",
+              "description": "+30% fire rate and +0.35 range.",
               "cost": 84,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "fireRateBonus": 0.3,
+                "rangeBonus": 0.35
+              }
             },
             {
               "path": "B",
               "tier": 3,
               "name": "Fast Arc",
-              "description": "Improves firing speed and range. Slows enemies for 0.6 seconds.",
+              "description": "+30% fire rate and +0.35 range. slows enemies for 0.6s.",
               "cost": 126,
               "effects": {
                 "slow": 0.6
+              },
+              "modifiers": {
+                "fireRateBonus": 0.3,
+                "rangeBonus": 0.35
               }
             },
             {
               "path": "B",
               "tier": 4,
               "name": "Storm Lord",
-              "description": "Improves firing speed and range. Slows enemies for 1.2 seconds.",
+              "description": "+30% fire rate and +0.35 range. slows enemies for 1.2s.",
               "cost": 168,
               "effects": {
                 "slow": 1.2
+              },
+              "modifiers": {
+                "fireRateBonus": 0.3,
+                "rangeBonus": 0.35
               }
             }
           ]
@@ -759,44 +960,48 @@
               "path": "C",
               "tier": 1,
               "name": "Arc Split",
-              "description": "Adds a specialized upgrade effect. Adds 2 chain jumps.",
+              "description": "adds 2 chain jumps.",
               "cost": 42,
               "effects": {
                 "chain": 2
-              }
+              },
+              "modifiers": {}
             },
             {
               "path": "C",
               "tier": 2,
               "name": "Stun Coil",
-              "description": "Adds a specialized upgrade effect. Slows enemies for 0.7 seconds.",
+              "description": "slows enemies for 0.7s.",
               "cost": 84,
               "effects": {
                 "slow": 0.7
-              }
+              },
+              "modifiers": {}
             },
             {
               "path": "C",
               "tier": 3,
               "name": "Storm Cloud",
-              "description": "Adds a specialized upgrade effect. Adds 4 chain jumps. Adds 0.8 range.",
+              "description": "adds 4 chain jumps. adds 0.8 range.",
               "cost": 126,
               "effects": {
                 "chain": 4,
                 "rng": 0.8
-              }
+              },
+              "modifiers": {}
             },
             {
               "path": "C",
               "tier": 4,
               "name": "Thor",
-              "description": "Adds a specialized upgrade effect. Adds 6 chain jumps. Slows enemies for 1.2 seconds. Multiplies damage by 1.3.",
+              "description": "adds 6 chain jumps. slows enemies for 1.2s. multiplies damage by 1.3.",
               "cost": 168,
               "effects": {
                 "chain": 6,
                 "slow": 1.2,
                 "dmg": 1.3
-              }
+              },
+              "modifiers": {}
             }
           ]
         }
@@ -811,36 +1016,49 @@
               "path": "A",
               "tier": 1,
               "name": "Heavy Shot",
-              "description": "Increases attack damage.",
+              "description": "+45% damage.",
               "cost": 24,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "damageBonus": 0.45
+              }
             },
             {
               "path": "A",
               "tier": 2,
               "name": "Piercing Shell",
-              "description": "Increases attack damage.",
+              "description": "+45% damage.",
               "cost": 48,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "damageBonus": 0.45
+              }
             },
             {
               "path": "A",
               "tier": 3,
               "name": "Siege Round",
-              "description": "Increases attack damage. Shots pass through 1 additional enemies.",
+              "description": "+45% damage. shots pass through 1 additional enemies.",
               "cost": 72,
               "effects": {
                 "pierce": 1
+              },
+              "modifiers": {
+                "damageBonus": 0.45
               }
             },
             {
               "path": "A",
               "tier": 4,
               "name": "Titan Shell",
-              "description": "Increases attack damage. Shots pass through 2 additional enemies.",
+              "description": "+45% damage. final-tier damage multiplier x1.5. shots pass through 2 additional enemies.",
               "cost": 96,
               "effects": {
                 "pierce": 2
+              },
+              "modifiers": {
+                "damageBonus": 0.45,
+                "finalDamageMultiplier": 1.5
               }
             }
           ]
@@ -852,38 +1070,54 @@
               "path": "B",
               "tier": 1,
               "name": "Quick Load",
-              "description": "Improves firing speed and range.",
+              "description": "+30% fire rate and +0.35 range.",
               "cost": 24,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "fireRateBonus": 0.3,
+                "rangeBonus": 0.35
+              }
             },
             {
               "path": "B",
               "tier": 2,
               "name": "Extended Barrel",
-              "description": "Improves firing speed and range.",
+              "description": "+30% fire rate and +0.35 range.",
               "cost": 48,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "fireRateBonus": 0.3,
+                "rangeBonus": 0.35
+              }
             },
             {
               "path": "B",
               "tier": 3,
               "name": "Double Barrel",
-              "description": "Improves firing speed and range. Fires in bursts of 2 rounds. Multiplies damage by 0.8.",
+              "description": "+30% fire rate and +0.35 range. fires in bursts of 2 rounds. multiplies damage by 0.8.",
               "cost": 72,
               "effects": {
                 "burst": 2,
                 "dmg": 0.8
+              },
+              "modifiers": {
+                "fireRateBonus": 0.3,
+                "rangeBonus": 0.35
               }
             },
             {
               "path": "B",
               "tier": 4,
               "name": "Gatling Cannon",
-              "description": "Improves firing speed and range. Fires in bursts of 4 rounds. Multiplies damage by 0.7.",
+              "description": "+30% fire rate and +0.35 range. fires in bursts of 4 rounds. multiplies damage by 0.7.",
               "cost": 96,
               "effects": {
                 "burst": 4,
                 "dmg": 0.7
+              },
+              "modifiers": {
+                "fireRateBonus": 0.3,
+                "rangeBonus": 0.35
               }
             }
           ]
@@ -895,43 +1129,47 @@
               "path": "C",
               "tier": 1,
               "name": "Hot Shot",
-              "description": "Adds a specialized upgrade effect. Burns for 3 seconds at 30% of hit damage per second.",
+              "description": "burns for 3s at 30% of hit damage per second.",
               "cost": 24,
               "effects": {
                 "burn": 0.3
-              }
+              },
+              "modifiers": {}
             },
             {
               "path": "C",
               "tier": 2,
               "name": "Concussion",
-              "description": "Adds a specialized upgrade effect. Slows enemies for 1 seconds.",
+              "description": "slows enemies for 1s.",
               "cost": 48,
               "effects": {
                 "slow": 1
-              }
+              },
+              "modifiers": {}
             },
             {
               "path": "C",
               "tier": 3,
               "name": "Execution Shell",
-              "description": "Adds a specialized upgrade effect. Executes non-boss enemies below 20% of base health.",
+              "description": "executes non-boss enemies below 20% of base health.",
               "cost": 72,
               "effects": {
                 "exec": 0.2
-              }
+              },
+              "modifiers": {}
             },
             {
               "path": "C",
               "tier": 4,
               "name": "Siege Master",
-              "description": "Adds a specialized upgrade effect. Burns for 3 seconds at 70% of hit damage per second. Executes non-boss enemies below 30% of base health. Hits 1 additional target per shot.",
+              "description": "burns for 3s at 70% of hit damage per second. executes non-boss enemies below 30% of base health. hits 1 additional enemies per shot.",
               "cost": 96,
               "effects": {
                 "burn": 0.7,
                 "exec": 0.3,
                 "multi": 1
-              }
+              },
+              "modifiers": {}
             }
           ]
         }
@@ -946,36 +1184,49 @@
               "path": "A",
               "tier": 1,
               "name": "Ion Charge",
-              "description": "Increases attack damage.",
+              "description": "+45% damage.",
               "cost": 45,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "damageBonus": 0.45
+              }
             },
             {
               "path": "A",
               "tier": 2,
               "name": "Disruptor",
-              "description": "Increases attack damage.",
+              "description": "+45% damage.",
               "cost": 90,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "damageBonus": 0.45
+              }
             },
             {
               "path": "A",
               "tier": 3,
               "name": "Shield Breaker",
-              "description": "Increases attack damage. Makes enemies take 10% more damage.",
+              "description": "+45% damage. makes enemies take 10% more damage.",
               "cost": 135,
               "effects": {
                 "vuln": 0.1
+              },
+              "modifiers": {
+                "damageBonus": 0.45
               }
             },
             {
               "path": "A",
               "tier": 4,
               "name": "Overload",
-              "description": "Increases attack damage. Makes enemies take 25% more damage.",
+              "description": "+45% damage. final-tier damage multiplier x1.5. makes enemies take 25% more damage.",
               "cost": 180,
               "effects": {
                 "vuln": 0.25
+              },
+              "modifiers": {
+                "damageBonus": 0.45,
+                "finalDamageMultiplier": 1.5
               }
             }
           ]
@@ -987,36 +1238,56 @@
               "path": "B",
               "tier": 1,
               "name": "Cryo Field",
-              "description": "Improves firing speed and range.",
+              "description": "+30% fire rate and +0.35 range. +0.5s ion slow duration.",
               "cost": 45,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "fireRateBonus": 0.3,
+                "rangeBonus": 0.35,
+                "ionSlowBonus": 0.5
+              }
             },
             {
               "path": "B",
               "tier": 2,
               "name": "Wide Field",
-              "description": "Improves firing speed and range.",
+              "description": "+30% fire rate and +0.35 range. +0.5s ion slow duration.",
               "cost": 90,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "fireRateBonus": 0.3,
+                "rangeBonus": 0.35,
+                "ionSlowBonus": 0.5
+              }
             },
             {
               "path": "B",
               "tier": 3,
               "name": "Stasis",
-              "description": "Improves firing speed and range. Extends the slow duration to 3 seconds.",
+              "description": "+30% fire rate and +0.35 range. +0.5s ion slow duration. extends slow duration to 3s.",
               "cost": 135,
               "effects": {
                 "slowb": 3
+              },
+              "modifiers": {
+                "fireRateBonus": 0.3,
+                "rangeBonus": 0.35,
+                "ionSlowBonus": 0.5
               }
             },
             {
               "path": "B",
               "tier": 4,
               "name": "Time Lock",
-              "description": "Improves firing speed and range. Extends the slow duration to 5 seconds.",
+              "description": "+30% fire rate and +0.35 range. +0.5s ion slow duration. extends slow duration to 5s.",
               "cost": 180,
               "effects": {
                 "slowb": 5
+              },
+              "modifiers": {
+                "fireRateBonus": 0.3,
+                "rangeBonus": 0.35,
+                "ionSlowBonus": 0.5
               }
             }
           ]
@@ -1028,43 +1299,47 @@
               "path": "C",
               "tier": 1,
               "name": "Weaken",
-              "description": "Adds a specialized upgrade effect. Makes enemies take 15% more damage.",
+              "description": "makes enemies take 15% more damage.",
               "cost": 45,
               "effects": {
                 "vuln": 0.15
-              }
+              },
+              "modifiers": {}
             },
             {
               "path": "C",
               "tier": 2,
               "name": "Deep Weaken",
-              "description": "Adds a specialized upgrade effect. Makes enemies take 30% more damage.",
+              "description": "makes enemies take 30% more damage.",
               "cost": 90,
               "effects": {
                 "vuln": 0.3
-              }
+              },
+              "modifiers": {}
             },
             {
               "path": "C",
               "tier": 3,
               "name": "Entropy",
-              "description": "Adds a specialized upgrade effect. Makes enemies take 45% more damage. Adds 0.8 range.",
+              "description": "makes enemies take 45% more damage. adds 0.8 range.",
               "cost": 135,
               "effects": {
                 "vuln": 0.45,
                 "rng": 0.8
-              }
+              },
+              "modifiers": {}
             },
             {
               "path": "C",
               "tier": 4,
               "name": "Void",
-              "description": "Adds a specialized upgrade effect. Makes enemies take 70% more damage. Awards 2 extra supply per kill.",
+              "description": "makes enemies take 70% more damage. awards 2 extra supply per kill.",
               "cost": 180,
               "effects": {
                 "vuln": 0.7,
                 "bounty": 2
-              }
+              },
+              "modifiers": {}
             }
           ]
         }
@@ -1079,36 +1354,49 @@
               "path": "A",
               "tier": 1,
               "name": "Frag Shells",
-              "description": "Increases attack damage.",
+              "description": "+45% damage.",
               "cost": 33,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "damageBonus": 0.45
+              }
             },
             {
               "path": "A",
               "tier": 2,
               "name": "Big Blast",
-              "description": "Increases attack damage.",
+              "description": "+45% damage.",
               "cost": 66,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "damageBonus": 0.45
+              }
             },
             {
               "path": "A",
               "tier": 3,
               "name": "Napalm Mortar",
-              "description": "Increases attack damage. Burns for 3 seconds at 30% of hit damage per second.",
+              "description": "+45% damage. burns for 3s at 30% of hit damage per second.",
               "cost": 99,
               "effects": {
                 "burn": 0.3
+              },
+              "modifiers": {
+                "damageBonus": 0.45
               }
             },
             {
               "path": "A",
               "tier": 4,
               "name": "Bunker Buster",
-              "description": "Increases attack damage. Burns for 3 seconds at 60% of hit damage per second.",
+              "description": "+45% damage. final-tier damage multiplier x1.5. burns for 3s at 60% of hit damage per second.",
               "cost": 132,
               "effects": {
                 "burn": 0.6
+              },
+              "modifiers": {
+                "damageBonus": 0.45,
+                "finalDamageMultiplier": 1.5
               }
             }
           ]
@@ -1120,36 +1408,52 @@
               "path": "B",
               "tier": 1,
               "name": "Quick Crank",
-              "description": "Improves firing speed and range.",
+              "description": "+30% fire rate and +0.35 range.",
               "cost": 33,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "fireRateBonus": 0.3,
+                "rangeBonus": 0.35
+              }
             },
             {
               "path": "B",
               "tier": 2,
               "name": "Long Tube",
-              "description": "Improves firing speed and range.",
+              "description": "+30% fire rate and +0.35 range.",
               "cost": 66,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "fireRateBonus": 0.3,
+                "rangeBonus": 0.35
+              }
             },
             {
               "path": "B",
               "tier": 3,
               "name": "Salvo",
-              "description": "Improves firing speed and range. Adds 2 extra shells to each salvo.",
+              "description": "+30% fire rate and +0.35 range. adds 2 extra shells to each salvo.",
               "cost": 99,
               "effects": {
                 "salvo": 2
+              },
+              "modifiers": {
+                "fireRateBonus": 0.3,
+                "rangeBonus": 0.35
               }
             },
             {
               "path": "B",
               "tier": 4,
               "name": "Rain of Fire",
-              "description": "Improves firing speed and range. Adds 4 extra shells to each salvo.",
+              "description": "+30% fire rate and +0.35 range. adds 4 extra shells to each salvo.",
               "cost": 132,
               "effects": {
                 "salvo": 4
+              },
+              "modifiers": {
+                "fireRateBonus": 0.3,
+                "rangeBonus": 0.35
               }
             }
           ]
@@ -1161,43 +1465,47 @@
               "path": "C",
               "tier": 1,
               "name": "Smoke Shells",
-              "description": "Adds a specialized upgrade effect. Slows enemies for 0.8 seconds.",
+              "description": "slows enemies for 0.8s.",
               "cost": 33,
               "effects": {
                 "slow": 0.8
-              }
+              },
+              "modifiers": {}
             },
             {
               "path": "C",
               "tier": 2,
               "name": "Incendiary",
-              "description": "Adds a specialized upgrade effect. Burns for 3 seconds at 40% of hit damage per second.",
+              "description": "burns for 3s at 40% of hit damage per second.",
               "cost": 66,
               "effects": {
                 "burn": 0.4
-              }
+              },
+              "modifiers": {}
             },
             {
               "path": "C",
               "tier": 3,
               "name": "Wide Barrage",
-              "description": "Adds a specialized upgrade effect. Increases splash radius by 1.5x.",
+              "description": "increases splash radius by 1.5x.",
               "cost": 99,
               "effects": {
                 "sp": 1.5
-              }
+              },
+              "modifiers": {}
             },
             {
               "path": "C",
               "tier": 4,
               "name": "Hellfire",
-              "description": "Adds a specialized upgrade effect. Burns for 3 seconds at 100% of hit damage per second. Increases splash radius by 1.7x. Increases fire rate by 1.3x.",
+              "description": "burns for 3s at 100% of hit damage per second. increases splash radius by 1.7x. multiplies fire rate by 1.3.",
               "cost": 132,
               "effects": {
                 "burn": 1,
                 "sp": 1.7,
                 "rate": 1.3
-              }
+              },
+              "modifiers": {}
             }
           ]
         }
@@ -1212,37 +1520,41 @@
               "path": "A",
               "tier": 1,
               "name": "Reinforced",
-              "description": "Increases wall durability.",
+              "description": "improves wall durability.",
               "cost": 10,
-              "effects": {}
+              "effects": {},
+              "modifiers": {}
             },
             {
               "path": "A",
               "tier": 2,
               "name": "Steel Plate",
-              "description": "Increases wall durability.",
+              "description": "improves wall durability.",
               "cost": 12,
-              "effects": {}
+              "effects": {},
+              "modifiers": {}
             },
             {
               "path": "A",
               "tier": 3,
               "name": "Bunker",
-              "description": "Increases wall durability. Repairs itself for 0.8 HP per second.",
+              "description": "repairs itself for 0.8 HP/s.",
               "cost": 18,
               "effects": {
                 "reg": 0.8
-              }
+              },
+              "modifiers": {}
             },
             {
               "path": "A",
               "tier": 4,
               "name": "Fortress",
-              "description": "Increases wall durability. Repairs itself for 2 HP per second.",
+              "description": "repairs itself for 2 HP/s.",
               "cost": 24,
               "effects": {
                 "reg": 2
-              }
+              },
+              "modifiers": {}
             }
           ]
         },
@@ -1253,36 +1565,48 @@
               "path": "B",
               "tier": 1,
               "name": "Barbed Wire",
-              "description": "Improves defensive utility.",
+              "description": "reflects 0.5 damage per tier.",
               "cost": 10,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "retaliation": 0.5
+              }
             },
             {
               "path": "B",
               "tier": 2,
               "name": "Spikes",
-              "description": "Improves defensive utility.",
+              "description": "reflects 0.5 damage per tier.",
               "cost": 12,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "retaliation": 0.5
+              }
             },
             {
               "path": "B",
               "tier": 3,
               "name": "Razor Coil",
-              "description": "Improves defensive utility. Deals 5 damage per second to nearby enemies.",
+              "description": "reflects 0.5 damage per tier. deals 5 damage/s to nearby enemies.",
               "cost": 18,
               "effects": {
                 "thorns": 5
+              },
+              "modifiers": {
+                "retaliation": 0.5
               }
             },
             {
               "path": "B",
               "tier": 4,
               "name": "Shredder",
-              "description": "Improves defensive utility. Deals 14 damage per second to nearby enemies.",
+              "description": "reflects 0.5 damage per tier. deals 14 damage/s to nearby enemies.",
               "cost": 24,
               "effects": {
                 "thorns": 14
+              },
+              "modifiers": {
+                "retaliation": 0.5
               }
             }
           ]
@@ -1294,41 +1618,45 @@
               "path": "C",
               "tier": 1,
               "name": "Mend",
-              "description": "Adds a specialized upgrade effect. Repairs itself for 0.4 HP per second.",
+              "description": "repairs itself for 0.4 HP/s.",
               "cost": 10,
               "effects": {
                 "reg": 0.4
-              }
+              },
+              "modifiers": {}
             },
             {
               "path": "C",
               "tier": 2,
               "name": "Self Repair",
-              "description": "Adds a specialized upgrade effect. Repairs itself for 1 HP per second.",
+              "description": "repairs itself for 1 HP/s.",
               "cost": 12,
               "effects": {
                 "reg": 1
-              }
+              },
+              "modifiers": {}
             },
             {
               "path": "C",
               "tier": 3,
               "name": "Fortify",
-              "description": "Adds a specialized upgrade effect. Repairs itself for 2 HP per second.",
+              "description": "repairs itself for 2 HP/s.",
               "cost": 18,
               "effects": {
                 "reg": 2
-              }
+              },
+              "modifiers": {}
             },
             {
               "path": "C",
               "tier": 4,
               "name": "Phoenix Wall",
-              "description": "Adds a specialized upgrade effect. Repairs itself for 4 HP per second.",
+              "description": "repairs itself for 4 HP/s.",
               "cost": 24,
               "effects": {
                 "reg": 4
-              }
+              },
+              "modifiers": {}
             }
           ]
         }
@@ -1343,36 +1671,48 @@
               "path": "A",
               "tier": 1,
               "name": "Stockpile",
-              "description": "Increases supply generated by each payout.",
+              "description": "+1 supply per payout.",
               "cost": 18,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "payoutBonus": 1
+              }
             },
             {
               "path": "A",
               "tier": 2,
               "name": "Black Market",
-              "description": "Increases supply generated by each payout.",
+              "description": "+1 supply per payout.",
               "cost": 36,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "payoutBonus": 1
+              }
             },
             {
               "path": "A",
               "tier": 3,
               "name": "War Bonds",
-              "description": "Increases supply generated by each payout. Adds 0.5% banked supply to each payout.",
+              "description": "+1 supply per payout. adds 0.5% of banked supply to each payout.",
               "cost": 54,
               "effects": {
                 "int": 0.005
+              },
+              "modifiers": {
+                "payoutBonus": 1
               }
             },
             {
               "path": "A",
               "tier": 4,
               "name": "Treasury",
-              "description": "Increases supply generated by each payout. Adds 1.2% banked supply to each payout.",
+              "description": "+1 supply per payout. adds 1.2% of banked supply to each payout.",
               "cost": 72,
               "effects": {
                 "int": 0.012
+              },
+              "modifiers": {
+                "payoutBonus": 1
               }
             }
           ]
@@ -1384,33 +1724,45 @@
               "path": "B",
               "tier": 1,
               "name": "Medic Tent",
-              "description": "Improves repairs to adjacent towers.",
+              "description": "+0.75 adjacent repair per pulse.",
               "cost": 18,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "repairBonus": 0.75
+              }
             },
             {
               "path": "B",
               "tier": 2,
               "name": "Field Hospital",
-              "description": "Improves repairs to adjacent towers.",
+              "description": "+0.75 adjacent repair per pulse.",
               "cost": 36,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "repairBonus": 0.75
+              }
             },
             {
               "path": "B",
               "tier": 3,
               "name": "Repair Crew",
-              "description": "Improves repairs to adjacent towers.",
+              "description": "+0.75 adjacent repair per pulse.",
               "cost": 54,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "repairBonus": 0.75
+              }
             },
             {
               "path": "B",
               "tier": 4,
               "name": "Miracle Ward",
-              "description": "Improves repairs to adjacent towers.",
+              "description": "+0.75 adjacent repair per pulse.",
               "cost": 72,
-              "effects": {}
+              "effects": {},
+              "modifiers": {
+                "repairBonus": 0.75
+              }
             }
           ]
         },
@@ -1421,41 +1773,45 @@
               "path": "C",
               "tier": 1,
               "name": "Interest",
-              "description": "Adds a specialized upgrade effect. Adds 1.0% banked supply to each payout.",
+              "description": "adds 1.0% of banked supply to each payout.",
               "cost": 18,
               "effects": {
                 "int": 0.01
-              }
+              },
+              "modifiers": {}
             },
             {
               "path": "C",
               "tier": 2,
               "name": "Compound",
-              "description": "Adds a specialized upgrade effect. Adds 2.0% banked supply to each payout.",
+              "description": "adds 2.0% of banked supply to each payout.",
               "cost": 36,
               "effects": {
                 "int": 0.02
-              }
+              },
+              "modifiers": {}
             },
             {
               "path": "C",
               "tier": 3,
               "name": "Venture Fund",
-              "description": "Adds a specialized upgrade effect. Adds 3.5% banked supply to each payout.",
+              "description": "adds 3.5% of banked supply to each payout.",
               "cost": 54,
               "effects": {
                 "int": 0.035
-              }
+              },
+              "modifiers": {}
             },
             {
               "path": "C",
               "tier": 4,
               "name": "Wall Street",
-              "description": "Adds a specialized upgrade effect. Adds 5.0% banked supply to each payout.",
+              "description": "adds 5.0% of banked supply to each payout.",
               "cost": 72,
               "effects": {
                 "int": 0.05
-              }
+              },
+              "modifiers": {}
             }
           ]
         }
