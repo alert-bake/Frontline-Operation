@@ -138,6 +138,7 @@ function place(c, r) {
     part(x, y + CS * 0.3, (Math.random() - 0.5) * 2, -Math.random(), 0.4, '#9fc9a0', 0.05);
   tone(330, 0.08, 'square', 0.12);
   tone(660, 0.1, 'triangle', 0.1);
+  if (sets.autoDeselect) S.sel = null;
   updUI();
 }
 function deny(x, y, s) {
