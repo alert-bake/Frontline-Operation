@@ -32,5 +32,6 @@
     "guide": "wiki/guide.json",
     "updates": "wiki/updates.json"
   },
-  "UI_TEXT": "ui/text.json"
+  "UI_TEXT": "ui/text.json",
+  "ASSETS": "assets/manifest.json"
 }
