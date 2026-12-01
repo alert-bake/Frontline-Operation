@@ -35,6 +35,7 @@ const SET_DEF = {
   pauseHidden: 1,
   autoDeselect: 0,
   showFPS: 0,
+  rtx: 0,
 };
 const sets = Object.assign({}, SET_DEF);
 try {
