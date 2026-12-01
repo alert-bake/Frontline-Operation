@@ -45,8 +45,9 @@ for(const [group,entries] of Object.entries(assetGroups)){
   const src=typeof entry==='string'?entry:entry?.src;
   assert.ok(typeof src==='string'&&/^[a-zA-Z0-9_./-]+\\.(svg|png|jpe?g|webp|gif)$/i.test(src),'Invalid asset source: '+group+':'+name);
   assert.ok(!src.startsWith('/')&&!src.split('/').includes('..'),'Asset path escapes assets/: '+src);
-  const path=resolve(root,'assets',src);
-  assert.ok(path.startsWith(resolve(root,'assets')+sep),'Asset path escapes assets/: '+src);
+  const assetRoot=resolve(root,'../assets');
+  const path=resolve(assetRoot,src);
+  assert.ok(path.startsWith(assetRoot+sep),'Asset path escapes assets/: '+src);
   assert.ok(readFileSync(path).length>0,'Empty asset file: '+src);
  }
 }
