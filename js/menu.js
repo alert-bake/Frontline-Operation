@@ -1,5 +1,12 @@
 // Menus, settings and menu input. Loaded in order by index.html.
 const MT = UI_TEXT.menu;
+let settingsTab = 'graphics';
+function applySettings() {
+  document.body.classList.toggle('large-text', !!sets.largeText);
+  document.body.classList.toggle('high-contrast', !!sets.highContrast);
+  document.body.classList.toggle('large-touch', !!sets.largeTouch);
+  $('keys').style.display = !inMenu && sets.keyHints && document.body.classList.contains('pc') ? 'block' : 'none';
+}
 // Render a menu screen by replacing the menu container with the selected view.
 function menuView(v) {
   const m = $('menu');
@@ -47,53 +54,55 @@ function menuView(v) {
       '</button>';
     return;
   }
-  if (v === 'settings')
-    m.innerHTML =
-      '<div class="mt sm">' +
-      MT.settings +
-      '</div><div class="sr"><label>' +
-      MT.particleMax +
-      ' <b id="v_pmax">' +
-      sets.pmax +
-      '</b></label><input type="range" data-k="pmax" min="60" max="240" step="30" value="' +
-      sets.pmax +
-      '"><label>' +
-      MT.sfxVolume +
-      ' <b id="v_vol">' +
-      sets.vol +
-      '%</b></label><input type="range" data-k="vol" min="0" max="100" step="5" value="' +
-      sets.vol +
-      '"><button class="mb" data-t="shake">' +
-      MT.screenShake +
-      ' <b>' +
-      (sets.shake ? MT.sandboxOn : MT.sandboxOff) +
-      '</b></button><button class="mb" data-t="pop">' +
-      MT.damagePopups +
-      ' <b>' +
-      (sets.pop ? MT.sandboxOn : MT.sandboxOff) +
-      '</b></button><button class="mb" data-t="flash">' +
-      MT.hitFlash +
-      ' <b>' +
-      (sets.flash ? MT.sandboxOn : MT.sandboxOff) +
-      '</b></button><button class="mb" data-t="hpbar">' +
-      MT.enemyHealthBars +
-      ' <b>' +
-      (sets.hpbar ? MT.sandboxOn : MT.sandboxOff) +
-      '</b></button><button class="mb" data-t="scan">' +
-      MT.scanlines +
-      ' <b>' +
-      (sets.scan ? MT.sandboxOn : MT.sandboxOff) +
-      '</b></button><button class="mb" data-t="vig">' +
-      MT.vignette +
-      ' <b>' +
-      (sets.vig ? MT.sandboxOn : MT.sandboxOff) +
-      '</b></button><button class="mb" data-t="dpr">' +
-      MT.graphicsQuality +
-      ' <b>' +
-      UI_TEXT.graphics[sets.dpr] +
-      '</b></button></div><button class="mb" data-a="main">' +
-      MT.back +
-      '</button>';
+  if (v === 'settings') {
+    const tabs = [
+      ['graphics', 'GRAPHICS'], ['audio', 'AUDIO'], ['accessibility', 'ACCESSIBILITY'],
+      ['controls', 'CONTROLS'], ['gameplay', 'GAMEPLAY'], ['interface', 'INTERFACE']
+    ];
+    const toggle = (key, label, desc) =>
+      '<button class="mb stoggle" data-t="' + key + '"><span><b>' + label +
+      '</b><small>' + desc + '</small></span><strong>' + (sets[key] ? 'ON' : 'OFF') + '</strong></button>';
+    const slider = (key, label, min, max, step, suffix) =>
+      '<label class="slabel">' + label + ' <b id="v_' + key + '">' + sets[key] + (suffix || '') +
+      '</b></label><input class="srange" type="range" data-k="' + key + '" min="' + min +
+      '" max="' + max + '" step="' + step + '" value="' + sets[key] + '">';
+    let body = '';
+    if (settingsTab === 'graphics') {
+      body = slider('pmax', 'Particle limit', 60, 240, 30, '') +
+        toggle('shake', 'Screen shake', 'Camera movement on impacts') +
+        toggle('pop', 'Damage and supply popups', 'Floating combat text') +
+        toggle('flash', 'Hit and strike flash', 'Full-screen impact flash') +
+        toggle('hpbar', 'Enemy health bars', 'Show damaged enemy health') +
+        toggle('scan', 'Scanlines', 'Background CRT effect') +
+        toggle('vig', 'Screen vignette', 'Darkened screen edges') +
+        '<button class="mb" data-t="dpr"><span><b>Graphics quality</b><small>Canvas resolution</small></span><strong>' +
+        ({1:'LOW',1.5:'MEDIUM',2:'HIGH'}[sets.dpr] || 'MEDIUM') + ' ↻</strong></button>';
+    } else if (settingsTab === 'audio') {
+      body = slider('vol', 'Sound effects volume', 0, 100, 5, '%') +
+        '<p class="snote">Game sounds currently share one volume channel.</p>';
+    } else if (settingsTab === 'accessibility') {
+      body = toggle('reduceMotion', 'Reduce motion', 'Reduce camera shake and impact movement') +
+        toggle('reduceFlash', 'Reduce flashing', 'Suppress full-screen flashes') +
+        toggle('largeText', 'Larger interface text', 'Increase menu and HUD text size') +
+        toggle('highContrast', 'High contrast', 'Strengthen interface borders and text') +
+        toggle('largeTouch', 'Larger touch targets', 'Make tower buttons easier to tap');
+    } else if (settingsTab === 'controls') {
+      body = '<button class="mb" data-t="inputMode"><span><b>Input preference</b><small>Choose the control layout</small></span><strong>' +
+        ({auto:'AUTO',touch:'TOUCH',desktop:'DESKTOP'}[sets.inputMode] || 'AUTO') + ' ↻</strong></button>' +
+        '<p class="snote">Keyboard shortcuts remain available on desktop. Custom keybinds are not implemented yet.</p>';
+    } else if (settingsTab === 'gameplay') {
+      body = '<button class="mb" data-t="startSpeed"><span><b>Starting simulation speed</b><small>Speed applied when a run begins</small></span><strong>' +
+        sets.startSpeed + 'x ↻</strong></button>' +
+        '<p class="snote">The in-game speed button still cycles through 1x, 2x and 3x.</p>';
+    } else {
+      body = toggle('keyHints', 'Keyboard hints', 'Show desktop shortcut reminders') +
+        '<p class="snote">The HUD and tower controls remain visible during gameplay.</p>';
+    }
+    m.innerHTML = '<div class="mt sm">SETTINGS</div><div class="stab">' +
+      tabs.map(([key, label]) => '<button class="s-tab' + (settingsTab === key ? ' on' : '') +
+      '" data-tab="' + key + '">' + label + '</button>').join('') +
+      '</div><div class="sr">' + body + '</div><button class="mb" data-a="main">‹ BACK</button>';
+  }
   else
     m.innerHTML =
       '<div class="mt">' +
@@ -118,6 +127,8 @@ function menuView(v) {
 }
 // Start a run, optionally resetting state before entering gameplay.
 function startPlay(fresh) {
+  spd = +sets.startSpeed || 1;
+  $('ff').textContent = '▶ ' + spd + 'x';
   $('menu').style.display = 'none';
   inMenu = false;
   if (fresh || !hasRun) {
@@ -127,11 +138,20 @@ function startPlay(fresh) {
 }
 $('menu').addEventListener('click', (e) => {
   const t = e.target.closest('[data-t]');
+  if (e.target.closest('[data-tab]')) {
+    settingsTab = e.target.closest('[data-tab]').dataset.tab;
+    menuView('settings');
+    return;
+  }
   if (t) {
     const k = t.dataset.t;
-    sets[k] = k === 'dpr' ? (sets.dpr === 1 ? 1.5 : sets.dpr === 1.5 ? 2 : 1) : sets[k] ? 0 : 1;
+    if (k === 'dpr') sets.dpr = sets.dpr === 1 ? 1.5 : sets.dpr === 1.5 ? 2 : 1;
+    else if (k === 'inputMode') sets.inputMode = ({auto:'touch',touch:'desktop',desktop:'auto'}[sets.inputMode] || 'auto');
+    else if (k === 'startSpeed') sets.startSpeed = sets.startSpeed === 1 ? 2 : sets.startSpeed === 2 ? 3 : 1;
+    else sets[k] = sets[k] ? 0 : 1;
     mset();
-    if (k === 'dpr' || k === 'scan') resize();
+    applySettings();
+    if (k === 'dpr' || k === 'scan' || k === 'inputMode') resize();
     menuView('settings');
     return;
   }
@@ -168,6 +188,7 @@ $('menu').addEventListener('input', (e) => {
   $('v_' + k).textContent = sets[k] + (k === 'vol' ? '%' : '');
   mset();
   if (k === 'vol') tone(660, 0.08, 'square', 0.12);
+  applySettings();
 });
 $('mn').addEventListener('pointerdown', (e) => {
   e.preventDefault();
