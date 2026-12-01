@@ -4,6 +4,7 @@ let running = false,
   raf = 0,
   last = 0,
   spd = 1;
+// Browser animation loop: update gameplay with a capped delta, then render the latest state.
 function loop(t) {
   if (!running) {
     raf = 0;
@@ -38,6 +39,7 @@ document.addEventListener('visibilitychange', () => {
   }
 });
 // input
+// Switch input/layout styling between touch-first and mouse/keyboard presentation.
 function setUI(touch) {
   const pc = !touch;
   if (document.body.classList.contains('pc') !== pc) {
@@ -63,6 +65,7 @@ document.querySelectorAll('.btn').forEach((b) =>
     { passive: false }
   )
 );
+// Convert pointer coordinates from the viewport into board column/row indices.
 function cellAt(e) {
   return { c: Math.floor((e.clientX - OX) / CS), r: Math.floor((e.clientY - OY) / CS) };
 }
@@ -175,6 +178,7 @@ addEventListener('keydown', (e) => {
 addEventListener('keyup', (e) => {
   delete keys[e.code];
 });
+// Prevent held movement keys from sticking after focus or visibility changes.
 const clearKeys = () => {
   for (const k in keys) delete keys[k];
 };
