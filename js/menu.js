@@ -143,6 +143,7 @@ function startPlay(fresh) {
   $('ff').textContent = '▶ ' + spd + 'x';
   $('menu').style.display = 'none';
   inMenu = false;
+  applySettings();
   if (fresh || !hasRun) {
     reset();
   }
