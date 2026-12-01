@@ -7,7 +7,7 @@ function rr(x, y, w, h) {
 // Shared asset registry. SVG and raster files are decoded by the browser and drawn by Canvas.
 const renderAssetDefinitions = RENDER_ASSET_DEFS || {};
 const renderAssetCache = new Map();
-const renderAssetPattern = /^[a-zA-Z0-9_./-]+\\.(?:svg|png|jpe?g|webp|gif)$/i;
+const renderAssetPattern = /^[a-zA-Z0-9_./-]+\.(?:svg|png|jpe?g|webp|gif)$/i;
 function registerRenderAsset(id, definition) {
   if (typeof id !== 'string' || !/^[a-zA-Z0-9_.:-]+$/.test(id)) return false;
   const entry = typeof definition === 'string' ? { src: definition } : definition;
