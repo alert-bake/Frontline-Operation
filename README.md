@@ -134,10 +134,31 @@ The Pages workflow also checks the ordered game scripts and guards against accid
 
 The in-game update log preserves the older Nanogram version history for historical reference. Those version numbers are not releases of this standalone repository.
 
+## Why this exists
+
+Frontline Operation started as a small remix of an existing lane-defense game played on Nanogram. The original version had five towers and a bare-bones loop of sneaking, waves, and enemies. The project grew through experimentation: a wiki, more towers, more systems, custom rendering, and eventually a standalone browser game.
+
+The genre itself is part of the appeal. Lane defense, the PvZ-style branch of tower defense, is less mainstream than the usual maze-and-path TD format. FO leans into that identity while leaving room for gaming, modding, and the occasional encounter with a tower that needs to be nerfed into the floor.
+
+## Design philosophy
+
+> "Everything will have purpose, but they will still not be sidegrades."
+
+Towers should have distinct jobs and meaningful differences. The goal is not to flatten every option into the same statistics with a different coat of paint.
+
+Balance is still an ongoing process. Ion Cannon is a known suspect:
+
+> "I'm still murdering Ion, though. It solos 70 infantries alone with only 2-2-4."
+
+## Where it is going
+
+The long-term direction is broad: more customization, a real modding system, and a community around the game. The asset registry is only groundwork; the full modding system is still unfinished.
+
+> "All of it. It will be moddable. It will be customizable. It will be community."
+
 ## Credits and field notes
 
 Built and maintained by **Nitrous**.
 
 The project is still evolving. Documentation should describe what the current code does, not what we hope it does after three refactors and a suspicious amount of caffeine.
 
-<!-- Developer quote slot: add a real quote from Nitrous here when supplied. -->
