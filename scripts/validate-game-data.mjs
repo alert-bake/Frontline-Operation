@@ -38,7 +38,9 @@ for(const key of ['scout','sapper','armor','officer','humanWave','tank','swarm',
 assert.ok(data.BALANCE.behavior?.enemy&&data.BALANCE.behavior?.tower&&data.BALANCE.behavior?.projectile&&data.BALANCE.behavior?.airstrike,'Missing simulation behavior data');
 
 const assetGroups=data.ASSETS;
+assert.equal(assetGroups.version,1,'Unsupported render asset manifest version');
 for(const [group,entries] of Object.entries(assetGroups)){
+ if(group==='version')continue;
  assert.ok(entries&&typeof entries==='object','Invalid asset group: '+group);
  for(const [name,entry] of Object.entries(entries)){
   assert.ok(/^[a-zA-Z0-9_.:-]+$/.test(name),'Invalid asset name: '+group+':'+name);
