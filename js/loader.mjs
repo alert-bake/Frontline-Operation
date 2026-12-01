@@ -24,5 +24,5 @@ if(!manifestResponse.ok)throw new Error('Could not load data manifest: '+manifes
 const gameData=await loadNode(await manifestResponse.json());
 if(!gameData.BALANCE||!gameData.TYPES||!gameData.ETYPES||!gameData.WIKI)throw new Error('Game data is incomplete.');
 window.GAME_DATA=gameData;
-const scripts=['data.js','engine.js','actions.js','wiki-icons.js','wiki.js','sandbox.js','menu.js','simulation.js','render.js','runtime.js'];
+const scripts=['data.js','engine.js','actions.js','wiki-icons.js','wiki.js','sandbox.js','menu.js','simulation.js','render-assets.js','render.js','runtime.js'];
 for(const file of scripts){await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=new URL('./'+file,import.meta.url).href;script.onload=resolve;script.onerror=()=>reject(new Error('Could not load '+file));document.body.appendChild(script);});}
