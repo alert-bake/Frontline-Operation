@@ -13,10 +13,14 @@ function registerRenderAsset(id, definition) {
   const entry = typeof definition === 'string' ? { src: definition } : definition;
   if (!entry || typeof entry.src !== 'string' || !renderAssetPattern.test(entry.src) ||
       entry.src.startsWith('/') || entry.src.split('/').includes('..')) return false;
+  if (entry.fit != null && entry.fit !== 'contain' && entry.fit !== 'cover') return false;
+  const scale = entry.scale == null ? 1 : Number(entry.scale);
+  if (!Number.isFinite(scale) || scale <= 0 || scale > 8) return false;
+  const fit = entry.fit || 'contain';
   const old = renderAssetCache.get(id);
-  if (old && old.src === entry.src) return true;
+  if (old && old.src === entry.src && old.fit === fit && old.scale === scale) return true;
   const image = new Image();
-  const record = { src: entry.src, image, loaded: false, failed: false, fit: entry.fit || 'contain', scale: Number(entry.scale) || 1 };
+  const record = { src: entry.src, image, loaded: false, failed: false, fit, scale };
   renderAssetCache.set(id, record);
   image.decoding = 'async';
   image.onload = () => { record.loaded = true; };
@@ -39,18 +43,29 @@ function drawRenderAsset(id, x, y, width, height) {
   if (asset.fit === 'cover') {
     const factor = Math.max(dw / iw, dh / ih);
     dw = iw * factor; dh = ih * factor;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x - width / 2, y - height / 2, width, height);
+    ctx.clip();
+    ctx.drawImage(image, x - dw / 2, y - dh / 2, dw, dh);
+    ctx.restore();
   } else {
     const factor = Math.min(dw / iw, dh / ih);
     dw = iw * factor; dh = ih * factor;
+    ctx.drawImage(image, x - dw / 2, y - dh / 2, dw, dh);
   }
-  ctx.drawImage(image, x - dw / 2, y - dh / 2, dw, dh);
   return true;
 }
 // Public registration surface for future mods; gameplay remains independent of asset loading.
 window.FO_RENDER_ASSETS = Object.freeze({
   register: registerRenderAsset,
+  unregister: (id) => renderAssetCache.delete(id),
   draw: drawRenderAsset,
   has: (id) => renderAssetCache.has(id),
+  status: (id) => {
+    const asset = renderAssetCache.get(id);
+    return !asset ? 'missing' : asset.failed ? 'error' : asset.loaded ? 'ready' : 'loading';
+  },
 });
 // A half-resolution glow buffer keeps the optional fake-RTX bloom inexpensive.
 const bloomCanvas = document.createElement('canvas');
@@ -198,6 +213,14 @@ function render() {
       ctx.ellipse(x, y + CS * 0.32, s * 0.45, CS * 0.1, 0, 0, 6.28);
       ctx.fill();
       if (drawRenderAsset('towers:' + u.t, x, y, s, s)) {
+        // Keep gameplay state markers visible when a tower uses custom artwork.
+        ctx.fillStyle = '#ff7ad9';
+        for (let i = 0; i < (u.pc | 0); i++)
+          ctx.fillRect(x - s / 2 - 6, y - s / 2 + 3 + i * 7, 4, 5);
+        ctx.fillStyle = PAL.gold;
+        for (let i = 0; i < u.pa; i++) ctx.fillRect(x - s / 2 + 3 + i * 7, y - s / 2 - 6, 5, 4);
+        ctx.fillStyle = '#4fe8ff';
+        for (let i = 0; i < u.pb; i++) ctx.fillRect(x - s / 2 + 3 + i * 7, y + s / 2 + 2, 5, 4);
         if (u.hp < u.max) {
           ctx.fillStyle = '#300';
           ctx.fillRect(x - s / 2, y + s * 0.42, s, 3);
