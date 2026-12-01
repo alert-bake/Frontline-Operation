@@ -86,3 +86,11 @@ body.high-contrast .srange{outline:1px solid #fff;outline-offset:3px}
 #menu.settings-view>.s-reset,#menu.settings-view>.s-back{width:min(86vw,340px);margin:0}
 #menu.settings-view .s-tab{flex:0 0 auto;white-space:nowrap}
 #menu.settings-view .slabel{padding-top:4px}
+
+/* Keep setting labels, descriptions and values in distinct columns. */
+#menu.settings-view .sr>.mb:not(.stoggle)>span{display:flex;flex:1 1 auto;min-width:0;flex-direction:column;align-items:flex-start;gap:3px;text-align:left}
+#menu.settings-view .sr>.mb:not(.stoggle)>span b{display:block;color:#ffd85a;line-height:1.2}
+#menu.settings-view .sr>.mb:not(.stoggle)>span small{display:block;color:#9fc9a0;font-size:.78em;line-height:1.35;letter-spacing:0;font-weight:normal}
+#menu.settings-view .sr>.mb:not(.stoggle)>strong{flex:0 0 auto;color:#ffd85a;white-space:nowrap;margin-left:10px}
+#menu.settings-view .sr>.mb{gap:10px}
+#menu.settings-view>.stab{scroll-padding-inline:8px}
