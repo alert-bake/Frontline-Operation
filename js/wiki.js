@@ -10,6 +10,7 @@ const tname = (t) => wcap((NAMES[t] || t).toLowerCase());
 const TW = GAME_WIKI.towerStrategy;
 const EW = GAME_WIKI.enemyStrategy;
 const ico = {};
+// Resolve the image path used by wiki entries for towers and enemy types.
 function icon(t, foe) {
   const k = (foe ? 'e' : 't') + t;
   if (ico[k]) return ico[k];
@@ -186,6 +187,7 @@ let wp = 'main',
 const WL = (p, s) => '<a data-p="' + p + '">' + s + '</a>';
 const wimg = (t, foe, n) => '<img src="' + icon(t, foe) + '"' + (n ? '' : ' alt=""') + '>';
 const row = (k, v) => '<tr><th>' + k + '</th><td>' + v + '</td></tr>';
+// Derive unlock/first-appearance information from balance data rather than wiki prose.
 const firstWave = (t) =>
   ({
     inf: 1,
@@ -275,6 +277,7 @@ function fdesc(f) {
     )
     .join('; ');
 }
+// Build one upgrade-path table from the shared upgrade definitions and wiki descriptions.
 function pathTable(t, p) {
   const T = TYPES[t],
     nm = PTN[t][p];
@@ -316,6 +319,7 @@ function pathTable(t, p) {
   }
   return r + '</table>';
 }
+// Compose a tower article from game definitions, upgrade data, and wiki copy.
 function towerPage(t) {
   const T = TYPES[t],
     tw = TW[t];
@@ -382,6 +386,7 @@ function towerPage(t) {
     '</p>'
   );
 }
+// Compose an enemy article from its stats, spawn rules, and strategy notes.
 function enemyPage(t) {
   const D = ETYPES[t],
     ew = EW[t];
@@ -552,6 +557,7 @@ function modePage(k) {
     '</p>'
   );
 }
+// Select and render the current wiki section/page into the wiki content container.
 function wikiBody() {
   if (wq) {
     const q = wq.toLowerCase(),
@@ -683,6 +689,7 @@ function wikiFill() {
   w.querySelectorAll('.wn a').forEach((a) => a.classList.toggle('on', a.dataset.p === s));
   w.scrollTop = 0;
 }
+// Own the wiki overlay's visibility and optional page navigation.
 function openWiki(on, p) {
   wikiOn = on;
   const w = $('wiki');
