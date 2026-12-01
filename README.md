@@ -32,7 +32,7 @@ Enable GitHub Pages with **GitHub Actions** as the build and deployment source i
 - `js/sandbox.js` — sandbox controls and testing tools.
 - `js/menu.js` — main menu, mode selection, settings and menu input.
 - `js/simulation.js` — wave simulation, enemy movement and tower behaviour.
-- `js/render.js` — Canvas rendering, SVG/raster asset loading, caching and fallback drawing.
+- `js/render.js` — Canvas rendering, SVG/raster asset loading, caching, status reporting and procedural fallbacks.
 - `js/runtime.js` — browser input, animation loop and page lifecycle.
 
 ## Data-driven balance
@@ -53,6 +53,6 @@ The game creates its own interactive canvas in JavaScript. The unused empty canv
 
 The game still renders through Canvas 2D. Visual assets are decoded as browser images and composited into the game canvas; SVG files are supported alongside PNG, JPEG, WebP and GIF. Built-in assets are registered in `data/assets/manifest.json`, with paths relative to the repository's `assets/` directory.
 
-The renderer exposes `window.FO_RENDER_ASSETS.register(id, definition)` for future extensions. IDs use a group prefix such as `towers:rifle`; definitions accept a relative asset path and optional `fit` (`contain` or `cover`) and `scale`. Asset paths must stay inside `assets/`. If an asset is missing or still loading, the existing procedural Canvas drawing remains the fallback.
+The renderer exposes `window.FO_RENDER_ASSETS` for future extensions. Register namespaced IDs such as `towers:rifle` or `enemies:scout` with `register(id, definition)`; definitions accept a relative asset path and optional `fit` (`contain` or `cover`) and `scale`. Use `status(id)` to check whether an asset is `missing`, `loading`, `ready` or in `error`, and `unregister(id)` to remove it. `draw(id, x, y, width, height)` draws a loaded asset; `has(id)` checks whether it is registered. Tower and enemy artwork can override the procedural renderer, while missing or loading assets retain the procedural fallback. Asset paths must stay inside `assets/`.
 
 This is an asset-loading foundation, not a complete mod loader yet. A future mod system still needs package manifests, namespaced content registration, validation, compatibility rules and lifecycle management.
