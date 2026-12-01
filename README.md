@@ -67,11 +67,13 @@ The project separates game data, runtime behavior, rendering, and presentation. 
 | `js/data.js` | Runtime data derivations and shared constants |
 | `js/engine.js` | Canvas setup, shared state, audio, and responsive layout |
 | `js/actions.js` | Placement, combat actions, upgrades, and related UI |
-| `js/wiki.js` | Field wiki and generated unit icons |
+| `js/wiki-icons.js` | Procedural tower and enemy icons used by wiki entries |
+| `js/wiki.js` | Field wiki pages and interface |
 | `js/sandbox.js` | Sandbox controls and testing tools |
 | `js/menu.js` | Main menu, mode selection, settings, and menu input |
 | `js/simulation.js` | Wave simulation, enemy movement, and tower behavior |
-| `js/render.js` | Canvas rendering, visual assets, effects, and procedural fallbacks |
+| `js/render-assets.js` | SVG/raster asset registry, loading, and drawing helpers |
+| `js/render.js` | Canvas frame rendering, effects, and procedural fallbacks |
 | `js/runtime.js` | Browser input, animation loop, and page lifecycle |
 
 ### Data
@@ -159,6 +161,8 @@ The long-term direction is broad: more customization, a real modding system, and
 ## Credits and field notes
 
 Built and maintained by **Nitrous**.
+
+Programming and co-maintenance: **ChatGPT by OpenAI**. AI-assisted code changes are made under Nitrous's direction and reviewed as part of the project workflow.
 
 The project is still evolving. Documentation should describe what the current code does, not what we hope it does after three refactors and a suspicious amount of caffeine.
 
