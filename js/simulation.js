@@ -1,4 +1,5 @@
 // Simulation and tower behaviour. Loaded in order by index.html.
+// Advance one simulation step. dt is seconds and is capped by the browser loop upstream.
 function update(dt) {
   if (wikiOn) return;
   if (bannerT > 0 && (bannerT -= dt) <= 0) hideBanner();
@@ -472,6 +473,7 @@ function update(dt) {
   S.enemies.length = ew;
   updUI(true);
 }
+// Remove a mine and apply its area damage to enemies near the cell.
 function detonate(c, r, dmg) {
   S.cells[r][c] = null;
   const x = cx_(c),
@@ -486,6 +488,7 @@ function detonate(c, r, dmg) {
     if (dx * dx + dy * dy < 1.6) hurt(o, dmg);
   }
 }
+// Optional sandbox helper: periodically chooses and places a basic defensive unit.
 function bot(dt) {
   S.botT -= dt;
   if (S.botT > 0) return;
@@ -504,6 +507,7 @@ function bot(dt) {
 }
 const towerButtons = [...document.querySelectorAll('.btn')];
 let uiCache = '';
+// Refresh HUD and tower buttons; light updates skip DOM writes when displayed values are unchanged.
 function updUI(light) {
   const s =
     Math.floor(S.supply) +
@@ -535,6 +539,7 @@ function updUI(light) {
     if (t === 'air') b.querySelector('i').style.width = S.strike * 100 + '%';
   });
 }
+// Toggle a tower type selection and clear any currently open upgrade panel.
 function select(t) {
   S.sel = S.sel === t ? null : t;
   S.pick = null;
