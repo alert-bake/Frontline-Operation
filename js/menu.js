@@ -1,6 +1,15 @@
 // Menus, settings and menu input. Loaded in order by index.html.
 const MT = UI_TEXT.menu;
 let settingsTab = 'graphics';
+function resetSettings() {
+  Object.assign(sets, SET_DEF);
+  mset();
+  setUI(sets.inputMode === 'touch' || (sets.inputMode === 'auto' && ('ontouchstart' in window || navigator.maxTouchPoints > 0 || matchMedia('(pointer:coarse)').matches)));
+  if (MG) MG.gain.value = sets.vol / 100;
+  applySettings();
+  resize();
+  menuView('settings');
+}
 function applySettings() {
   document.body.classList.toggle('large-text', !!sets.largeText);
   document.body.classList.toggle('high-contrast', !!sets.highContrast);
@@ -93,9 +102,12 @@ function menuView(v) {
     } else if (settingsTab === 'gameplay') {
       body = '<button class="mb" data-t="startSpeed"><span><b>Starting simulation speed</b><small>Speed applied when a run begins</small></span><strong>' +
         sets.startSpeed + 'x ↻</strong></button>' +
+        toggle('pauseHidden', 'Pause when tab is hidden', 'Stop simulation when switching apps or tabs') +
+        toggle('autoDeselect', 'Deselect after placement', 'Return to no tower selection after placing') +
         '<p class="snote">The in-game speed button still cycles through 1x, 2x and 3x.</p>';
     } else {
       body = toggle('keyHints', 'Keyboard hints', 'Show desktop shortcut reminders') +
+        toggle('showFPS', 'Performance counter', 'Display approximate frames per second') +
         '<p class="snote">The HUD and tower controls remain visible during gameplay.</p>';
     }
     m.innerHTML = '<div class="mt sm">SETTINGS</div><div class="stab">' +
@@ -137,6 +149,7 @@ function startPlay(fresh) {
   hasRun = true;
 }
 $('menu').addEventListener('click', (e) => {
+  if (e.target.closest('[data-reset]')) { resetSettings(); return; }
   const t = e.target.closest('[data-t]');
   if (e.target.closest('[data-tab]')) {
     settingsTab = e.target.closest('[data-tab]').dataset.tab;
