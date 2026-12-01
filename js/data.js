@@ -41,79 +41,42 @@ const {
   WIKI: GAME_WIKI,
   ASSETS: RENDER_ASSET_DEFS,
 } = window.GAME_DATA;
-// Compatibility views are derived from the unified registry; upgrade definitions live in one place.
-const UP = {}, PCT = {}, SXP = {}, PTN = {};
-for (const [tower, definition] of Object.entries(UPGRADE_REGISTRY.towers)) {
-  UP[tower] = [];
-  PTN[tower] = [];
-  for (const path of ['A', 'B', 'C']) {
-    const branch = definition.paths[path];
-    if (!branch) continue;
-    PTN[tower].push(branch.name);
-    UP[tower].push(branch.upgrades.map((upgrade) => upgrade.name));
-    if (path === 'C') PCT[tower] = branch.upgrades.map((upgrade) => [upgrade.name, upgrade.effects]);
-    else {
-      const special = branch.upgrades.slice(2).map((upgrade) => upgrade.effects);
-      if (special.some((effects) => Object.keys(effects).length)) {
-        SXP[tower] = SXP[tower] || {};
-        SXP[tower][path] = special;
-      }
-    }
-  }
-}
 const modeBalance = () => BALANCE.modes[mode] || BALANCE.modes.base;
 const ROWS = BALANCE.world.rows,
   START_SUPPLY = BALANCE.world.startSupply,
   HQ_MAX = BALANCE.world.hqMax,
   STRIKE_KILLS = BALANCE.world.strikeKills;
-const PCL = {},
-  E0 = {};
-for (const t in PCT) {
-  UP[t][2] = PCT[t].map((x) => x[0]);
-  const acc = {};
-  PCL[t] = [E0];
-  for (const x of PCT[t]) {
-    Object.assign(acc, x[1]);
-    PCL[t].push(Object.assign({}, acc));
-  }
-}
-const pcm = {},
-  pcmax = (o, s) => {
-    for (const k in s) o[k] = Math.max(o[k] || 0, s[k]);
-  };
-// Merge the effects granted by a unit's two upgrade paths and its crosspath level.
+const E0 = {},
+  pcm = {};
+// Resolve all purchased upgrades directly from the registry. Path C effects use the
+// latest purchased value; A/B special effects retain their strongest-value behaviour.
 function pcmk(u) {
-  const o = {},
-    t = u.t,
-    definition = UPGRADE_REGISTRY.towers[t];
-  // Additive modifiers are accumulated from every purchased tier.
-  for (const [path, level] of [['A', u.pa], ['B', u.pb]]) {
-    const upgrades = definition && definition.paths[path] && definition.paths[path].upgrades;
-    if (!upgrades) continue;
+  const result = {},
+    definition = UPGRADE_REGISTRY.towers[u.t];
+  if (!definition) return result;
+  for (const path of ['A', 'B', 'C']) {
+    const level = path === 'A' ? u.pa : path === 'B' ? u.pb : u.pc | 0;
+    const upgrades = definition.paths[path]?.upgrades || [];
     for (let i = 0; i < level; i++) {
-      const modifiers = upgrades[i].modifiers || {};
-      for (const [key, value] of Object.entries(modifiers)) {
-        if (typeof value === 'number' && key !== 'finalDamageMultiplier') o[key] = (o[key] || 0) + value;
-        else if (value) o[key] = value;
+      const upgrade = upgrades[i];
+      if (!upgrade) continue;
+      for (const [key, value] of Object.entries(upgrade.modifiers || {})) {
+        if (typeof value === 'number' && key !== 'finalDamageMultiplier') result[key] = (result[key] || 0) + value;
+        else if (value) result[key] = value;
+      }
+      for (const [key, value] of Object.entries(upgrade.effects || {})) {
+        if (path === 'C') result[key] = value;
+        else if (typeof value === 'number') result[key] = Math.max(result[key] || 0, value);
+        else if (value) result[key] = value;
       }
     }
   }
-  // Special effects retain their existing strongest-value / latest-tier merge rules.
-  for (const [p, n] of [['A', u.pa], ['B', u.pb]]) {
-    const a = SXP[t] && SXP[t][p];
-    if (a && n >= 3) {
-      const f = {};
-      for (let i = 0; i < n - 2; i++) Object.assign(f, a[i]);
-      pcmax(o, f);
-    }
-  }
-  if (PCL[t]) pcmax(o, PCL[t][u.pc | 0]);
-  return o;
+  return result;
 }
-// Cache the merged upgrade effects because combat asks for them repeatedly.
+// Cache resolved effects because combat asks for them repeatedly.
 const pcx = (u) => {
-  if (!PCL[u.t]) return E0;
-  const k = u.t + u.pa + u.pb + (u.pc | 0);
+  if (!UPGRADE_REGISTRY.towers[u.t]) return E0;
+  const k = u.t + ':' + u.pa + ':' + u.pb + ':' + (u.pc | 0);
   return pcm[k] || (pcm[k] = pcmk(u));
 };
 const pv = (u, i) => [u.pa, u.pb, u.pc | 0][i];
