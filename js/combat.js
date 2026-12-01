@@ -21,7 +21,7 @@ function hurt(e, d, u) {
     d *= 0.5;
   }
   if (D.emr && u && u.t === 'tesla') d *= D.emr;
-  if (D.arm && u && (u.t === 'rifle' || u.t === 'mg' || u.t === 'sniper') && u.pa < 2) d *= D.arm;
+  if (D.arm && u && !pcx(u).armorPierce && (u.t === 'rifle' || u.t === 'mg' || u.t === 'sniper')) d *= D.arm;
   e.hp -= d;
   e.hit = 0.12;
   if (e.hp <= 0) {
