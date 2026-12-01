@@ -1,58 +1,143 @@
 # Frontline Operation
 
-A browser-based tower defense game with an integrated field wiki.
+*A small battlefield. A suspicious number of towers. An alarming amount of JavaScript.*
 
-## Play
+Frontline Operation is a standalone, browser-based tower-defense game. Build your defenses, manage supplies, hold the frontier, and try not to discover what happens when you leave a lane unattended.
 
-GitHub Actions deploys the site to GitHub Pages whenever changes reach `main`.
+**[Play Frontline Operation](https://alert-bake.github.io/Frontline-Operation/)**
 
-Expected URL: https://alert-bake.github.io/Frontline-Operation/
+No Nanogram host runtime is required. Open the game in a modern browser; it is designed to work on desktop and mobile browsers.
 
-Enable GitHub Pages with **GitHub Actions** as the build and deployment source in Settings → Pages.
+> **Status:** Standalone browser release. The game is playable; the modding system is not complete. The renderer has an asset-loading foundation, not a finished mod API.
 
-## Project structure
+## What is in the game?
 
-- `index.html` — page shell and ordered script loading.
-- `css/style.css` — game styling and safe-area layout.
-- `data/manifest.json` — data-tree entry point mapping runtime sections to individual files.
-- `data/assets/manifest.json` — built-in visual asset registry.
-- `assets/` — SVG and raster artwork loaded by the Canvas renderer.
-- `data/balance/` — world, waves, combat, economy, enemy, modifier, mode and simulation-behaviour tuning.
-- `data/towers/` — tower definitions, names, unlocks, descriptions and individual upgrade tables.
+- **Three modes:** Base Game, Compact, and Darkness Overtaken.
+- **A tower roster:** Rifle, Machine Gun, Minefield, Supply Depot, Cannon, Sniper, Flamethrower, Tesla Coil, Ion Cannon, Artillery, Mortar, and Airstrike.
+- **Upgrade paths:** tower-specific upgrades with costs and effects.
+- **A field wiki:** tower and enemy information, strategy guides, wave modifiers, mode details, and an update log.
+- **Sandbox tools:** experiment with game conditions without pretending it is a balanced match.
+- **Settings:** graphics quality, particle limits, audio, screen shake, combat popups, hit flashes, enemy health bars, scanlines, vignette, and other interface/gameplay preferences.
+- **Browser-local progress:** settings and run data are stored locally by the browser.
+
+## Controls
+
+### Touch and mouse
+
+- Tap a tower button, then tap a valid battlefield tile to place it.
+- Tap the selected tower button again to deselect it.
+- Select a placed tower to inspect and upgrade it.
+- Use the HUD for speed, wiki, and menu controls.
+
+### Keyboard
+
+| Key | Action |
+| --- | --- |
+| `1` | Rifle |
+| `2` | Wall |
+| `3` | Artillery |
+| `4` | Airstrike |
+| `5` | Machine Gun |
+| `6` | Mine |
+| `7` | Supply Depot |
+| `8` | Sniper |
+| `9` | Flamethrower |
+| `0` | Tesla Coil |
+| `Z` | Cannon |
+| `X` | Ion Cannon |
+| `C` | Mortar |
+| `Q / E` | Navigate upgrades |
+| `H` | Open the field wiki |
+| `F` | Change game speed |
+| `Escape` | Close the wiki, or open the menu |
+
+The game also supports battlefield placement with the keyboard's arrow keys and Space.
+
+## Project layout
+
+The project separates game data, runtime behavior, rendering, and presentation. The JavaScript files are loaded as ordered classic scripts and currently share a global lexical scope. That is intentional for the current architecture; do not reorder them casually.
+
+### Runtime
+
+| Path | Responsibility |
+| --- | --- |
+| `index.html` | Browser page shell and script entry point |
+| `css/style.css` | Visual styling, layout, and safe-area handling |
+| `js/loader.mjs` | Loads the data tree, then injects game scripts in order |
+| `js/data.js` | Runtime data derivations and shared constants |
+| `js/engine.js` | Canvas setup, shared state, audio, and responsive layout |
+| `js/actions.js` | Placement, combat actions, upgrades, and related UI |
+| `js/wiki.js` | Field wiki and generated unit icons |
+| `js/sandbox.js` | Sandbox controls and testing tools |
+| `js/menu.js` | Main menu, mode selection, settings, and menu input |
+| `js/simulation.js` | Wave simulation, enemy movement, and tower behavior |
+| `js/render.js` | Canvas rendering, visual assets, effects, and procedural fallbacks |
+| `js/runtime.js` | Browser input, animation loop, and page lifecycle |
+
+### Data
+
+The data tree is rooted at `data/manifest.json`, which maps runtime sections to their files.
+
+- `data/balance/` — world, waves, combat, economy, enemies, modifiers, modes, and simulation behavior.
+- `data/towers/` — tower definitions, names, unlocks, descriptions, and upgrade data.
 - `data/enemies/` — enemy types and descriptions.
-- `data/modes/` — mode definitions.
+- `data/modes/` — game mode definitions.
 - `data/waves/` — wave modifier definitions.
-- `data/progression/` — rank/progression data.
-- `data/ui/` — shared UI palette and interface text, including menu, sandbox and upgrade descriptions.
-- `data/wiki/` — individual strategy, mode, guide and update content files.
-- `js/data.js` — runtime derivations and shared game state constants.
-- `js/engine.js` — canvas setup, shared state, audio and responsive layout.
-- `js/actions.js` — tower placement, combat actions, upgrades and related UI.
-- `js/wiki.js` — integrated field wiki and generated unit icons.
-- `js/sandbox.js` — sandbox controls and testing tools.
-- `js/menu.js` — main menu, mode selection, settings and menu input.
-- `js/simulation.js` — wave simulation, enemy movement and tower behaviour.
-- `js/render.js` — Canvas rendering, SVG/raster asset loading, caching, status reporting and procedural fallbacks.
-- `js/runtime.js` — browser input, animation loop and page lifecycle.
+- `data/progression/` — ranks and progression data.
+- `data/ui/` — palette and interface text.
+- `data/wiki/` — guides, strategies, mode information, and update history.
+- `data/assets/manifest.json` — built-in visual asset registry.
+- `assets/` — SVG and raster artwork used by the renderer.
 
-## Data-driven balance
+Balance and descriptive content should live in data files where practical. JavaScript should own behavior, not become a second badly organized database.
 
-Tower/enemy definitions, upgrade data, mode rules, balance values, simulation behaviour and wiki prose are stored in the focused files mapped by `data/manifest.json`. JavaScript retains executable behavior and derives runtime values from that data.
+## Rendering and asset support
 
-## Script architecture
+The game uses **Canvas 2D** as its display surface. SVG and raster files are loaded by the browser as image assets and then drawn onto the Canvas. Supported formats are SVG, PNG, JPEG, WebP, and GIF.
 
-The files are loaded as ordered classic scripts. They intentionally share the existing global lexical scope, so this is a structural split rather than a rewrite of the game's state model. Keep the order in `index.html` intact until the code is deliberately migrated to modules.
+Built-in assets are registered in `data/assets/manifest.json`. The renderer currently supports namespaced asset IDs such as `towers:rifle` and `enemies:scout`.
 
-## Standalone migration
+The public asset surface is exposed as `window.FO_RENDER_ASSETS`:
 
-The game no longer loads Nanogram's GRP bridge or NG runtime. Host callbacks, session messaging, telemetry, and host save integration have been removed. Game progress and settings use browser-local storage; browser visibility events manage audio suspension.
+- `register(id, definition)` — register an asset with a relative path, optional `fit` (`contain` or `cover`), and optional `scale`.
+- `unregister(id)` — remove an asset registration.
+- `status(id)` — returns `missing`, `loading`, `ready`, or `error`.
+- `has(id)` — check whether an ID is registered.
+- `draw(id, x, y, width, height)` — draw a loaded asset.
 
-The game creates its own interactive canvas in JavaScript. The unused empty canvas from the original page shell has been removed so it cannot sit above the gameplay canvas and intercept pointer input.
+Asset paths must remain inside `assets/`. If custom artwork is unavailable, the game can fall back to its procedural Canvas drawing.
 
-## Render assets and modding foundation
+### Modding status
 
-The game still renders through Canvas 2D. Visual assets are decoded as browser images and composited into the game canvas; SVG files are supported alongside PNG, JPEG, WebP and GIF. Built-in assets are registered in `data/assets/manifest.json`, with paths relative to the repository's `assets/` directory.
+This is **not a complete mod loader**. The asset registry is groundwork for custom artwork. A real modding system still needs package manifests, content definitions, namespacing, validation, compatibility rules, and safe registration/unloading of mod content.
 
-The renderer exposes `window.FO_RENDER_ASSETS` for future extensions. Register namespaced IDs such as `towers:rifle` or `enemies:scout` with `register(id, definition)`; definitions accept a relative asset path and optional `fit` (`contain` or `cover`) and `scale`. Use `status(id)` to check whether an asset is `missing`, `loading`, `ready` or in `error`, and `unregister(id)` to remove it. `draw(id, x, y, width, height)` draws a loaded asset; `has(id)` checks whether it is registered. Tower and enemy artwork can override the procedural renderer, while missing or loading assets retain the procedural fallback. Asset paths must stay inside `assets/`.
+In other words: the renderer has learned to look at pictures. It has not learned how to install an entire civilization.
 
-This is an asset-loading foundation, not a complete mod loader yet. A future mod system still needs package manifests, namespaced content registration, validation, compatibility rules and lifecycle management.
+## Development
+
+You can serve the repository with any local static web server. The game loads JSON data and JavaScript files at runtime, so opening `index.html` directly through a `file://` URL may be blocked by browser fetch restrictions.
+
+The GitHub Pages workflow validates the data tree and JavaScript syntax before deployment. It runs automatically when changes reach `main`, and can also be started manually from the Actions tab.
+
+Useful checks:
+
+```sh
+node scripts/validate-game-data.mjs
+node --check js/loader.mjs
+```
+
+The Pages workflow also checks the ordered game scripts and guards against accidental reintroduction of the old Nanogram runtime integration.
+
+## Standalone history
+
+**V1.0.0** is the first version of Frontline Operation as an independent browser game. It starts a separate version line from the older Nanogram-hosted builds.
+
+The in-game update log preserves the older Nanogram version history for historical reference. Those version numbers are not releases of this standalone repository.
+
+## Credits and field notes
+
+Built and maintained by **Nitrous**.
+
+The project is still evolving. Documentation should describe what the current code does, not what we hope it does after three refactors and a suspicious amount of caffeine.
+
+<!-- Developer quote slot: add a real quote from Nitrous here when supplied. -->
