@@ -1,55 +1,544 @@
 // Simulation and tower behaviour. Loaded in order by index.html.
-function update(dt){
- if(wikiOn)return;
- if(bannerT>0&&(bannerT-=dt)<=0)hideBanner();
- if(stop>0){stop-=dt;return;}
- S.time+=dt;shake=Math.max(0,shake-dt*40);flash=Math.max(0,flash-dt*2);
- let fw=0;for(let i=0;i<fx.length;i++){const f=fx[i];f.life-=dt;f.x+=f.vx*CS*dt;f.y+=f.vy*CS*dt;if(f.kind!==1){f.vx*=.92;f.vy*=.92;}if(f.life>0)fx[fw++]=f;}fx.length=fw;
- let tw=0;for(let i=0;i<texts.length;i++){const t=texts[i];t.life-=dt;t.y-=dt*CS*.8;if(t.life>0)texts[tw++]=t;}texts.length=tw;
- if(S.over){S.over-=dt;if(S.over<=0){reset();}return;}
- S.supply+=dt*BALANCE.economy.passiveSupplyPerSecondPerOpenRow*(ROWS-S.frontier);
- 
- if(S.breakT>0){S.breakT-=dt;if(S.breakT<=0)startWave();}
- else if(S.toSpawn.length){S.spawnT-=dt;if(S.spawnT<=0){spawn(S.toSpawn.shift());S.spawnT=Math.max(BALANCE.waves.spawnMinimum,BALANCE.waves.spawnBase-S.wave*BALANCE.waves.spawnPerWave)*(BALANCE.waves.spawnJitterMin+Math.random()*BALANCE.waves.spawnJitterRange);}}
- else if(!S.enemies.length)waveClear();
- for(const e of S.enemies){if(e.hp<=0)continue;e.hit=Math.max(0,e.hit-dt);const D=ETYPES[e.t];if(e.t==='regen'&&e.hp<e.max)e.hp=Math.min(e.max,e.hp+dt*BALANCE.enemy.regenPerSecond);
-  if(e.t==='medic'){e.mt=(e.mt||0)-dt;if(e.mt<=0){e.mt=BALANCE.enemy.medicInterval;for(const o of S.enemies)if(o!==e&&o.hp>0&&Math.abs(o.c-e.c)<=BALANCE.behavior.enemy.medic.columnRadius&&Math.abs(o.y-e.y)<BALANCE.behavior.enemy.medic.rowRadius){o.hp=Math.min(o.max,o.hp+BALANCE.enemy.medicHeal);part(cx_(o.c),cy_(o.y),0,-1,BALANCE.behavior.enemy.medic.particleLife,'#7dff8a',BALANCE.behavior.enemy.medic.particleSize);}}}const rr=Math.floor(e.y)+1;const u=rr>=0&&rr<ROWS?S.cells[rr][e.c]:null;
-  if(u&&e.t==='leaper'&&!e.jumped&&u.t!=='mine'&&rr-e.y<BALANCE.behavior.enemy.leaper.jumpTriggerDistance){e.jumped=true;e.y=rr+BALANCE.behavior.enemy.leaper.landingOffset;part(cx_(e.c),cy_(rr),0,-1,.4,'#fff',.1);continue;}
-  let boosted=false;for(const o of S.enemies){if(o!==e&&o.hp>0&&o.t==='officer'&&Math.abs(o.c-e.c)<=BALANCE.behavior.enemy.officerAura.columnRadius&&Math.abs(o.y-e.y)<BALANCE.behavior.enemy.officerAura.rowRadius){boosted=true;break;}}const boost=boosted?BALANCE.behavior.enemy.officerAura.multiplier:1;e.boost=boosted;
-  if(u&&u.t==='mine'&&rr-e.y<BALANCE.behavior.enemy.mine.triggerDistance){detonate(e.c,rr,BALANCE.behavior.enemy.mine.damage);continue;}
-  if(u&&e.t==='sapper'&&rr-e.y<BALANCE.behavior.enemy.sapper.triggerDistance){u.hp-=u.t==='sand'?BALANCE.behavior.enemy.sapper.wallDamage:BALANCE.behavior.enemy.sapper.unitDamage;u.hurt=BALANCE.behavior.enemy.sapper.hitDuration;e.hp=0;boom(cx_(e.c),cy_(e.y),BALANCE.behavior.enemy.sapper.particleCount);noise(.3,.35,700);shake=Math.max(shake,6);if(u.hp<=0){S.cells[rr][e.c]=null;boom(cx_(e.c),cy_(rr),BALANCE.behavior.enemy.sapper.wallBreakParticles);}continue;}
-  if(u&&rr-e.y<BALANCE.behavior.enemy.attack.triggerDistance){e.atk-=dt;if(e.atk<=0){e.atk=BALANCE.enemy.attackInterval;u.hp-=D.dps*BALANCE.enemy.attackInterval*(e.t==='tank'&&u.t==='sand'?BALANCE.enemy.tankVsWallMultiplier:1);u.hurt=.15;if(u.t==='sand'&&u.pb)hurt(e,u.pb*.5);part(cx_(e.c),cy_(rr)-CS*.3,(Math.random()-.5)*2,-1,.25,'#ffe08a',.04);tone(e.t==='tank'?90:180,.05,'square',.05);
-   if(u.hp<=0){S.cells[rr][e.c]=null;boom(cx_(e.c),cy_(rr),10);noise(.25,.25,900);shake=Math.max(shake,5);}}}
-  else{if(e.slow>0)e.slow-=dt;e.y+=e.spd*boost*(e.slow>0?BALANCE.enemy.slowSpeedMultiplier:1)*dt;if(e.y>ROWS-BALANCE.behavior.enemy.attack.breachOffset)breach(e);}}
- for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const u=S.cells[r][c];if(!u)continue;u.punch=Math.max(0,u.punch-dt*4);u.hurt=Math.max(0,(u.hurt||0)-dt);
-  const T=TYPES[u.t];if(u.pc&&pcx(u).reg)u.hp=Math.min(u.max,u.hp+pcx(u).reg*dt);if(u.t==='depot'){u.cd-=dt;if(u.cd<=0){u.cd=BALANCE.behavior.tower.depot.payoutInterval;let nD=0;for(const row of S.cells)for(const q of row)if(q&&q.t==='depot')nD++;const g=Math.round(modeBalance().depotMultiplier*((BALANCE.economy.depotBasePayout+u.pa*BALANCE.economy.depotPayoutPerPathATier)*Math.max(BALANCE.economy.depotMinimumMultiplier,1-BALANCE.economy.depotDiminishingPerExtra*(nD-1))+Math.min(BALANCE.economy.depotInterestCap,S.supply*(pcx(u).int||0)))*10)/10;S.supply+=g;u.punch=.5;txt(cx_(c),cy_(r)-CS*.3,'+'+g,PAL.gold,.7);
-   for(const[dc,dr]of BALANCE.behavior.tower.depot.adjacentOffsets){const n=S.cells[r+dr]&&S.cells[r+dr][c+dc];if(n&&n.hp<n.max){n.hp=Math.min(n.max,n.hp+(BALANCE.economy.depotHealBase+BALANCE.economy.depotHealPerPathBTier*u.pb)*modeBalance().depotHealMultiplier);part(cx_(c+dc),cy_(r+dr),0,-1,.5,'#7dff8a',.06);}}}continue;}
-if(u.t==='sand'&&pcx(u).thorns){const th=pcx(u).thorns*dt;for(const e of S.enemies)if(e.hp>0&&Math.abs(e.c-c)<BALANCE.behavior.tower.sand.thornsColumnRadius&&Math.abs(e.y-r)<BALANCE.behavior.tower.sand.thornsRowRadius)hurt(e,th);}
-  if(!T.rate)continue;u.cd-=dt;if(u.cd>0)continue;let tg=null,bestY=-99;const px_=pcx(u),rg=T.range+BALANCE.combat.rangePerPathBTier*u.pb+(px_.rng||0);
-  for(const e of S.enemies){if(e.hp<=0||e.y<-.3)continue;const dx=e.c-c,dy=e.y-r;if(dx*dx+dy*dy<=rg*rg){const k=u.t==='sniper'?e.hp:e.y;if(k>bestY){bestY=k;tg=e;}}}
-  if(!tg){u.cd=.1;u.bq=0;continue;}{const ncd=T.rate/(1+BALANCE.combat.fireRatePerPathBTier*u.pb)/(px_.rate||1);if(px_.burst){if(!(u.bq>0))u.bq=px_.burst;u.bq--;u.cd=u.bq>0?BALANCE.behavior.tower.burst.shotInterval:ncd*BALANCE.behavior.tower.burst.endCooldownMultiplier;}else u.cd=ncd;if(px_.free&&Math.random()<px_.free)u.cd=BALANCE.behavior.tower.freeReloadCooldown;}u.aim=Math.atan2(cy_(tg.y)-cy_(r),cx_(tg.c)-cx_(c));const dmg=T.dmg*(1+BALANCE.combat.damagePerPathATier*u.pa)*(u.pa>=4?BALANCE.combat.finalPathADamageMultiplier:1)*(px_.dmg||1);
-  if(u.t==='flame'){u.punch=.2;for(const e of S.enemies)if(e.hp>0&&e.y>-.3){const dx=e.c-c,dy=e.y-r;if(dx*dx+dy*dy<=rg*rg){hurt(e,dmg,u);if(px_.push)e.y=Math.max(-.6,e.y-px_.push);}}for(let i=0;i<4;i++)part(cx_(c)+Math.cos(u.aim)*CS*.4,cy_(r)+Math.sin(u.aim)*CS*.4,Math.cos(u.aim)*3+Math.random()-.5,Math.sin(u.aim)*3+Math.random()-.5,.25,i%2?'#ff9b3d':'#ffe08a',.1);noise(.05,.05,900);}
-  else if(u.t==='ion'){u.punch=.5;fx.push({x:cx_(c),y:cy_(r),life:.3,max:.3,kind:2,size:rg});for(const e of S.enemies)if(e.hp>0&&e.y>-.3){const dx=e.c-c,dy=e.y-r;if(dx*dx+dy*dy<=rg*rg){hurt(e,dmg,u);e.slow=Math.max(BALANCE.enemy.ionSlowBase+u.pb*BALANCE.enemy.ionSlowPerPathBTier,px_.slowb||0);}}tone(500,.15,'sine',.08,.4);}
-  else if(u.t==='tesla'){let px=cx_(c),py=cy_(r),cur=tg;const hit=[];for(let k=0;k<BALANCE.behavior.tower.tesla.baseJumps+(u.pa>>1)+(px_.chain||0)&&cur;k++){hit.push(cur);const ex=cx_(cur.c),ey=cy_(cur.y);fx.push({x:px,y:py,x2:ex,y2:ey,life:.12,max:.12,kind:3,col:'#d6b8ff'});hurt(cur,dmg*(1-BALANCE.behavior.tower.tesla.damageFalloffPerJump*k),u);px=ex;py=ey;let nx=null,nd=BALANCE.behavior.tower.tesla.searchDistanceSquared;for(const e of S.enemies)if(e.hp>0&&!hit.includes(e)){const d=(e.c-cur.c)**2+(e.y-cur.y)**2;if(d<nd){nd=d;nx=e;}}cur=nx;}u.punch=.4;tone(300+Math.random()*80,.08,'sawtooth',.05,2);}
-  else if(u.t==='rifle'||u.t==='mg'||u.t==='sniper'||u.t==='cannon'){const mg=u.t==='mg';if(u.t==='sniper'){shake=Math.max(shake,3);noise(.12,.25,2500);}fx.push({x:cx_(c),y:cy_(r),x2:cx_(tg.c)+tg.jx*CS+(mg?(Math.random()-.5)*CS*.3:0),y2:cy_(tg.y),life:.08,max:.08,kind:3,col:mg?'#e0ccff':'#bff6ff'});u.punch=mg?.15:.3;hurt(tg,dmg,u);if(px_.multi){let n=px_.multi;for(const e of S.enemies){if(n<=0)break;if(e!==tg&&e.hp>0&&e.y>-.3&&(e.c-c)**2+(e.y-r)**2<=rg*rg){n--;fx.push({x:cx_(c),y:cy_(r),x2:cx_(e.c),y2:cy_(e.y),life:.08,max:.08,kind:3,col:'#ffd0f0'});hurt(e,dmg,u);}}}if(px_.pierce){let n=px_.pierce;for(const e of S.enemies){if(n<=0)break;if(e!==tg&&e.hp>0&&e.y>-.3&&Math.abs(e.c-tg.c)<.6&&(e.c-c)**2+(e.y-r)**2<=rg*rg){n--;fx.push({x:cx_(tg.c),y:cy_(tg.y),x2:cx_(e.c),y2:cy_(e.y),life:.08,max:.08,kind:3,col:'#fff2a0'});hurt(e,dmg*.7,u);}}}tone(mg?700+Math.random()*100:1100+Math.random()*200,.03,'square',mg?.025:.04,.4);}
-  else{const ty=tg.y+tg.spd*.7;S.shells.push({x0:cx_(c),y0:cy_(r),c:tg.c,y:ty,t:0,dmg,u});u.punch=.6;noise(.15,.25,400);
-   for(let k=0;k<(px_.salvo|0);k++){const o=S.enemies[(Math.random()*S.enemies.length)|0];if(o&&o.hp>0&&o.y>-.3&&(o.c-c)**2+(o.y-r)**2<=rg*rg)S.shells.push({x0:cx_(c),y0:cy_(r),c:o.c,y:o.y+o.spd*.7,t:-.08*(k+1),dmg:dmg*.7,u});}
-   for(let k=0;k<(px_.cluster|0);k++)S.shells.push({x0:cx_(c),y0:cy_(r),c:tg.c+(Math.random()-.5)*2.4,y:ty+(Math.random()-.5)*2.4,t:-.05*(k+1),dmg:dmg*.45,u});}}
- for(const e of S.enemies)if(e.burn>0){e.burn-=dt;hurt(e,e.bd*dt);}if(SB.on){S.breakT=99;if(SB.inf)S.supply=99999;}if(SB.on!==SB.shown){SB.shown=SB.on;sbxRender();}
- let sw=0;for(let i=0;i<S.shells.length;i++){const s=S.shells[i];s.t+=dt/BALANCE.behavior.projectile.travelTime;if(s.t>=1){const x=cx_(s.c),y=cy_(s.y);boom(x,y,14,false);shake=Math.max(shake,4);noise(.3,.3,800);
-  const sm=(s.u&&pcx(s.u).sp)||1;for(const e of S.enemies){const dx=e.c-s.c,dy=e.y-s.y;if(dx*dx+dy*dy<TYPES.arty.splash*TYPES.arty.splash*BALANCE.behavior.projectile.splashRadiusSquaredMultiplier*sm*sm)hurt(e,s.dmg,s.u);}}else S.shells[sw++]=s;}S.shells.length=sw;
- let ew=0;for(let i=0;i<S.enemies.length;i++){const e=S.enemies[i];if(e.hp>0)S.enemies[ew++]=e;}S.enemies.length=ew;
- updUI(true);
+function update(dt) {
+  if (wikiOn) return;
+  if (bannerT > 0 && (bannerT -= dt) <= 0) hideBanner();
+  if (stop > 0) {
+    stop -= dt;
+    return;
+  }
+  S.time += dt;
+  shake = Math.max(0, shake - dt * 40);
+  flash = Math.max(0, flash - dt * 2);
+  let fw = 0;
+  for (let i = 0; i < fx.length; i++) {
+    const f = fx[i];
+    f.life -= dt;
+    f.x += f.vx * CS * dt;
+    f.y += f.vy * CS * dt;
+    if (f.kind !== 1) {
+      f.vx *= 0.92;
+      f.vy *= 0.92;
+    }
+    if (f.life > 0) fx[fw++] = f;
+  }
+  fx.length = fw;
+  let tw = 0;
+  for (let i = 0; i < texts.length; i++) {
+    const t = texts[i];
+    t.life -= dt;
+    t.y -= dt * CS * 0.8;
+    if (t.life > 0) texts[tw++] = t;
+  }
+  texts.length = tw;
+  if (S.over) {
+    S.over -= dt;
+    if (S.over <= 0) {
+      reset();
+    }
+    return;
+  }
+  S.supply += dt * BALANCE.economy.passiveSupplyPerSecondPerOpenRow * (ROWS - S.frontier);
+
+  if (S.breakT > 0) {
+    S.breakT -= dt;
+    if (S.breakT <= 0) startWave();
+  } else if (S.toSpawn.length) {
+    S.spawnT -= dt;
+    if (S.spawnT <= 0) {
+      spawn(S.toSpawn.shift());
+      S.spawnT =
+        Math.max(
+          BALANCE.waves.spawnMinimum,
+          BALANCE.waves.spawnBase - S.wave * BALANCE.waves.spawnPerWave
+        ) *
+        (BALANCE.waves.spawnJitterMin + Math.random() * BALANCE.waves.spawnJitterRange);
+    }
+  } else if (!S.enemies.length) waveClear();
+  for (const e of S.enemies) {
+    if (e.hp <= 0) continue;
+    e.hit = Math.max(0, e.hit - dt);
+    const D = ETYPES[e.t];
+    if (e.t === 'regen' && e.hp < e.max)
+      e.hp = Math.min(e.max, e.hp + dt * BALANCE.enemy.regenPerSecond);
+    if (e.t === 'medic') {
+      e.mt = (e.mt || 0) - dt;
+      if (e.mt <= 0) {
+        e.mt = BALANCE.enemy.medicInterval;
+        for (const o of S.enemies)
+          if (
+            o !== e &&
+            o.hp > 0 &&
+            Math.abs(o.c - e.c) <= BALANCE.behavior.enemy.medic.columnRadius &&
+            Math.abs(o.y - e.y) < BALANCE.behavior.enemy.medic.rowRadius
+          ) {
+            o.hp = Math.min(o.max, o.hp + BALANCE.enemy.medicHeal);
+            part(
+              cx_(o.c),
+              cy_(o.y),
+              0,
+              -1,
+              BALANCE.behavior.enemy.medic.particleLife,
+              '#7dff8a',
+              BALANCE.behavior.enemy.medic.particleSize
+            );
+          }
+      }
+    }
+    const rr = Math.floor(e.y) + 1;
+    const u = rr >= 0 && rr < ROWS ? S.cells[rr][e.c] : null;
+    if (
+      u &&
+      e.t === 'leaper' &&
+      !e.jumped &&
+      u.t !== 'mine' &&
+      rr - e.y < BALANCE.behavior.enemy.leaper.jumpTriggerDistance
+    ) {
+      e.jumped = true;
+      e.y = rr + BALANCE.behavior.enemy.leaper.landingOffset;
+      part(cx_(e.c), cy_(rr), 0, -1, 0.4, '#fff', 0.1);
+      continue;
+    }
+    let boosted = false;
+    for (const o of S.enemies) {
+      if (
+        o !== e &&
+        o.hp > 0 &&
+        o.t === 'officer' &&
+        Math.abs(o.c - e.c) <= BALANCE.behavior.enemy.officerAura.columnRadius &&
+        Math.abs(o.y - e.y) < BALANCE.behavior.enemy.officerAura.rowRadius
+      ) {
+        boosted = true;
+        break;
+      }
+    }
+    const boost = boosted ? BALANCE.behavior.enemy.officerAura.multiplier : 1;
+    e.boost = boosted;
+    if (u && u.t === 'mine' && rr - e.y < BALANCE.behavior.enemy.mine.triggerDistance) {
+      detonate(e.c, rr, BALANCE.behavior.enemy.mine.damage);
+      continue;
+    }
+    if (u && e.t === 'sapper' && rr - e.y < BALANCE.behavior.enemy.sapper.triggerDistance) {
+      u.hp -=
+        u.t === 'sand'
+          ? BALANCE.behavior.enemy.sapper.wallDamage
+          : BALANCE.behavior.enemy.sapper.unitDamage;
+      u.hurt = BALANCE.behavior.enemy.sapper.hitDuration;
+      e.hp = 0;
+      boom(cx_(e.c), cy_(e.y), BALANCE.behavior.enemy.sapper.particleCount);
+      noise(0.3, 0.35, 700);
+      shake = Math.max(shake, 6);
+      if (u.hp <= 0) {
+        S.cells[rr][e.c] = null;
+        boom(cx_(e.c), cy_(rr), BALANCE.behavior.enemy.sapper.wallBreakParticles);
+      }
+      continue;
+    }
+    if (u && rr - e.y < BALANCE.behavior.enemy.attack.triggerDistance) {
+      e.atk -= dt;
+      if (e.atk <= 0) {
+        e.atk = BALANCE.enemy.attackInterval;
+        u.hp -=
+          D.dps *
+          BALANCE.enemy.attackInterval *
+          (e.t === 'tank' && u.t === 'sand' ? BALANCE.enemy.tankVsWallMultiplier : 1);
+        u.hurt = 0.15;
+        if (u.t === 'sand' && u.pb) hurt(e, u.pb * 0.5);
+        part(cx_(e.c), cy_(rr) - CS * 0.3, (Math.random() - 0.5) * 2, -1, 0.25, '#ffe08a', 0.04);
+        tone(e.t === 'tank' ? 90 : 180, 0.05, 'square', 0.05);
+        if (u.hp <= 0) {
+          S.cells[rr][e.c] = null;
+          boom(cx_(e.c), cy_(rr), 10);
+          noise(0.25, 0.25, 900);
+          shake = Math.max(shake, 5);
+        }
+      }
+    } else {
+      if (e.slow > 0) e.slow -= dt;
+      e.y += e.spd * boost * (e.slow > 0 ? BALANCE.enemy.slowSpeedMultiplier : 1) * dt;
+      if (e.y > ROWS - BALANCE.behavior.enemy.attack.breachOffset) breach(e);
+    }
+  }
+  for (let r = 0; r < ROWS; r++)
+    for (let c = 0; c < COLS; c++) {
+      const u = S.cells[r][c];
+      if (!u) continue;
+      u.punch = Math.max(0, u.punch - dt * 4);
+      u.hurt = Math.max(0, (u.hurt || 0) - dt);
+      const T = TYPES[u.t];
+      if (u.pc && pcx(u).reg) u.hp = Math.min(u.max, u.hp + pcx(u).reg * dt);
+      if (u.t === 'depot') {
+        u.cd -= dt;
+        if (u.cd <= 0) {
+          u.cd = BALANCE.behavior.tower.depot.payoutInterval;
+          let nD = 0;
+          for (const row of S.cells) for (const q of row) if (q && q.t === 'depot') nD++;
+          const g =
+            Math.round(
+              modeBalance().depotMultiplier *
+                ((BALANCE.economy.depotBasePayout +
+                  u.pa * BALANCE.economy.depotPayoutPerPathATier) *
+                  Math.max(
+                    BALANCE.economy.depotMinimumMultiplier,
+                    1 - BALANCE.economy.depotDiminishingPerExtra * (nD - 1)
+                  ) +
+                  Math.min(BALANCE.economy.depotInterestCap, S.supply * (pcx(u).int || 0))) *
+                10
+            ) / 10;
+          S.supply += g;
+          u.punch = 0.5;
+          txt(cx_(c), cy_(r) - CS * 0.3, '+' + g, PAL.gold, 0.7);
+          for (const [dc, dr] of BALANCE.behavior.tower.depot.adjacentOffsets) {
+            const n = S.cells[r + dr] && S.cells[r + dr][c + dc];
+            if (n && n.hp < n.max) {
+              n.hp = Math.min(
+                n.max,
+                n.hp +
+                  (BALANCE.economy.depotHealBase + BALANCE.economy.depotHealPerPathBTier * u.pb) *
+                    modeBalance().depotHealMultiplier
+              );
+              part(cx_(c + dc), cy_(r + dr), 0, -1, 0.5, '#7dff8a', 0.06);
+            }
+          }
+        }
+        continue;
+      }
+      if (u.t === 'sand' && pcx(u).thorns) {
+        const th = pcx(u).thorns * dt;
+        for (const e of S.enemies)
+          if (
+            e.hp > 0 &&
+            Math.abs(e.c - c) < BALANCE.behavior.tower.sand.thornsColumnRadius &&
+            Math.abs(e.y - r) < BALANCE.behavior.tower.sand.thornsRowRadius
+          )
+            hurt(e, th);
+      }
+      if (!T.rate) continue;
+      u.cd -= dt;
+      if (u.cd > 0) continue;
+      let tg = null,
+        bestY = -99;
+      const px_ = pcx(u),
+        rg = T.range + BALANCE.combat.rangePerPathBTier * u.pb + (px_.rng || 0);
+      for (const e of S.enemies) {
+        if (e.hp <= 0 || e.y < -0.3) continue;
+        const dx = e.c - c,
+          dy = e.y - r;
+        if (dx * dx + dy * dy <= rg * rg) {
+          const k = u.t === 'sniper' ? e.hp : e.y;
+          if (k > bestY) {
+            bestY = k;
+            tg = e;
+          }
+        }
+      }
+      if (!tg) {
+        u.cd = 0.1;
+        u.bq = 0;
+        continue;
+      }
+      {
+        const ncd = T.rate / (1 + BALANCE.combat.fireRatePerPathBTier * u.pb) / (px_.rate || 1);
+        if (px_.burst) {
+          if (!(u.bq > 0)) u.bq = px_.burst;
+          u.bq--;
+          u.cd =
+            u.bq > 0
+              ? BALANCE.behavior.tower.burst.shotInterval
+              : ncd * BALANCE.behavior.tower.burst.endCooldownMultiplier;
+        } else u.cd = ncd;
+        if (px_.free && Math.random() < px_.free) u.cd = BALANCE.behavior.tower.freeReloadCooldown;
+      }
+      u.aim = Math.atan2(cy_(tg.y) - cy_(r), cx_(tg.c) - cx_(c));
+      const dmg =
+        T.dmg *
+        (1 + BALANCE.combat.damagePerPathATier * u.pa) *
+        (u.pa >= 4 ? BALANCE.combat.finalPathADamageMultiplier : 1) *
+        (px_.dmg || 1);
+      if (u.t === 'flame') {
+        u.punch = 0.2;
+        for (const e of S.enemies)
+          if (e.hp > 0 && e.y > -0.3) {
+            const dx = e.c - c,
+              dy = e.y - r;
+            if (dx * dx + dy * dy <= rg * rg) {
+              hurt(e, dmg, u);
+              if (px_.push) e.y = Math.max(-0.6, e.y - px_.push);
+            }
+          }
+        for (let i = 0; i < 4; i++)
+          part(
+            cx_(c) + Math.cos(u.aim) * CS * 0.4,
+            cy_(r) + Math.sin(u.aim) * CS * 0.4,
+            Math.cos(u.aim) * 3 + Math.random() - 0.5,
+            Math.sin(u.aim) * 3 + Math.random() - 0.5,
+            0.25,
+            i % 2 ? '#ff9b3d' : '#ffe08a',
+            0.1
+          );
+        noise(0.05, 0.05, 900);
+      } else if (u.t === 'ion') {
+        u.punch = 0.5;
+        fx.push({ x: cx_(c), y: cy_(r), life: 0.3, max: 0.3, kind: 2, size: rg });
+        for (const e of S.enemies)
+          if (e.hp > 0 && e.y > -0.3) {
+            const dx = e.c - c,
+              dy = e.y - r;
+            if (dx * dx + dy * dy <= rg * rg) {
+              hurt(e, dmg, u);
+              e.slow = Math.max(
+                BALANCE.enemy.ionSlowBase + u.pb * BALANCE.enemy.ionSlowPerPathBTier,
+                px_.slowb || 0
+              );
+            }
+          }
+        tone(500, 0.15, 'sine', 0.08, 0.4);
+      } else if (u.t === 'tesla') {
+        let px = cx_(c),
+          py = cy_(r),
+          cur = tg;
+        const hit = [];
+        for (
+          let k = 0;
+          k < BALANCE.behavior.tower.tesla.baseJumps + (u.pa >> 1) + (px_.chain || 0) && cur;
+          k++
+        ) {
+          hit.push(cur);
+          const ex = cx_(cur.c),
+            ey = cy_(cur.y);
+          fx.push({ x: px, y: py, x2: ex, y2: ey, life: 0.12, max: 0.12, kind: 3, col: '#d6b8ff' });
+          hurt(cur, dmg * (1 - BALANCE.behavior.tower.tesla.damageFalloffPerJump * k), u);
+          px = ex;
+          py = ey;
+          let nx = null,
+            nd = BALANCE.behavior.tower.tesla.searchDistanceSquared;
+          for (const e of S.enemies)
+            if (e.hp > 0 && !hit.includes(e)) {
+              const d = (e.c - cur.c) ** 2 + (e.y - cur.y) ** 2;
+              if (d < nd) {
+                nd = d;
+                nx = e;
+              }
+            }
+          cur = nx;
+        }
+        u.punch = 0.4;
+        tone(300 + Math.random() * 80, 0.08, 'sawtooth', 0.05, 2);
+      } else if (u.t === 'rifle' || u.t === 'mg' || u.t === 'sniper' || u.t === 'cannon') {
+        const mg = u.t === 'mg';
+        if (u.t === 'sniper') {
+          shake = Math.max(shake, 3);
+          noise(0.12, 0.25, 2500);
+        }
+        fx.push({
+          x: cx_(c),
+          y: cy_(r),
+          x2: cx_(tg.c) + tg.jx * CS + (mg ? (Math.random() - 0.5) * CS * 0.3 : 0),
+          y2: cy_(tg.y),
+          life: 0.08,
+          max: 0.08,
+          kind: 3,
+          col: mg ? '#e0ccff' : '#bff6ff',
+        });
+        u.punch = mg ? 0.15 : 0.3;
+        hurt(tg, dmg, u);
+        if (px_.multi) {
+          let n = px_.multi;
+          for (const e of S.enemies) {
+            if (n <= 0) break;
+            if (e !== tg && e.hp > 0 && e.y > -0.3 && (e.c - c) ** 2 + (e.y - r) ** 2 <= rg * rg) {
+              n--;
+              fx.push({
+                x: cx_(c),
+                y: cy_(r),
+                x2: cx_(e.c),
+                y2: cy_(e.y),
+                life: 0.08,
+                max: 0.08,
+                kind: 3,
+                col: '#ffd0f0',
+              });
+              hurt(e, dmg, u);
+            }
+          }
+        }
+        if (px_.pierce) {
+          let n = px_.pierce;
+          for (const e of S.enemies) {
+            if (n <= 0) break;
+            if (
+              e !== tg &&
+              e.hp > 0 &&
+              e.y > -0.3 &&
+              Math.abs(e.c - tg.c) < 0.6 &&
+              (e.c - c) ** 2 + (e.y - r) ** 2 <= rg * rg
+            ) {
+              n--;
+              fx.push({
+                x: cx_(tg.c),
+                y: cy_(tg.y),
+                x2: cx_(e.c),
+                y2: cy_(e.y),
+                life: 0.08,
+                max: 0.08,
+                kind: 3,
+                col: '#fff2a0',
+              });
+              hurt(e, dmg * 0.7, u);
+            }
+          }
+        }
+        tone(
+          mg ? 700 + Math.random() * 100 : 1100 + Math.random() * 200,
+          0.03,
+          'square',
+          mg ? 0.025 : 0.04,
+          0.4
+        );
+      } else {
+        const ty = tg.y + tg.spd * 0.7;
+        S.shells.push({ x0: cx_(c), y0: cy_(r), c: tg.c, y: ty, t: 0, dmg, u });
+        u.punch = 0.6;
+        noise(0.15, 0.25, 400);
+        for (let k = 0; k < (px_.salvo | 0); k++) {
+          const o = S.enemies[(Math.random() * S.enemies.length) | 0];
+          if (o && o.hp > 0 && o.y > -0.3 && (o.c - c) ** 2 + (o.y - r) ** 2 <= rg * rg)
+            S.shells.push({
+              x0: cx_(c),
+              y0: cy_(r),
+              c: o.c,
+              y: o.y + o.spd * 0.7,
+              t: -0.08 * (k + 1),
+              dmg: dmg * 0.7,
+              u,
+            });
+        }
+        for (let k = 0; k < (px_.cluster | 0); k++)
+          S.shells.push({
+            x0: cx_(c),
+            y0: cy_(r),
+            c: tg.c + (Math.random() - 0.5) * 2.4,
+            y: ty + (Math.random() - 0.5) * 2.4,
+            t: -0.05 * (k + 1),
+            dmg: dmg * 0.45,
+            u,
+          });
+      }
+    }
+  for (const e of S.enemies)
+    if (e.burn > 0) {
+      e.burn -= dt;
+      hurt(e, e.bd * dt);
+    }
+  if (SB.on) {
+    S.breakT = 99;
+    if (SB.inf) S.supply = 99999;
+  }
+  if (SB.on !== SB.shown) {
+    SB.shown = SB.on;
+    sbxRender();
+  }
+  let sw = 0;
+  for (let i = 0; i < S.shells.length; i++) {
+    const s = S.shells[i];
+    s.t += dt / BALANCE.behavior.projectile.travelTime;
+    if (s.t >= 1) {
+      const x = cx_(s.c),
+        y = cy_(s.y);
+      boom(x, y, 14, false);
+      shake = Math.max(shake, 4);
+      noise(0.3, 0.3, 800);
+      const sm = (s.u && pcx(s.u).sp) || 1;
+      for (const e of S.enemies) {
+        const dx = e.c - s.c,
+          dy = e.y - s.y;
+        if (
+          dx * dx + dy * dy <
+          TYPES.arty.splash *
+            TYPES.arty.splash *
+            BALANCE.behavior.projectile.splashRadiusSquaredMultiplier *
+            sm *
+            sm
+        )
+          hurt(e, s.dmg, s.u);
+      }
+    } else S.shells[sw++] = s;
+  }
+  S.shells.length = sw;
+  let ew = 0;
+  for (let i = 0; i < S.enemies.length; i++) {
+    const e = S.enemies[i];
+    if (e.hp > 0) S.enemies[ew++] = e;
+  }
+  S.enemies.length = ew;
+  updUI(true);
 }
-function detonate(c,r,dmg){S.cells[r][c]=null;const x=cx_(c),y=cy_(r);boom(x,y,18,true);shake=Math.max(shake,9);noise(.4,.4,600);tone(70,.3,'sawtooth',.15,.5);
- for(const o of S.enemies){const dx=o.c-c,dy=o.y-r;if(dx*dx+dy*dy<1.6)hurt(o,dmg);}}
-function bot(dt){S.botT-=dt;if(S.botT>0)return;S.botT=.8+Math.random();const opts=['rifle','rifle','sand'];if(unlocked('mg'))opts.push('mg');if(unlocked('arty')&&S.supply>60)opts.push('arty');S.sel=opts[Math.floor(Math.random()*opts.length)];
- const r=S.sel==='arty'?ROWS-1-Math.floor(Math.random()*2):S.frontier+Math.floor(Math.random()*Math.min(3,ROWS-S.frontier));const c=Math.floor(Math.random()*COLS);
- if(S.supply>=TYPES[S.sel].cost&&!S.cells[r][c])place(c,r);S.cur={c,r};}
-const towerButtons=[...document.querySelectorAll('.btn')];
-let uiCache='';
-function updUI(light){const s=Math.floor(S.supply)+'|'+S.hq+'|'+S.wave+'|'+S.sel+'|'+(S.strike*20|0)+S.mod;if(light&&s===uiCache)return;uiCache=s;
- $('sup').textContent='⛁ '+Math.floor(S.supply);$('wv').textContent='WAVE '+Math.max(1,S.wave);$('hq').textContent='HQ ♥'+S.hq;
- $('sub').textContent=RANKS[Math.min(9,Math.floor(best/2))]+(best?' · BEST '+best:'')+' · RANK '+Math.min(10,Math.max(1,Math.floor(S.wave/2)+1))+(S.mod?' · '+S.mod:'');
- towerButtons.forEach(b=>{const t=b.dataset.t;b.classList.toggle('sel',S.sel===t);b.classList.toggle('lock',!unlocked(t));b.classList.toggle('poor',t!=='air'&&S.supply<TYPES[t].cost);if(t==='air')b.querySelector('i').style.width=(S.strike*100)+'%';});}
-function select(t){S.sel=S.sel===t?null:t;S.pick=null;drawUp();tone(700,.05,'square',.06);updUI();}
+function detonate(c, r, dmg) {
+  S.cells[r][c] = null;
+  const x = cx_(c),
+    y = cy_(r);
+  boom(x, y, 18, true);
+  shake = Math.max(shake, 9);
+  noise(0.4, 0.4, 600);
+  tone(70, 0.3, 'sawtooth', 0.15, 0.5);
+  for (const o of S.enemies) {
+    const dx = o.c - c,
+      dy = o.y - r;
+    if (dx * dx + dy * dy < 1.6) hurt(o, dmg);
+  }
+}
+function bot(dt) {
+  S.botT -= dt;
+  if (S.botT > 0) return;
+  S.botT = 0.8 + Math.random();
+  const opts = ['rifle', 'rifle', 'sand'];
+  if (unlocked('mg')) opts.push('mg');
+  if (unlocked('arty') && S.supply > 60) opts.push('arty');
+  S.sel = opts[Math.floor(Math.random() * opts.length)];
+  const r =
+    S.sel === 'arty'
+      ? ROWS - 1 - Math.floor(Math.random() * 2)
+      : S.frontier + Math.floor(Math.random() * Math.min(3, ROWS - S.frontier));
+  const c = Math.floor(Math.random() * COLS);
+  if (S.supply >= TYPES[S.sel].cost && !S.cells[r][c]) place(c, r);
+  S.cur = { c, r };
+}
+const towerButtons = [...document.querySelectorAll('.btn')];
+let uiCache = '';
+function updUI(light) {
+  const s =
+    Math.floor(S.supply) +
+    '|' +
+    S.hq +
+    '|' +
+    S.wave +
+    '|' +
+    S.sel +
+    '|' +
+    ((S.strike * 20) | 0) +
+    S.mod;
+  if (light && s === uiCache) return;
+  uiCache = s;
+  $('sup').textContent = '⛁ ' + Math.floor(S.supply);
+  $('wv').textContent = 'WAVE ' + Math.max(1, S.wave);
+  $('hq').textContent = 'HQ ♥' + S.hq;
+  $('sub').textContent =
+    RANKS[Math.min(9, Math.floor(best / 2))] +
+    (best ? ' · BEST ' + best : '') +
+    ' · RANK ' +
+    Math.min(10, Math.max(1, Math.floor(S.wave / 2) + 1)) +
+    (S.mod ? ' · ' + S.mod : '');
+  towerButtons.forEach((b) => {
+    const t = b.dataset.t;
+    b.classList.toggle('sel', S.sel === t);
+    b.classList.toggle('lock', !unlocked(t));
+    b.classList.toggle('poor', t !== 'air' && S.supply < TYPES[t].cost);
+    if (t === 'air') b.querySelector('i').style.width = S.strike * 100 + '%';
+  });
+}
+function select(t) {
+  S.sel = S.sel === t ? null : t;
+  S.pick = null;
+  drawUp();
+  tone(700, 0.05, 'square', 0.06);
+  updUI();
+}

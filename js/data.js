@@ -1,14 +1,91 @@
 // Game data and shared constants. Loaded in order by index.html.
-const store=(()=>{let m={};try{const t="__t";localStorage.setItem(t,t);localStorage.removeItem(t);return localStorage}catch(e){return{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]}}}})();
-let COLS=7,mode='base';
-const fmt=(s,v={})=>s.replace(/\{(\w+)\}/g,(_,k)=>String(v[k]??''));
-const {BALANCE,MODES,TYPES,UNLOCK,UP,PCT,SXP,PTN,DT,DE,NAMES,MODS,RANKS,UC,ETYPES,PAL,UI_TEXT,WIKI:GAME_WIKI}=window.GAME_DATA;
-const modeBalance=()=>BALANCE.modes[mode]||BALANCE.modes.base;
-const ROWS=BALANCE.world.rows,START_SUPPLY=BALANCE.world.startSupply,HQ_MAX=BALANCE.world.hqMax,STRIKE_KILLS=BALANCE.world.strikeKills;
-const PCL={},E0={};for(const t in PCT){UP[t][2]=PCT[t].map(x=>x[0]);const acc={};PCL[t]=[E0];for(const x of PCT[t]){Object.assign(acc,x[1]);PCL[t].push(Object.assign({},acc));}}
-const pcm={},pcmax=(o,s)=>{for(const k in s)o[k]=Math.max(o[k]||0,s[k]);};
-function pcmk(u){const o={},t=u.t;for(const [p,n] of [['A',u.pa],['B',u.pb]]){const a=SXP[t]&&SXP[t][p];if(a&&n>=3){const f={};for(let i=0;i<n-2;i++)Object.assign(f,a[i]);pcmax(o,f);}}if(PCL[t])pcmax(o,PCL[t][u.pc|0]);return o;}
-const pcx=u=>{if(!PCL[u.t])return E0;const k=u.t+u.pa+u.pb+(u.pc|0);return pcm[k]||(pcm[k]=pcmk(u));};
-const pv=(u,i)=>[u.pa,u.pb,u.pc|0][i];
-const lockd=(u,i)=>{const p=[u.pa,u.pb,u.pc|0];return p[i]>=4||(p[i]>=2&&p.some((v,j)=>j!==i&&v>2));};
-const SB={on:false,want:false,lane:false,sel:'inf',inf:true,invhq:true,open:false};
+const store = (() => {
+  let m = {};
+  try {
+    const t = '__t';
+    localStorage.setItem(t, t);
+    localStorage.removeItem(t);
+    return localStorage;
+  } catch (e) {
+    return {
+      getItem: (k) => (k in m ? m[k] : null),
+      setItem: (k, v) => {
+        m[k] = String(v);
+      },
+      removeItem: (k) => {
+        delete m[k];
+      },
+    };
+  }
+})();
+let COLS = 7,
+  mode = 'base';
+const fmt = (s, v = {}) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ''));
+const {
+  BALANCE,
+  MODES,
+  TYPES,
+  UNLOCK,
+  UP,
+  PCT,
+  SXP,
+  PTN,
+  DT,
+  DE,
+  NAMES,
+  MODS,
+  RANKS,
+  UC,
+  ETYPES,
+  PAL,
+  UI_TEXT,
+  WIKI: GAME_WIKI,
+} = window.GAME_DATA;
+const modeBalance = () => BALANCE.modes[mode] || BALANCE.modes.base;
+const ROWS = BALANCE.world.rows,
+  START_SUPPLY = BALANCE.world.startSupply,
+  HQ_MAX = BALANCE.world.hqMax,
+  STRIKE_KILLS = BALANCE.world.strikeKills;
+const PCL = {},
+  E0 = {};
+for (const t in PCT) {
+  UP[t][2] = PCT[t].map((x) => x[0]);
+  const acc = {};
+  PCL[t] = [E0];
+  for (const x of PCT[t]) {
+    Object.assign(acc, x[1]);
+    PCL[t].push(Object.assign({}, acc));
+  }
+}
+const pcm = {},
+  pcmax = (o, s) => {
+    for (const k in s) o[k] = Math.max(o[k] || 0, s[k]);
+  };
+function pcmk(u) {
+  const o = {},
+    t = u.t;
+  for (const [p, n] of [
+    ['A', u.pa],
+    ['B', u.pb],
+  ]) {
+    const a = SXP[t] && SXP[t][p];
+    if (a && n >= 3) {
+      const f = {};
+      for (let i = 0; i < n - 2; i++) Object.assign(f, a[i]);
+      pcmax(o, f);
+    }
+  }
+  if (PCL[t]) pcmax(o, PCL[t][u.pc | 0]);
+  return o;
+}
+const pcx = (u) => {
+  if (!PCL[u.t]) return E0;
+  const k = u.t + u.pa + u.pb + (u.pc | 0);
+  return pcm[k] || (pcm[k] = pcmk(u));
+};
+const pv = (u, i) => [u.pa, u.pb, u.pc | 0][i];
+const lockd = (u, i) => {
+  const p = [u.pa, u.pb, u.pc | 0];
+  return p[i] >= 4 || (p[i] >= 2 && p.some((v, j) => j !== i && v > 2));
+};
+const SB = { on: false, want: false, lane: false, sel: 'inf', inf: true, invhq: true, open: false };
