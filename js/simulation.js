@@ -143,7 +143,7 @@ function update(dt) {
           BALANCE.enemy.attackInterval *
           (e.t === 'tank' && u.t === 'sand' ? BALANCE.enemy.tankVsWallMultiplier : 1);
         u.hurt = 0.15;
-        if (u.t === 'sand' && u.pb) hurt(e, u.pb * 0.5);
+        if (u.t === 'sand' && pcx(u).retaliation) hurt(e, pcx(u).retaliation);
         part(cx_(e.c), cy_(rr) - CS * 0.3, (Math.random() - 0.5) * 2, -1, 0.25, '#ffe08a', 0.04);
         tone(e.t === 'tank' ? 90 : 180, 0.05, 'square', 0.05);
         if (u.hp <= 0) {
@@ -177,7 +177,7 @@ function update(dt) {
             Math.round(
               modeBalance().depotMultiplier *
                 ((BALANCE.economy.depotBasePayout +
-                  u.pa * BALANCE.economy.depotPayoutPerPathATier) *
+                  (pcx(u).payoutBonus || 0)) *
                   Math.max(
                     BALANCE.economy.depotMinimumMultiplier,
                     1 - BALANCE.economy.depotDiminishingPerExtra * (nD - 1)
@@ -194,7 +194,7 @@ function update(dt) {
               n.hp = Math.min(
                 n.max,
                 n.hp +
-                  (BALANCE.economy.depotHealBase + BALANCE.economy.depotHealPerPathBTier * u.pb) *
+                  (BALANCE.economy.depotHealBase + (pcx(u).repairBonus || 0)) *
                     modeBalance().depotHealMultiplier
               );
               part(cx_(c + dc), cy_(r + dr), 0, -1, 0.5, '#7dff8a', 0.06);
@@ -219,7 +219,7 @@ function update(dt) {
       let tg = null,
         bestY = -99;
       const px_ = pcx(u),
-        rg = T.range + BALANCE.combat.rangePerPathBTier * u.pb + (px_.rng || 0);
+        rg = T.range + (px_.rangeBonus || 0) + (px_.rng || 0);
       for (const e of S.enemies) {
         if (e.hp <= 0 || e.y < -0.3) continue;
         const dx = e.c - c,
@@ -238,7 +238,7 @@ function update(dt) {
         continue;
       }
       {
-        const ncd = T.rate / (1 + BALANCE.combat.fireRatePerPathBTier * u.pb) / (px_.rate || 1);
+        const ncd = T.rate / (1 + (px_.fireRateBonus || 0)) / (px_.rate || 1);
         if (px_.burst) {
           if (!(u.bq > 0)) u.bq = px_.burst;
           u.bq--;
@@ -252,8 +252,8 @@ function update(dt) {
       u.aim = Math.atan2(cy_(tg.y) - cy_(r), cx_(tg.c) - cx_(c));
       const dmg =
         T.dmg *
-        (1 + BALANCE.combat.damagePerPathATier * u.pa) *
-        (u.pa >= 4 ? BALANCE.combat.finalPathADamageMultiplier : 1) *
+        (1 + (px_.damageBonus || 0)) *
+        (px_.finalDamageMultiplier || 1) *
         (px_.dmg || 1);
       if (u.t === 'flame') {
         u.punch = 0.2;
@@ -287,7 +287,7 @@ function update(dt) {
             if (dx * dx + dy * dy <= rg * rg) {
               hurt(e, dmg, u);
               e.slow = Math.max(
-                BALANCE.enemy.ionSlowBase + u.pb * BALANCE.enemy.ionSlowPerPathBTier,
+                BALANCE.enemy.ionSlowBase + (px_.ionSlowBonus || 0),
                 px_.slowb || 0
               );
             }
@@ -300,7 +300,7 @@ function update(dt) {
         const hit = [];
         for (
           let k = 0;
-          k < BALANCE.behavior.tower.tesla.baseJumps + (u.pa >> 1) + (px_.chain || 0) && cur;
+          k < BALANCE.behavior.tower.tesla.baseJumps + Math.floor(px_.chainTierBonus || 0) + (px_.chain || 0) && cur;
           k++
         ) {
           hit.push(cur);
