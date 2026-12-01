@@ -46,6 +46,11 @@ for(const [group,entries] of Object.entries(assetGroups)){
   assert.ok(/^[a-zA-Z0-9_.:-]+$/.test(name),'Invalid asset name: '+group+':'+name);
   const src=typeof entry==='string'?entry:entry?.src;
   assert.ok(typeof src==='string'&&/^[a-zA-Z0-9_./-]+\.(svg|png|jpe?g|webp|gif)$/i.test(src),'Invalid asset source: '+group+':'+name);
+  if(typeof entry==='object'&&entry!==null){
+   assert.ok(entry.fit==null||entry.fit==='contain'||entry.fit==='cover','Invalid asset fit: '+group+':'+name);
+   const scale=entry.scale==null?1:Number(entry.scale);
+   assert.ok(Number.isFinite(scale)&&scale>0&&scale<=8,'Invalid asset scale: '+group+':'+name);
+  }
   assert.ok(!src.startsWith('/')&&!src.split('/').includes('..'),'Asset path escapes assets/: '+src);
   const assetRoot=resolve(root,'../assets');
   const path=resolve(assetRoot,src);
