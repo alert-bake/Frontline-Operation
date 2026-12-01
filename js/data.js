@@ -84,11 +84,22 @@ const pcm = {},
 // Merge the effects granted by a unit's two upgrade paths and its crosspath level.
 function pcmk(u) {
   const o = {},
-    t = u.t;
-  for (const [p, n] of [
-    ['A', u.pa],
-    ['B', u.pb],
-  ]) {
+    t = u.t,
+    definition = UPGRADE_REGISTRY.towers[t];
+  // Additive modifiers are accumulated from every purchased tier.
+  for (const [path, level] of [['A', u.pa], ['B', u.pb]]) {
+    const upgrades = definition && definition.paths[path] && definition.paths[path].upgrades;
+    if (!upgrades) continue;
+    for (let i = 0; i < level; i++) {
+      const modifiers = upgrades[i].modifiers || {};
+      for (const [key, value] of Object.entries(modifiers)) {
+        if (typeof value === 'number' && key !== 'finalDamageMultiplier') o[key] = (o[key] || 0) + value;
+        else if (value) o[key] = value;
+      }
+    }
+  }
+  // Special effects retain their existing strongest-value / latest-tier merge rules.
+  for (const [p, n] of [['A', u.pa], ['B', u.pb]]) {
     const a = SXP[t] && SXP[t][p];
     if (a && n >= 3) {
       const f = {};
