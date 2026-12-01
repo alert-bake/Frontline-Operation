@@ -65,9 +65,13 @@
   }
   function assetDump() {
     const assets = window.FO_RENDER_ASSETS ? window.FO_RENDER_ASSETS.list() : [];
+    const accelerated = !!document.getElementById('debug-accelerated-dump')?.checked;
     if (!assets.length) { show('ASSET DUMP', 'No registered assets were found.'); detail[1].textContent=''; return; }
-    show('ASSET DUMP', 'Sequential decode and render integrity check. One asset is tested at a time.');
+    show('ASSET DUMP', accelerated
+      ? 'ACCELERATED LOAD TEST. Skipping visual rendering and processing assets as fast as possible.'
+      : 'Sequential decode and render integrity check. One asset is tested at a time.');
     let index = 0, previous = null, stopped = false, timer = 0, stopFPS = null;
+    const started = performance.now();
     const results = { ok: 0, failed: 0 };
     const release = (img) => { if (!img) return; img.onload = img.onerror = null; img.src = ''; };
     const stop = () => { stopped = true; clearTimeout(timer); if (stopFPS) stopFPS(); release(previous); previous = null; };
@@ -75,45 +79,85 @@
     stopFPS = measureFPS((now, fps) => {
       if (detail[1]) detail[1].dataset.fps = fps;
     });
-    const next = () => {
+    const report = () => {
+      const elapsed = Math.max((performance.now() - started) / 1000, 0.001);
+      const rate = (results.ok + results.failed) / elapsed;
+      progress.style.width = (index/assets.length*100)+'%';
+      detail[1].textContent = index+' / '+assets.length+' ASSETS  |  '+results.ok+' OK  |  '+results.failed+' FAILED  |  '+rate.toFixed(1)+' ASSETS/S  |  '+(detail[1].dataset.fps||'0')+' FPS';
+    };
+    const finish = () => {
       if (stopped) return;
-      if (index >= assets.length) {
-        detail[0].textContent = 'Finished: '+results.ok+' passed, '+results.failed+' failed. Previous image released after each successful render.';
-        detail[1].textContent = 'ASSET CHECK COMPLETE  |  '+results.ok+' OK  |  '+results.failed+' FAILED';
-        progress.style.width = '100%';
-        return;
-      }
-      const item = assets[index++];
+      const elapsed = (performance.now() - started) / 1000;
+      detail[0].textContent = 'Finished: '+results.ok+' passed, '+results.failed+' failed in '+elapsed.toFixed(2)+'s.';
+      report();
+      progress.style.width = '100%';
+      if (stopFPS) stopFPS();
+      stopCurrent = null;
+      release(previous);
+      previous = null;
+    };
+    const loadOne = (item) => new Promise((resolve) => {
       const img = new Image();
       img.decoding = 'async';
-      img.onload = () => {
-        if (stopped) { release(img); return; }
+      let settled = false;
+      const done = (ok, error) => {
+        if (settled) return;
+        settled = true;
+        if (ok && !accelerated) {
+          try {
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            const scale = Math.min(canvas.width * .72 / img.naturalWidth, canvas.height * .72 / img.naturalHeight);
+            const w = img.naturalWidth * scale, h = img.naturalHeight * scale;
+            ctx.fillStyle = '#08140d'; ctx.fillRect(0,0,canvas.width,canvas.height);
+            ctx.drawImage(img,(canvas.width-w)/2,(canvas.height-h)/2,w,h);
+            ctx.fillStyle = '#d8f5c8'; ctx.font = '16px monospace'; ctx.textAlign = 'center';
+            ctx.fillText(item.id,canvas.width/2,canvas.height-24);
+            release(previous); previous = img;
+          } catch (renderError) { ok = false; error = renderError; }
+        } else if (accelerated) {
+          release(img);
+        }
+        if (ok) results.ok++;
+        else results.failed++;
+        index++;
+        if (!accelerated) {
+          detail[0].textContent = item.id+'  |  '+(ok ? img.naturalWidth+'×'+img.naturalHeight+'  |  DECODED + RENDERED' : 'LOAD / DECODE FAILED: '+(error?.message||'unknown error'));
+        }
+        report();
+        resolve();
+      };
+      img.onload = async () => {
         try {
-          ctx.clearRect(0,0,canvas.width,canvas.height);
-          const scale = Math.min(canvas.width * .72 / img.naturalWidth, canvas.height * .72 / img.naturalHeight);
-          const w = img.naturalWidth * scale, h = img.naturalHeight * scale;
-          ctx.fillStyle = '#08140d'; ctx.fillRect(0,0,canvas.width,canvas.height);
-          ctx.drawImage(img,(canvas.width-w)/2,(canvas.height-h)/2,w,h);
-          ctx.fillStyle = '#d8f5c8'; ctx.font = '16px monospace'; ctx.textAlign = 'center';
-          ctx.fillText(item.id,canvas.width/2,canvas.height-24);
-          release(previous); previous = img; results.ok++;
-          detail[0].textContent = item.id+'  |  '+img.naturalWidth+'×'+img.naturalHeight+'  |  DECODED + RENDERED';
-        } catch (error) { results.failed++; detail[0].textContent = item.id+'  |  RENDER ERROR: '+error.message; }
-        progress.style.width = (index/assets.length*100)+'%';
-        detail[1].textContent = index+' / '+assets.length+' ASSETS  |  '+results.ok+' OK  |  '+results.failed+' FAILED  |  '+(detail[1].dataset.fps||'0')+' FPS';
-        timer = setTimeout(next,1000);
+          if (typeof img.decode === 'function') await img.decode();
+          if (stopped) { release(img); resolve(); return; }
+          done(true);
+        } catch (error) { done(false,error); }
       };
-      img.onerror = () => {
-        if (stopped) return;
-        results.failed++;
-        detail[0].textContent = item.id+'  |  LOAD / DECODE FAILED';
-        progress.style.width = (index/assets.length*100)+'%';
-        detail[1].textContent = index+' / '+assets.length+' ASSETS  |  '+results.ok+' OK  |  '+results.failed+' FAILED';
-        timer = setTimeout(next,1000);
-      };
+      img.onerror = () => done(false,new Error('Image load failed'));
       img.src = new URL('assets/'+item.src,document.baseURI).href;
-    };
-    next();
+    });
+    if (accelerated) {
+      const concurrency = Math.min(6, assets.length);
+      let cursor = 0;
+      const worker = async () => {
+        while (!stopped) {
+          const current = cursor++;
+          if (current >= assets.length) return;
+          await loadOne(assets[current]);
+        }
+      };
+      Promise.all(Array.from({length:concurrency},worker)).then(() => {
+        if (!stopped) finish();
+      });
+    } else {
+      const next = async () => {
+        if (stopped) return;
+        if (index >= assets.length) { finish(); return; }
+        await loadOne(assets[index]);
+        if (!stopped) timer = setTimeout(next,1000);
+      };
+      next();
+    }
   }
   function stressTest() {
     const count = Math.max(100,Math.min(10000,+(document.getElementById('debug-stress-count')?.value||2000)));

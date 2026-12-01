@@ -113,3 +113,4 @@ body.high-contrast .srange{outline:1px solid #fff;outline-offset:3px}
 #fo-debug-overlay .debug-detail{max-width:min(90vw,420px);overflow-wrap:anywhere;color:#9fc9a0;line-height:1.5}
 #fo-debug-overlay button{font:inherit;font-weight:bold;letter-spacing:1px;background:#12281a;color:#d8f5c8;border:1px solid #4fc3ff;border-radius:4px;padding:10px 18px}
 #fo-debug-overlay .debug-error{color:#ff8a7a}
+\n/* Accelerated asset-dump option. */\n.debug-check{display:flex;align-items:flex-start;gap:9px;margin:10px 2px;padding:9px;border:1px solid #31543b;border-radius:4px;color:#d8f5c8;font-size:.82em;line-height:1.4}\n.debug-check input{flex:0 0 auto;width:18px;height:18px;margin:1px 0 0;accent-color:#4fc3ff}\n.debug-check span{display:flex;flex-direction:column;gap:3px}\n.debug-check strong{color:#ffd85a}\n.debug-check small{color:#9fc9a0;font-size:.9em}\n
