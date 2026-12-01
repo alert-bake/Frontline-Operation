@@ -66,12 +66,14 @@ The project separates game data, runtime behavior, rendering, and presentation. 
 | `js/loader.mjs` | Loads the data tree, then injects game scripts in order |
 | `js/data.js` | Runtime data derivations and shared constants |
 | `js/engine.js` | Canvas setup, shared state, audio, and responsive layout |
-| `js/actions.js` | Placement, combat actions, upgrades, and related UI |
+| `js/actions.js` | Tower placement, airstrikes, upgrades, and related UI |
+| `js/waves.js` | Wave composition, enemy spawning, and wave-clear rewards |
+| `js/combat.js` | Damage resolution, enemy defenses, HQ breaches, and game-over handling |
 | `js/wiki-icons.js` | Procedural tower and enemy icons used by wiki entries |
 | `js/wiki.js` | Field wiki pages and interface |
 | `js/sandbox.js` | Sandbox controls and testing tools |
 | `js/menu.js` | Main menu, mode selection, settings, and menu input |
-| `js/simulation.js` | Wave simulation, enemy movement, and tower behavior |
+| `js/simulation.js` | Main simulation update loop, enemy movement, and tower behavior |
 | `js/simulation-ui.js` | Simulation HUD updates and tower selection UI |
 | `js/render-assets.js` | SVG/raster asset registry, loading, and drawing helpers |
 | `js/render.js` | Canvas frame rendering, effects, and procedural fallbacks |
