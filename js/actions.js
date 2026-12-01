@@ -123,7 +123,7 @@ function drawUp() {
     el.style.display = 'none';
     return;
   }
-  const U = UP[u.t];
+  const U = UPGRADE_REGISTRY.towers[u.t];
   let h = '<div class="ub" data-a="x">✕<br>' + u.t.toUpperCase() + '</div>';
   if (U)
     for (let i = 0; i < 3; i++) {
@@ -140,7 +140,7 @@ function drawUp() {
         '●'.repeat(k) +
         '○'.repeat(4 - k) +
         '</b><br>' +
-        (k >= 4 ? 'MAXED' : lk ? 'LOCKED' : U[i][k] + '<br>⛁' + upCost(u, i)) +
+        (k >= 4 ? 'MAXED' : lk ? 'LOCKED' : '<span title=\"' + U.paths['ABC'[i]].upgrades[k].description.replaceAll('&', '&amp;').replaceAll('\"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;') + '\">' + U.paths['ABC'[i]].upgrades[k].name + '</span><br>⛁' + upCost(u, i)) +
         '</div>';
     }
   h += '<div class="ub" data-a="s">SELL<br>⛁' + Math.floor(u.spent * 0.6) + '</div>';
@@ -171,7 +171,7 @@ function buy(u, i) {
         (u.pa + u.pb + (u.pc | 0)));
   u.hp = u.max;
   u.punch = 1;
-  txt(cx_(S.pick.c), cy_(S.pick.r) - CS * 0.4, UP[u.t][i][k], PAL.gold, 0.9);
+  txt(cx_(S.pick.c), cy_(S.pick.r) - CS * 0.4, UPGRADE_REGISTRY.towers[u.t].paths['ABC'[i]].upgrades[k].name, PAL.gold, 0.9);
   tone(450 + (u.pa + u.pb) * 110, 0.18, 'triangle', 0.15, 1.5);
   boom(cx_(S.pick.c), cy_(S.pick.r), 6);
   drawUp();
