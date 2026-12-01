@@ -57,6 +57,7 @@ function pcmk(u) {
   for (const path of ['A', 'B', 'C']) {
     const level = path === 'A' ? u.pa : path === 'B' ? u.pb : u.pc | 0;
     const upgrades = definition.paths[path]?.upgrades || [];
+    const pathEffects = {};
     for (let i = 0; i < level; i++) {
       const upgrade = upgrades[i];
       if (!upgrade) continue;
@@ -64,11 +65,13 @@ function pcmk(u) {
         if (typeof value === 'number' && key !== 'finalDamageMultiplier') result[key] = (result[key] || 0) + value;
         else if (value) result[key] = value;
       }
-      for (const [key, value] of Object.entries(upgrade.effects || {})) {
-        if (path === 'C') result[key] = value;
-        else if (typeof value === 'number') result[key] = Math.max(result[key] || 0, value);
-        else if (value) result[key] = value;
-      }
+      Object.assign(pathEffects, upgrade.effects || {});
+    }
+    // Preserve the original rule: the latest tier on each path wins, then
+    // overlapping path effects resolve to the strongest value.
+    for (const [key, value] of Object.entries(pathEffects)) {
+      if (typeof value === 'number') result[key] = Math.max(result[key] || 0, value);
+      else if (value) result[key] = value;
     }
   }
   return result;
