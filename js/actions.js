@@ -1,92 +1,10 @@
 // Placement, combat actions and upgrades. Loaded in order by index.html.
 // game
-const WR = BALANCE.waves.spawnRules;
 function unlocked(t) {
   return (UNLOCK[t] || 0) <= Math.max(best, S.wave);
 }
 // Roll the wave's enemy roster once, then let the simulation spawn this queue over time.
-function startWave() {
-  S.wave++;
-  const w = S.wave;
-  S.mod =
-    w >= BALANCE.waves.modifierFromWave && Math.random() < BALANCE.waves.modifierChance
-      ? MODS[Math.floor(Math.random() * MODS.length)]
-      : '';
-  let n = BALANCE.waves.baseCount + BALANCE.waves.perWave * w;
-  if (S.mod === 'HUMAN WAVE') n = Math.round(n * BALANCE.waves.humanWaveMultiplier);
-  S.toSpawn = [];
-  for (let i = 0; i < n; i++) {
-    let t = 'inf';
-    const q = Math.random();
-    if (w >= WR.scout.wave && q < WR.scout.chance) t = 'scout';
-    else if (
-      (w >= WR.sapper.wave && q < WR.sapper.chance) ||
-      (S.mod === WR.sapper.modifier && q < WR.sapper.modifierChance)
-    )
-      t = 'sapper';
-    else if (
-      (w >= WR.armor.wave && q < WR.armor.chance) ||
-      (S.mod === WR.armor.modifier && q < WR.armor.modifierChance)
-    )
-      t = 'armor';
-    else if (w >= WR.officer.wave && q < WR.officer.chance) t = 'officer';
-    if (S.mod === WR.humanWave.modifier && Math.random() < WR.humanWave.chance) t = 'inf';
-    if (w >= WR.tank.wave && i % WR.tank.every === WR.tank.offset) t = 'tank';
-    if (w >= WR.tank.randomWave && Math.random() < WR.tank.randomChance) t = 'tank';
-    if (w >= WR.swarm.wave && Math.random() < WR.swarm.chance) t = 'swarm';
-    if (w >= WR.medic.wave && Math.random() < WR.medic.chance) t = 'medic';
-    if (w >= WR.shield.wave && Math.random() < WR.shield.chance) t = 'shield';
-    if (w >= WR.brute.wave && Math.random() < WR.brute.chance) t = 'brute';
-    if (w >= WR.ghost.wave && Math.random() < WR.ghost.chance) t = 'ghost';
-    if (w >= WR.regen.wave && Math.random() < WR.regen.chance) t = 'regen';
-    if (w >= WR.commando.wave && Math.random() < WR.commando.chance) t = 'commando';
-    if (w >= WR.leaper.wave && Math.random() < WR.leaper.chance) t = 'leaper';
-    if (S.mod === WR.ghost.modifier && Math.random() < WR.ghost.modifierChance) t = 'ghost';
-    if (S.mod === WR.commando.modifier && Math.random() < WR.commando.modifierChance)
-      t = 'commando';
-    if (S.mod === WR.regen.modifier && Math.random() < WR.regen.modifierChance) t = 'regen';
-    if (S.mod === WR.leaper.modifier && Math.random() < WR.leaper.modifierChance) t = 'leaper';
-    if (w >= WR.insul.wave && Math.random() < WR.insul.chance) t = 'insul';
-    if (S.mod === WR.insul.modifier && Math.random() < WR.insul.modifierChance) t = 'insul';
-    if (S.mod === WR.swarmRush.modifier && Math.random() < WR.swarmRush.chance) t = 'swarm';
-    if (S.mod === WR.medicCorps.modifier && Math.random() < WR.medicCorps.chance) t = 'medic';
-    S.toSpawn.push(t);
-    if (t === 'swarm' && i % 2)
-      for (let j = 0; j < WR.swarm.extraOnOdd; j++) S.toSpawn.push('swarm');
-  }
-  if (w % BALANCE.waves.bossEvery === 0) S.toSpawn.splice(Math.floor(n / 2), 0, 'boss');
-  S.spawnT = BALANCE.waves.spawnInitialDelay;
-  banner(
-    'WAVE ' +
-      w +
-      (w % BALANCE.waves.bossEvery === 0 ? '\n☠ JUGGERNAUT ☠' : '') +
-      (S.mod ? '\n⚠ ' + S.mod : ''),
-    1.9
-  );
-  tone(220, 0.4, 'sawtooth', 0.12, 1.5);
-  updUI();
-}
 // Create an enemy using the current wave and mode scaling; optional coordinates support sandbox spawns.
-function spawn(t, lc, ly) {
-  const d = ETYPES[t],
-    sc = 1 + BALANCE.waves.enemyHpPerWave * (Math.max(S.wave, 1) - 1);
-  S.enemies.push({
-    t,
-    c: lc !== undefined ? lc : t === 'boss' ? COLS >> 1 : Math.floor(Math.random() * COLS),
-    y: ly !== undefined ? ly : -0.7,
-    hp: d.hp * sc * modeBalance().enemyHpMultiplier,
-    max: d.hp * sc * modeBalance().enemyHpMultiplier,
-    spd:
-      d.spd *
-      (1 + BALANCE.waves.enemySpeedPerWave * S.wave) *
-      (S.mod === 'BLITZ' ? 1 + BALANCE.modifiers.blitzSpeedBonus : 1) *
-      modeBalance().enemySpeedMultiplier,
-    atk: 0,
-    hit: 0,
-    jx: (Math.random() - 0.5) * 0.18,
-    cloak: t === 'ghost',
-  });
-}
 // Handle both placement and selecting an occupied cell for upgrades.
 function place(c, r) {
   if (S.over || !S.sel) return;
@@ -273,25 +191,6 @@ function gameOver() {
       if (S) boom(Math.random() * W, OY + CS * ROWS * Math.random(), 14, true);
     }, i * 120);
   tone(S.newBest ? 523 : 200, 0.8, 'triangle', 0.18, S.newBest ? 2 : 0.4);
-}
-function waveClear() {
-  const gain = S.frontier > 2 && modeBalance().frontierAdvances;
-  if (gain) S.frontier--;
-  const bonus =
-    BALANCE.economy.frontierBonusBase + BALANCE.economy.frontierBonusPerRow * (ROWS - S.frontier);
-  S.supply += bonus;
-  S.breakT = 3.2;
-  banner(
-    'WAVE ' + S.wave + ' HELD\n' + (gain ? 'FRONTIER ADVANCED · ' : '') + '+' + bonus + ' SUPPLY',
-    2
-  );
-  flash = 0.25;
-  [523, 659, 784].forEach((f, i) => setTimeout(() => tone(f, 0.25, 'triangle', 0.14), i * 110));
-  if (S.wave > best) {
-    best = S.wave;
-    store.setItem('flc_best', best);
-  }
-  updUI();
 }
 let bannerT = 0;
 function banner(s, t) {
