@@ -41,6 +41,8 @@ document.addEventListener('visibilitychange', () => {
 // input
 // Switch input/layout styling between touch-first and mouse/keyboard presentation.
 function setUI(touch) {
+  if (sets.inputMode === 'touch') touch = true;
+  else if (sets.inputMode === 'desktop') touch = false;
   const pc = !touch;
   if (document.body.classList.contains('pc') !== pc) {
     document.body.classList.toggle('pc', pc);
@@ -50,6 +52,7 @@ function setUI(touch) {
 setUI(
   'ontouchstart' in window || navigator.maxTouchPoints > 0 || matchMedia('(pointer:coarse)').matches
 );
+if (typeof applySettings === 'function') applySettings();
 addEventListener('pointerdown', (e) => {
   if (e.button === 0) setUI(e.pointerType !== 'mouse');
   initAudio();
@@ -188,6 +191,8 @@ document.addEventListener('visibilitychange', () => {
 });
 addEventListener('resize', resize);
 addEventListener('orientationchange', () => setTimeout(resize, 100));
+spd = +sets.startSpeed || 1;
+$('ff').textContent = '▶ ' + spd + 'x';
 resize();
 reset();
 menuView('main');
