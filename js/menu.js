@@ -1,5 +1,6 @@
 // Menus, settings and menu input. Loaded in order by index.html.
 const MT = UI_TEXT.menu;
+// Render a menu screen by replacing the menu container with the selected view.
 function menuView(v) {
   const m = $('menu');
   inMenu = true;
@@ -115,6 +116,7 @@ function menuView(v) {
       fmt(MT.bestWave, { wave: best }) +
       '</div>';
 }
+// Start a run, optionally resetting state before entering gameplay.
 function startPlay(fresh) {
   $('menu').style.display = 'none';
   inMenu = false;
@@ -172,6 +174,7 @@ $('mn').addEventListener('pointerdown', (e) => {
   e.stopPropagation();
   menuView('main');
 });
+// Cycle the simulation speed multiplier without changing the render frame rate.
 function toggleSpeed() {
   spd = spd === 1 ? 2 : spd === 2 ? 3 : 1;
   $('ff').textContent = '▶ ' + spd + 'x';
