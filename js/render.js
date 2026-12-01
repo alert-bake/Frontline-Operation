@@ -1,8 +1,10 @@
 // Canvas rendering. Loaded in order by index.html.
 // render
+// Draw a rectangle centered on (x, y), used for compact pixel-style details.
 function rr(x, y, w, h) {
   ctx.fillRect(x - w / 2, y - h / 2, w, h);
 }
+// Draw the entire frame from the current game state; this function does not advance gameplay.
 function render() {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   ctx.drawImage(bgc, 0, 0, W, H);
