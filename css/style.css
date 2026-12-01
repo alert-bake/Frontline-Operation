@@ -66,3 +66,5 @@ body.large-text .mb,body.large-text .sr{font-size:clamp(14px,3.8vw,17px)}
 body.large-touch .btn{width:clamp(64px,17vw,88px);height:clamp(64px,17vw,88px)}
 body.high-contrast .chip,body.high-contrast .mb,body.high-contrast .btn{border-width:3px}
 body.high-contrast #sub,body.high-contrast #keys{color:#fff;text-shadow:0 0 5px #000,0 0 8px #000}
+
+.s-reset{border-color:#a65a4e;color:#ffb3a8;text-align:center;justify-content:center}
