@@ -69,11 +69,11 @@ function menuView(v) {
       ['controls', 'CONTROLS'], ['gameplay', 'GAMEPLAY'], ['interface', 'INTERFACE']
     ];
     const toggle = (key, label, desc) =>
-      '<button class="mb stoggle" data-t="' + key + '"><span><b>' + label +
+      '<button class="mb stoggle" data-t="' + key + '" aria-label="' + label + '"><span><b>' + label +
       '</b><small>' + desc + '</small></span><strong>' + (sets[key] ? 'ON' : 'OFF') + '</strong></button>';
     const slider = (key, label, min, max, step, suffix) =>
-      '<label class="slabel">' + label + ' <b id="v_' + key + '">' + sets[key] + (suffix || '') +
-      '</b></label><input class="srange" type="range" data-k="' + key + '" min="' + min +
+      '<label class="slabel" for="setting_' + key + '">' + label + ' <b id="v_' + key + '">' + sets[key] + (suffix || '') +
+      '</b></label><input class="srange" id="setting_' + key + '" aria-label="' + label + '" type="range" data-k="' + key + '" min="' + min +
       '" max="' + max + '" step="' + step + '" value="' + sets[key] + '">';
     let body = '';
     if (settingsTab === 'graphics') {
@@ -112,8 +112,8 @@ function menuView(v) {
     }
     m.innerHTML = '<div class="mt sm">SETTINGS</div><div class="stab">' +
       tabs.map(([key, label]) => '<button class="s-tab' + (settingsTab === key ? ' on' : '') +
-      '" data-tab="' + key + '">' + label + '</button>').join('') +
-      '</div><div class="sr">' + body + '</div><button class="mb" data-a="main">‹ BACK</button>';
+      '" data-tab="' + key + '" aria-pressed="' + (settingsTab === key) + '">' + label + '</button>').join('') +
+      '</div><div class="sr">' + body + '</div><button class="mb s-reset" data-reset="1">RESET ALL SETTINGS</button><button class="mb" data-a="main">‹ BACK</button>';
   }
   else
     m.innerHTML =
