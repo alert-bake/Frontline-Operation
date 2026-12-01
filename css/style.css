@@ -76,3 +76,13 @@ body.high-contrast .s-tab{border-width:2px}
 body.high-contrast .srange{outline:1px solid #fff;outline-offset:3px}
 .s-reset{border-color:#a65a4e;color:#ffb3a8;text-align:center;justify-content:center}
 @media(prefers-reduced-motion:reduce){.btn,.mb,.ub,#sbx button,.mode{transition:none!important}}
+
+/* Settings use a fixed header/footer and an independently scrolling content pane. */
+#menu.settings-view{box-sizing:border-box;justify-content:flex-start;gap:8px;padding:calc(var(--ui-top) + 8px) 12px calc(var(--ui-bottom) + 8px)}
+#menu.settings-view>.mt,#menu.settings-view>.stab,#menu.settings-view>.s-reset,#menu.settings-view>.s-back{flex:0 0 auto}
+#menu.settings-view>.sr{flex:1 1 auto;min-height:0;max-height:none;width:min(86vw,420px);overflow-y:auto;overscroll-behavior:contain;padding:4px 5px 12px}
+#menu.settings-view>.stab{width:min(92vw,440px);max-width:100%;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain}
+#menu.settings-view>.stab::-webkit-scrollbar{display:none}
+#menu.settings-view>.s-reset,#menu.settings-view>.s-back{width:min(86vw,340px);margin:0}
+#menu.settings-view .s-tab{flex:0 0 auto;white-space:nowrap}
+#menu.settings-view .slabel{padding-top:4px}
