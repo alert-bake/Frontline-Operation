@@ -151,7 +151,8 @@ $('menu').addEventListener('click', (e) => {
     else sets[k] = sets[k] ? 0 : 1;
     mset();
     applySettings();
-    if (k === 'dpr' || k === 'scan' || k === 'inputMode') resize();
+    if (k === 'inputMode') setUI(sets.inputMode === 'touch' || (sets.inputMode === 'auto' && ('ontouchstart' in window || navigator.maxTouchPoints > 0 || matchMedia('(pointer:coarse)').matches)));
+    if (k === 'dpr' || k === 'scan') resize();
     menuView('settings');
     return;
   }
@@ -187,7 +188,10 @@ $('menu').addEventListener('input', (e) => {
   sets[k] = +e.target.value;
   $('v_' + k).textContent = sets[k] + (k === 'vol' ? '%' : '');
   mset();
-  if (k === 'vol') tone(660, 0.08, 'square', 0.12);
+  if (k === 'vol') {
+    if (MG) MG.gain.value = sets.vol / 100;
+    tone(660, 0.08, 'square', 0.12);
+  }
   applySettings();
 });
 $('mn').addEventListener('pointerdown', (e) => {
