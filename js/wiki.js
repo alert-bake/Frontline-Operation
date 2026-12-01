@@ -51,66 +51,12 @@ const grid = (l, foe) =>
     )
     .join('') +
   '</div>';
-const WT = UI_TEXT.wiki;
-function statLine(t, p, n) {
-  const X = WT.upgradeStats,
-    hp = fmt(X.hp, {
-      percent: Math.round(
-        (t === 'sand' ? modeBalance().sandUpgradeHpBonus : BALANCE.combat.towerUpgradeHpBonus) * 100
-      ),
-    });
-  let s = '';
-  if (p === 0)
-    s =
-      t === 'depot'
-        ? fmt(X.depotPayout, { value: BALANCE.economy.depotPayoutPerPathATier, tier: n })
-        : t === 'sand'
-          ? X.wall
-          : fmt(X.damage, {
-              percent: Math.round(BALANCE.combat.damagePerPathATier * 100),
-              total: Math.round(BALANCE.combat.damagePerPathATier * 100 * n),
-            }) +
-            (n === 2 && ['rifle', 'mg', 'sniper'].includes(t) ? X.armorBreak : '') +
-            (n === 4
-              ? fmt(X.finalDamage, { value: BALANCE.combat.finalPathADamageMultiplier })
-              : '');
-  else if (p === 1)
-    s =
-      t === 'depot'
-        ? fmt(X.depotHeal, {
-            value: BALANCE.economy.depotHealPerPathBTier,
-            total: (BALANCE.economy.depotHealPerPathBTier * n).toFixed(2),
-          })
-        : t === 'sand'
-          ? X.wall
-          : fmt(X.fireRange, {
-              percent: Math.round(BALANCE.combat.fireRatePerPathBTier * 100),
-              range: BALANCE.combat.rangePerPathBTier,
-              totalPercent: Math.round(BALANCE.combat.fireRatePerPathBTier * 100 * n),
-              totalRange: (BALANCE.combat.rangePerPathBTier * n).toFixed(2),
-            }) + (t === 'ion' ? fmt(X.ionSlow, { value: BALANCE.enemy.ionSlowPerPathBTier }) : '');
-  return (s ? s + ' ' : '') + hp;
-}
-const FDS = WT.upgradeEffects;
-function fdesc(f) {
-  return Object.keys(f)
-    .filter((k) => FDS[k])
-    .map((k) =>
-      fmt(FDS[k], {
-        value: f[k],
-        percent: Math.round(f[k] * 100),
-        percent1: (f[k] * 100).toFixed(1),
-      })
-    )
-    .join('; ');
-}
 // Build one upgrade-path table from the shared upgrade definitions and wiki descriptions.
 function pathTable(t, p) {
   const branch = UPGRADE_REGISTRY.towers[t].paths['ABC'[p]];
   let r = '<div class="sh">Path ' + 'ABC'[p] + ' — ' + branch.name + '</div><table class="wk"><tr><th>Tier</th><th>Name</th><th>Cost</th><th>Effect</th></tr>';
   for (const upgrade of branch.upgrades) {
-    const stat = statLine(t, p, upgrade.tier);
-    r += '<tr><td>' + upgrade.tier + '</td><td>' + upgrade.name + '</td><td>⛁' + upgrade.cost + '</td><td>' + upgrade.description + (stat ? ' ' + stat : '') + '</td></tr>';
+    r += '<tr><td>' + upgrade.tier + '</td><td>' + upgrade.name + '</td><td>⛁' + upgrade.cost + '</td><td>' + upgrade.description + '</td></tr>';
   }
   return r + '</table>';
 }
