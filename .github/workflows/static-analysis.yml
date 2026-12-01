@@ -1,0 +1,32 @@
+name: Static JavaScript Analysis
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Combine classic scripts in load order
+        run: |
+          cat js/data.js js/engine.js js/actions.js js/wiki.js js/sandbox.js js/menu.js js/simulation.js js/render.js js/runtime.js > /tmp/frontline-game.js
+      - name: Run static analysis
+        run: |
+          npx --yes eslint@9 --no-config-lookup --no-ignore \
+            --rule 'no-unused-vars: [warn, {vars: all, args: none, caughtErrors: none}]' \
+            --rule 'no-unreachable: error' \
+            --rule 'no-dupe-keys: error' \
+            --rule 'no-constant-condition: error' \
+            --rule 'valid-typeof: error' \
+            /tmp/frontline-game.js
