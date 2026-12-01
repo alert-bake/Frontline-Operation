@@ -3,7 +3,10 @@
 let running = false,
   raf = 0,
   last = 0,
-  spd = 1;
+  spd = 1,
+  fps = 0,
+  fpsFrames = 0,
+  fpsStamp = 0;
 // Browser animation loop: update gameplay with a capped delta, then render the latest state.
 function loop(t) {
   if (!running) {
@@ -13,6 +16,12 @@ function loop(t) {
   raf = requestAnimationFrame(loop);
   const dt = Math.min(0.033, (t - last) / 1000);
   last = t;
+  fpsFrames++;
+  if (t - fpsStamp >= 500) {
+    fps = Math.round((fpsFrames * 1000) / Math.max(1, t - fpsStamp));
+    fpsFrames = 0;
+    fpsStamp = t;
+  }
   if (!inMenu) update(dt * spd);
   render();
 }
@@ -31,7 +40,7 @@ const startLoop = () => {
   };
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
-    stopLoop();
+    if (sets.pauseHidden) stopLoop();
     if (AC && AC.state === 'running') AC.suspend();
   } else {
     if (AC && AC.state === 'suspended' && !inMenu) AC.resume();
