@@ -9,7 +9,7 @@ function render() {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   ctx.drawImage(bgc, 0, 0, W, H);
   const sx = (Math.random() - 0.5) * shake * sets.shake * (sets.reduceMotion ? 0.2 : 1),
-    sy = (Math.random() - 0.5) * shake * sets.shake;
+    sy = (Math.random() - 0.5) * shake * sets.shake * (sets.reduceMotion ? 0.2 : 1);
   ctx.translate(sx, sy);
   const gw = CS * COLS,
     gh = CS * ROWS,
@@ -348,4 +348,11 @@ function render() {
     ctx.fillRect(0, 0, W, H);
   }
   if (sets.vig) ctx.drawImage(vgc, 0, 0, W, H);
+  if (sets.showFPS) {
+    ctx.fillStyle = '#9fc9a0';
+    ctx.font = 'bold 11px Courier New';
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'top';
+    ctx.fillText(fps + ' FPS', W - 8, 8);
+  }
 }
