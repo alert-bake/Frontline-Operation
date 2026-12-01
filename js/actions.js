@@ -4,6 +4,7 @@ const WR = BALANCE.waves.spawnRules;
 function unlocked(t) {
   return (UNLOCK[t] || 0) <= Math.max(best, S.wave);
 }
+// Roll the wave's enemy roster once, then let the simulation spawn this queue over time.
 function startWave() {
   S.wave++;
   const w = S.wave;
@@ -65,6 +66,7 @@ function startWave() {
   tone(220, 0.4, 'sawtooth', 0.12, 1.5);
   updUI();
 }
+// Create an enemy using the current wave and mode scaling; optional coordinates support sandbox spawns.
 function spawn(t, lc, ly) {
   const d = ETYPES[t],
     sc = 1 + BALANCE.waves.enemyHpPerWave * (Math.max(S.wave, 1) - 1);
@@ -85,6 +87,7 @@ function spawn(t, lc, ly) {
     cloak: t === 'ghost',
   });
 }
+// Handle both placement and selecting an occupied cell for upgrades.
 function place(c, r) {
   if (S.over || !S.sel) return;
   if (r < S.frontier || r >= ROWS || c < 0 || c >= COLS) return;
@@ -171,6 +174,7 @@ function airstrike(c) {
       (r + BALANCE.behavior.airstrike.rowsBeyondField) * BALANCE.behavior.airstrike.delayPerRowMs
     );
 }
+// Central damage pipeline: apply upgrade effects, enemy defenses, rewards, and death handling here.
 function hurt(e, d, u) {
   if (e.hp <= 0) return;
   const D = ETYPES[e.t];
@@ -224,6 +228,7 @@ function hurt(e, d, u) {
     updUI();
   }
 }
+// An enemy reaching the HQ damages it and may push the frontier deeper into friendly territory.
 function breach(e) {
   const D = ETYPES[e.t];
   if (!(SB.on && SB.invhq)) S.hq -= D.dmgHQ;
@@ -299,6 +304,7 @@ function hideBanner() {
   bannerT = 0;
 }
 let wikiOn = false;
+// Upgrade prices scale with the tower's base cost and the next level on the chosen path.
 function upCost(u, i) {
   return Math.max(
     BALANCE.combat.upgradeCostMinimum,
@@ -338,6 +344,7 @@ function drawUp() {
   el.innerHTML = h;
   el.style.display = 'flex';
 }
+// Apply one upgrade after checking path locks and available supply.
 function buy(u, i) {
   const k = pv(u, i);
   if (lockd(u, i)) {
