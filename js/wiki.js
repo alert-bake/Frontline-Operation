@@ -105,7 +105,7 @@ function towerPage(t) {
     '</p><p class="bad">▼ Weak against: ' +
     tw[1] +
     '</p>';
-  if (UP[t])
+  if (UPGRADE_REGISTRY.towers[t])
     r +=
       '<div class="sh">Upgrades</div><p>Each tower has three paths. You may take any path to tier 2, but only <b>one</b> path can go beyond tier 2. Costs are the greater of ⛁' +
       BALANCE.combat.upgradeCostMinimum +
