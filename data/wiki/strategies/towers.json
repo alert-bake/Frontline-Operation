@@ -2,66 +2,66 @@
   "rifle": [
     "Infantry, Scouts, Sappers",
     "Armor, Shield",
-    "Cheap backbone of the front line. Take Path A to pierce armor."
+    "An inexpensive front-line staple. Path A grants armor piercing at tier 2; finally, a reason to keep upgrading the humble rifle."
   ],
   "sand": [
     "Infantry, Sappers (stalls them)",
-    "Tanks, Brutes (crush it)",
-    "Pair with Flame so stalled enemies burn. Put Mines in front."
+    "Tanks, Brutes (destroy it)",
+    "A wall exists to buy time, not to win a staring contest with a Tank. Pair it with Flame and place Mines along the approach."
   ],
   "arty": [
-    "Swarms, clumps, Armor",
+    "Swarms, groups, Armor",
     "Fast Scouts, Leapers",
-    "Long-range splash. Keep it in the rear and protect it with walls."
+    "Long-range splash damage. Keep it behind the front line and make sure faster enemies cannot stroll up to it."
   ],
   "mg": [
     "Infantry, Scouts",
     "Armor, Shield",
-    "Fires extremely fast but short range. Needs a wall in front."
+    "Fires rapidly at close range. Give it a wall to work behind; range is not its strong point."
   ],
   "mine": [
     "Tanks, Insulators, Brutes",
-    "Leapers (hop over it)",
-    "Ignores all resistances. Bury a row in front of your Sand."
+    "Leapers can jump the first tower, but still trigger Mines",
+    "Deals 10 damage and ignores resistances, then disappears. Place it where an enemy will actually step on it."
   ],
   "depot": [
-    "Your economy",
+    "Your economy and adjacent tower repair",
     "Sappers, Tanks",
-    "Earns supply and heals neighbours. Build 6-8 in the rear rows first."
+    "Generates supply and repairs neighbouring towers. Six to eight is a useful early target, not a legally binding quota."
   ],
   "sniper": [
     "Medics, Officers, Bosses",
     "Swarms, Scouts",
-    "Always targets the toughest enemy in range."
+    "Targets the toughest enemy in range. Excellent for priority targets, less exciting when a dozen tiny enemies are running past."
   ],
   "flame": [
     "Swarms, Ghosts, Infantry",
-    "Anything out of range",
-    "Burns everything close. Excellent behind Sand walls."
+    "Enemies outside its short range",
+    "Burns every enemy nearby. Put it behind a wall so enemies remain in range long enough to appreciate the service."
   ],
   "tesla": [
     "Armor, groups, Ghosts",
-    "Insulators (80% resisted)",
-    "Chain lightning ignores armor but loses power each jump."
+    "Insulators (80% resistance)",
+    "Chain lightning ignores armor and loses power with each jump. Strong against groups, less so against rubber-coated enemies."
   ],
   "cannon": [
     "Armor, Insulators, Regen",
     "Swarms",
-    "Full damage versus armor; the balanced answer to most things."
+    "A balanced weapon with full damage against armor. A dependable answer when the enemy list gets complicated."
   ],
   "ion": [
-    "Everything (slows 50%)",
-    "Nothing in particular",
-    "Pulses and slows all in range. Stack it before Flame or Mortar."
+    "Groups and nearly anything that benefits from a 50% slow",
+    "No dedicated counter listed",
+    "Pulses against all enemies in range and slows them. Pair it with Flame or Mortar so the targets have time to regret arriving."
   ],
   "mortar": [
-    "Clumps, Swarms, Commandos",
+    "Groups, Swarms, Commandos",
     "Fast Scouts",
-    "Cheap long-range splash. Great value in numbers."
+    "Affordable long-range splash. Multiple Mortars can cover a lot of ground, provided the fast enemies do not reach them first."
   ],
   "air": [
-    "Bosses and crowded three-lane corridors",
-    "No charge available",
-    "Charges from kills. The strike travels down the selected lane and also hits adjacent lanes. Save it for a boss or a dense group."
+    "Bosses and dense groups across three lanes",
+    "An empty charge meter",
+    "Charges through kills and strikes the selected lane plus its neighbours. Save it for a boss or a genuinely crowded field."
   ]
 }

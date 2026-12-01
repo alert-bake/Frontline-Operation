@@ -1,66 +1,66 @@
 {
   "inf": [
-    "Rifle, MG",
-    "Basic filler wave."
+    "Rifle, Machine Gun",
+    "The baseline enemy. Nothing unusual here; it is mostly present to make the later waves look worse."
   ],
   "scout": [
-    "Anything; Flame, MG",
-    "Rushes the weak side before your guns warm up."
+    "Flame, Machine Gun, or any ready defence",
+    "Moves quickly and can reach a weak lane before slow-firing towers finish their introductions."
   ],
   "tank": [
     "Mines, Cannon, Artillery",
-    "Crushes walls, so do not rely on Sand alone."
+    "Deals heavy damage to walls. Sandbags alone are not a long-term negotiation strategy."
   ],
   "armor": [
     "Artillery, Flame, Tesla, Cannon",
-    "Bullet towers deal 55% less damage."
+    "Bullet damage is reduced by 55%. Stop feeding it Rifle rounds and expecting a different result."
   ],
   "sapper": [
-    "Kill early; Sand soaks it",
-    "Sacrifices itself to damage the first tower or wall in its lane."
+    "Eliminate early; Sandbag walls can absorb the hit",
+    "Sacrifices itself against the first tower or wall in its lane. Cheap walls are cheaper than losing a valuable tower."
   ],
   "officer": [
     "Sniper",
-    "Speeds up allies nearby. Remove it first."
+    "Speeds up nearby allies. Remove the coordinator and the entire formation becomes less efficient."
   ],
   "boss": [
-    "Airstrike, Sniper, everything",
-    "Appears every 5 waves. Save your Strike charge."
+    "Airstrike, Sniper, concentrated fire",
+    "Appears every five waves. Save an Airstrike charge unless the rest of the field is already a disaster."
   ],
   "swarm": [
     "Flame, Artillery, Mortar",
-    "Tiny and fast but only 1 HP each."
+    "Small and fast, with only 1 HP each. A crowd problem is still a crowd problem."
   ],
   "medic": [
     "Sniper",
-    "Heals other enemies. Kill it before the group."
+    "Heals nearby enemies. Target it first; otherwise your damage is partly funding the enemy's healthcare."
   ],
   "shield": [
     "Artillery, Flame, Tesla",
-    "Rifles, MG and Sniper deal 70% less."
+    "Rifle, Machine Gun, and Sniper damage is reduced by 70%. Use weapons that did not bring bullets to this argument."
   ],
   "brute": [
-    "Mines, Artillery, Sniper, Strike",
-    "Huge health and damage. Needs layered defence."
+    "Mines, Artillery, Sniper, Airstrike",
+    "A large health pool and serious damage make layered defence necessary. One tower is not a plan."
   ],
   "ghost": [
     "Ion, Flame",
-    "Cloaked: the first hit only does half damage."
+    "Cloaked, with the first hit dealing half damage. Keep reliable coverage rather than trusting one opening shot."
   ],
   "regen": [
     "Sniper, Cannon burst",
-    "Heals over time, so chip damage fails."
+    "Regenerates health over time. Low, scattered damage gives it time to undo your work."
   ],
   "commando": [
     "Artillery, Mortar, Tesla",
-    "Elite and tough; resists bullets heavily."
+    "A durable elite enemy with heavy bullet resistance. Bring splash or chain damage."
   ],
   "leaper": [
-    "A second line behind the wall",
-    "Jumps over the first non-Mine tower. A Mine still triggers beneath it and can stop the Leaper."
+    "A second line behind the first tower",
+    "Jumps over the first non-Mine tower. Mines still trigger beneath it, so the second line should be ready for anything that gets through."
   ],
   "insul": [
     "Cannon, Artillery, Flame, Mines",
-    "Rubber-coated: Tesla deals 80% less."
+    "Tesla damage is reduced by 80%. The obvious counter is to stop using Tesla against it."
   ]
 }

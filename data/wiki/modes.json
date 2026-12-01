@@ -1,17 +1,17 @@
 {
   "base": [
-    "The full battlefield: seven lanes wide, twelve rows deep. Plenty of room for wide Depot banks, layered defence and second lines. The reference experience that every other mode is balanced against.",
-    "Wide lines let you spread Depots, walls and splash towers. Flank coverage matters: enemies can spawn in any of the seven lanes.",
-    "Players learning the game, economy builders and rank chasers."
+    "The standard battlefield: seven lanes wide and twelve rows deep. There is room for economy buildings, layered defence, and backup lines. It is the reference mode against which the others are balanced.",
+    "Use the width to spread Depots, walls, and splash towers. Enemies can spawn in any of the seven lanes, so a spectacular defence in six lanes is still missing one lane.",
+    "Players learning the game, building an economy, or pursuing higher ranks. Also suitable for people who enjoy having room to make mistakes."
   ],
   "compact": [
-    "The same rules, enemies, waves and ranks on a narrower grid: five lanes instead of seven. Everything is closer together, so enemies are concentrated and every tile matters.",
-    "Splash towers (Artillery, Mortar, Flame) get much stronger because enemies clump. Space is tight, so fewer Depots fit: favour quality over quantity. Bosses and Leapers have less room to be dodged.",
-    "Veterans wanting a tighter, faster challenge and bigger tiles on small screens."
+    "The same rules, enemies, waves, and ranks on a five-lane grid. The battlefield is narrower, enemy groups are more concentrated, and each tile has to justify its existence.",
+    "Splash towers such as Artillery, Mortar, and Flame benefit from tighter enemy groups. Fewer Depots fit, so favour useful placements over an enormous supply warehouse. Bosses and Leapers also have less room to manoeuvre.",
+    "Experienced players who want a tighter challenge, or anyone playing on a small screen who would prefer larger tiles."
   ],
   "dark": [
-    "Eternal Midnight has fallen. You begin with six rows of land and the frontier never moves: breaches cost HQ health only, and clearing a wave does not advance it. The first three rows of enemy territory are swallowed by darkness, so enemies are invisible until they reach row four.",
-    "Enemies have 2.5x health and move 1.5x faster. In return, Depots earn and heal 1.5x as much, and Sandbag walls gain +50% max HP per upgrade tier instead of +35%. Build a deep economy, use Ion slows and long-range splash (Artillery, Mortar) to hit enemies you cannot see yet, and keep Mines and walls at the front.",
-    "Experienced players who want a tense, high-health survival challenge."
+    "Eternal Midnight has fallen. The mode begins with six rows of land and a fixed frontier. Clearing waves does not advance it, and breaches cost HQ health without pushing the frontier back. The first three rows of enemy territory are hidden by darkness, leaving enemies invisible until they reach row four.",
+    "Enemies have 2.5 times their normal health and move 1.5 times as fast. Depots earn and heal 1.5 times as much, while Sandbag walls gain 50% maximum HP per upgrade tier instead of 35%. Build a strong economy, use Ion slows and long-range Artillery or Mortar fire, and keep Mines and walls near the front. Blind firing is not a substitute for a plan, but it is sometimes the available plan.",
+    "Experienced players looking for a demanding survival mode with limited visibility and substantially tougher enemies."
   ]
 }

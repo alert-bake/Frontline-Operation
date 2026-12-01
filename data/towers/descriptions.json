@@ -1,15 +1,15 @@
 {
-  "rifle": "Reliable all-rounder.",
-  "sand": "Cheap wall. Stalls enemies; tanks crush it.",
-  "arty": "Long-range splash shells.",
-  "mg": "Short range, very fast fire.",
-  "mine": "One-shot blast when stepped on.",
-  "depot": "Generates supply over time and periodically heals adjacent towers.",
-  "sniper": "Huge damage, targets the toughest enemy in range.",
-  "flame": "Burns every enemy in short range.",
-  "tesla": "Lightning chains between enemies, ignores armor.",
-  "cannon": "Balanced mid-range gun. Full damage vs armor.",
-  "ion": "Pulses everything in range and slows it 50%. Ignores armor.",
-  "mortar": "Cheap long-range splash. Great vs clumps.",
-  "air": "Airstrike: strikes a three-lane-wide column as it travels down the field. Charges from kills."
+  "rifle": "The dependable general-purpose gun. Not glamorous, but neither is losing the HQ.",
+  "sand": "A cheap barricade that buys time. Tanks and Brutes consider it a suggestion.",
+  "arty": "Long-range explosive splash. Particularly persuasive when enemies arrive in groups.",
+  "mg": "A short-range weapon with a frankly excessive rate of fire.",
+  "mine": "A single-use explosive triggered by an enemy stepping on it. The floor is not your friend.",
+  "depot": "Produces supply over time and periodically repairs adjacent towers. An economy building with a maintenance department.",
+  "sniper": "Deals heavy damage and prioritizes the toughest enemy in range. Has excellent target-selection priorities.",
+  "flame": "Burns every enemy within its short range. Subtlety was apparently not on the design brief.",
+  "tesla": "Chains lightning between enemies and ignores armor. Insulators, naturally, are less impressed.",
+  "cannon": "A balanced mid-range weapon that deals full damage to armor. A sensible answer to several problems.",
+  "ion": "Pulses every enemy in range, slows them by 50%, and ignores armor. Crowd control with a power bill.",
+  "mortar": "Inexpensive long-range splash damage. Particularly effective when enemies forget personal space.",
+  "air": "Airstrike ability that hits a three-lane-wide column while travelling down the field. Charges through kills."
 }

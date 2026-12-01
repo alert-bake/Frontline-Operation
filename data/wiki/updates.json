@@ -1,1 +1,47 @@
-"<div class=\"cr\"><a data-p=\"main\">Main page</a> › Update log</div>\n<div class=\"wt\">Update log</div>\n<div class=\"sh\">V1.0.0 — Standalone browser release</div>\n<p><small>The first release of Frontline Operation as an independent browser game. This version marks the start of a new version history, separate from the original Nanogram project.</small></p>\n<p><b class=\"good\">Added</b></p>\n<ul>\n<li>Standalone browser runtime, playable directly in Chrome and other modern browsers without the Nanogram host environment.</li>\n<li>Independent GitHub Pages deployment and a dedicated project structure.</li>\n<li>Split the original game code into focused JavaScript files for the engine, actions, simulation, rendering, menus, wiki, sandbox and runtime.</li>\n<li>Data-driven game configuration. Tower and enemy definitions, upgrades, modes, waves, modifiers, progression, simulation behaviour and interface text are organized into separate data files.</li>\n<li>Expanded field wiki with tower and enemy pages, strategy guides, wave information, mode entries, upgrade details, search and cross-links.</li>\n<li>Base Game, Compact and Darkness Overtaken modes, plus Sandbox tools for testing enemies, money and HQ settings.</li>\n<li>Settings for graphics quality, particles, sound, screen shake, popups, hit flashes, health bars, scanlines and vignette.</li>\n<li>Run resume, pause/menu flow, tower selection and upgrade controls.</li>\n</ul>\n<p><b style=\"color:#ffd85a\">Changed</b></p>\n<ul>\n<li>Reworked the project so gameplay and browser lifecycle are managed locally instead of relying on Nanogram callbacks or session messaging.</li>\n<li>Game settings and progress use browser-local storage.</li>\n<li>Simulation cleanup now compacts active arrays in place, reducing repeated array allocations during gameplay.</li>\n<li>Tower control elements are cached instead of repeatedly queried during UI refreshes.</li>\n<li>Rendering and visual effects received a performance pass, including lower fill cost and configurable effects for weaker devices.</li>\n<li>Touch controls now support tapping the selected tower again to deselect it.</li>\n<li>Wiki opening now uses click handling to prevent the same touch gesture from opening and immediately closing the wiki.</li>\n<li>Keyboard Escape closes the wiki first, or opens the main menu when the wiki is not open.</li>\n</ul>\n<p><b class=\"bad\">Removed / Fixed</b></p>\n<ul>\n<li>Removed Nanogram's GRP bridge and NG runtime integration.</li>\n<li>Removed host callbacks, session messaging, telemetry and host save integration.</li>\n<li>Removed the old source viewer and its code-copying controls.</li>\n<li>Fixed battlefield taps when no tower is selected so they do not attempt to place a tower.</li>\n<li>Improved visible pressed and keyboard-focus states for controls.</li>\n</ul>\n<div class=\"sh\">Legacy version history — Nanogram builds</div>\n<p><small>Every numbered version below belongs to the original Nanogram-hosted game. These are historical versions from before the standalone browser port. They are kept here for reference only and are <b>not</b> releases in the new standalone version line. The standalone project starts at V1.0.0 above.</small></p>\n<table class=\"wk\">\n<tr><th>Legacy version</th><th>What it introduced</th></tr>\n<tr><td>Nanogram V1.6.0</td><td>Darkness Overtaken, additional graphics settings and a performance pass.</td></tr>\n<tr><td>Nanogram V1.5.0</td><td>Distinct tier 3 and 4 tower paths, named upgrade paths and full upgrade documentation.</td></tr>\n<tr><td>Nanogram V1.4.0</td><td>Path C upgrades for every upgradable tower and Sandbox mode.</td></tr>\n<tr><td>Nanogram V1.3.0</td><td>Compact mode, mode selection and dedicated mode wiki entries.</td></tr>\n<tr><td>Nanogram V1.2.0</td><td>Run resume, pause-in-menu behaviour and the Waves wiki section.</td></tr>\n<tr><td>Nanogram V1.1.0</td><td>Main menu, settings, mode entry point and rewritten strategy guides.</td></tr>\n<tr><td>Nanogram V1.0.0</td><td>Original wiki overhaul, unit pages, search, cross-links and an initial performance pass.</td></tr>\n</table>\n<p>Those versions document the game's development while it was hosted through Nanogram. The new V1.0.0 is the first version of the independent browser project, not a continuation of Nanogram's V1.6.0 numbering.</p>"
+<div class="cr"><a data-p="main">Main page</a> › Update log</div>
+<div class="wt">Update log</div>
+<div class="sh">V1.0.0 — Standalone browser release</div>
+<p><small>The first release of Frontline Operation as an independent browser game. This establishes a new version history, separate from the original Nanogram project. The game has left its host environment; the paperwork has, regrettably, followed it.</small></p>
+<p><b class="good">Added</b></p>
+<ul>
+<li>A standalone browser runtime, playable in Chrome and other modern browsers without the Nanogram host environment.</li>
+<li>Independent GitHub Pages deployment and a dedicated project structure.</li>
+<li>Game code split into focused JavaScript modules for the engine, actions, simulation, rendering, menus, wiki, sandbox, and runtime.</li>
+<li>Data-driven configuration. Tower and enemy definitions, upgrades, modes, waves, modifiers, progression, simulation behaviour, and interface text now live in separate data files.</li>
+<li>An expanded field wiki with tower and enemy entries, strategy guides, wave information, mode articles, upgrade details, search, and cross-links. Naturally, the documentation has documentation.</li>
+<li>Base Game, Compact, and Darkness Overtaken modes, alongside Sandbox tools for testing enemies, supply, and HQ settings.</li>
+<li>Settings for graphics quality, particles, sound, screen shake, popups, hit flashes, health bars, scanlines, and vignette.</li>
+<li>Run resume, pause and menu flow, tower selection, and upgrade controls.</li>
+</ul>
+<p><b style="color:#ffd85a">Changed</b></p>
+<ul>
+<li>Gameplay and browser lifecycle are now managed locally instead of relying on Nanogram callbacks or session messaging.</li>
+<li>Game settings and progress are stored in browser-local storage.</li>
+<li>Simulation cleanup compacts active arrays in place, reducing repeated array allocations during gameplay.</li>
+<li>Tower controls are cached instead of repeatedly queried during interface refreshes.</li>
+<li>Rendering and visual effects received a performance pass, including reduced fill cost and configurable effects for weaker devices.</li>
+<li>Tapping the currently selected tower again now deselects it. A small feature, but one should not need a legal appeal to stop placing towers.</li>
+<li>Wiki opening now uses click handling to prevent a single touch gesture from opening and immediately closing the wiki.</li>
+<li>Keyboard Escape closes the wiki first, or opens the main menu when the wiki is already closed.</li>
+</ul>
+<p><b class="bad">Removed / Fixed</b></p>
+<ul>
+<li>Removed Nanogram's GRP bridge and NG runtime integration.</li>
+<li>Removed host callbacks, session messaging, telemetry, and host save integration.</li>
+<li>Removed the old source viewer and its code-copying controls.</li>
+<li>Fixed battlefield taps with no tower selected so they no longer attempt to place a tower.</li>
+<li>Improved visible pressed and keyboard-focus states for controls.</li>
+</ul>
+<div class="sh">Legacy version history — Nanogram builds</div>
+<p><small>Every numbered version below belongs to the original Nanogram-hosted game. These are historical builds from before the standalone browser port. They are included for reference and are <b>not</b> releases in the standalone version line. The independent project starts at V1.0.0 above. Two V1.0.0 entries can coexist; version numbers are not a shared global resource.</small></p>
+<table class="wk">
+<tr><th>Legacy version</th><th>What it introduced</th></tr>
+<tr><td>Nanogram V1.6.0</td><td>Darkness Overtaken, additional graphics settings, and a performance pass.</td></tr>
+<tr><td>Nanogram V1.5.0</td><td>Distinct tier 3 and 4 tower paths, named upgrade paths, and full upgrade documentation.</td></tr>
+<tr><td>Nanogram V1.4.0</td><td>Path C upgrades for every upgradable tower and Sandbox mode.</td></tr>
+<tr><td>Nanogram V1.3.0</td><td>Compact mode, mode selection, and dedicated mode wiki entries.</td></tr>
+<tr><td>Nanogram V1.2.0</td><td>Run resume, pause-in-menu behaviour, and the Waves wiki section.</td></tr>
+<tr><td>Nanogram V1.1.0</td><td>Main menu, settings, mode entry point, and rewritten strategy guides.</td></tr>
+<tr><td>Nanogram V1.0.0</td><td>Original wiki overhaul, unit pages, search, cross-links, and an initial performance pass.</td></tr>
+</table>
+<p>These versions document development while the game was hosted through Nanogram. Standalone V1.0.0 is the first release of the independent browser project, not a continuation of Nanogram V1.6.0.</p>
