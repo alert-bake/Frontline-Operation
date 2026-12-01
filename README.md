@@ -72,6 +72,7 @@ The project separates game data, runtime behavior, rendering, and presentation. 
 | `js/sandbox.js` | Sandbox controls and testing tools |
 | `js/menu.js` | Main menu, mode selection, settings, and menu input |
 | `js/simulation.js` | Wave simulation, enemy movement, and tower behavior |
+| `js/simulation-ui.js` | Simulation HUD updates and tower selection UI |
 | `js/render-assets.js` | SVG/raster asset registry, loading, and drawing helpers |
 | `js/render.js` | Canvas frame rendering, effects, and procedural fallbacks |
 | `js/runtime.js` | Browser input, animation loop, and page lifecycle |
