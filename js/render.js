@@ -149,7 +149,7 @@ function render() {
       ctx.beginPath();
       ctx.ellipse(x, y + CS * 0.32, s * 0.45, CS * 0.1, 0, 0, 6.28);
       ctx.fill();
-      if (drawRenderAsset('towers:' + u.t, x, y, s, s)) {
+      if (!sets.forceLegacySkins && drawRenderAsset('towers:' + u.t, x, y, s, s)) {
         // Keep gameplay state markers visible when a tower uses custom artwork.
         ctx.fillStyle = '#ff7ad9';
         for (let i = 0; i < (u.pc | 0); i++)

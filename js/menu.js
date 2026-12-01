@@ -69,6 +69,7 @@ function menuView(v) {
       ['graphics', 'GRAPHICS'], ['audio', 'AUDIO'], ['accessibility', 'ACCESSIBILITY'],
       ['controls', 'CONTROLS'], ['gameplay', 'GAMEPLAY'], ['interface', 'INTERFACE']
     ];
+    if (sets.debugTools) tabs.push(['debug', 'DEBUG']);
     const toggle = (key, label, desc) =>
       '<button class="mb stoggle" data-t="' + key + '" aria-label="' + label + '"><span><b>' + label +
       '</b><small>' + desc + '</small></span><strong>' + (sets[key] ? 'ON' : 'OFF') + '</strong></button>';
@@ -107,10 +108,17 @@ function menuView(v) {
         toggle('pauseHidden', 'Pause when tab is hidden', 'Stop simulation when switching apps or tabs') +
         toggle('autoDeselect', 'Deselect after placement', 'Return to no tower selection after placing') +
         '<p class="snote">The in-game speed button still cycles through 1x, 2x and 3x.</p>';
-    } else {
+    } else if (settingsTab === 'debug') {
+      body = toggle('forceLegacySkins', 'Force Legacy Skins', 'Forces use of old (currently fallback) turret assets.') +
+        '<p class="snote">Debug options may change rendering or expose unfinished development behavior.</p>';
+    } else if (settingsTab === 'interface') {
       body = toggle('keyHints', 'Keyboard hints', 'Show desktop shortcut reminders') +
         toggle('showFPS', 'Performance counter', 'Display approximate frames per second') +
+        toggle('debugTools', 'Debug Tools', 'Enables debug tab with certain shenanigans') +
         '<p class="snote">The HUD and tower controls remain visible during gameplay.</p>';
+    } else {
+      body = toggle('keyHints', 'Keyboard hints', 'Show desktop shortcut reminders') +
+        toggle('showFPS', 'Performance counter', 'Display approximate frames per second');
     }
     m.innerHTML = '<div class="mt sm">SETTINGS</div><div class="stab">' +
       tabs.map(([key, label]) => '<button class="s-tab' + (settingsTab === key ? ' on' : '') +

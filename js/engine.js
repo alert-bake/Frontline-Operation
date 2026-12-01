@@ -36,6 +36,8 @@ const SET_DEF = {
   autoDeselect: 0,
   showFPS: 0,
   rtx: 0,
+  debugTools: 0,
+  forceLegacySkins: 0,
 };
 const sets = Object.assign({}, SET_DEF);
 try {
