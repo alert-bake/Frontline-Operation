@@ -42,6 +42,7 @@ const {
   PAL,
   UI_TEXT,
   WIKI: GAME_WIKI,
+  ASSETS: RENDER_ASSET_DEFS,
 } = window.GAME_DATA;
 const modeBalance = () => BALANCE.modes[mode] || BALANCE.modes.base;
 const ROWS = BALANCE.world.rows,
