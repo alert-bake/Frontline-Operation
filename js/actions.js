@@ -109,10 +109,7 @@ function hideBanner() {
 let wikiOn = false;
 // Upgrade prices scale with the tower's base cost and the next level on the chosen path.
 function upCost(u, i) {
-  return Math.max(
-    BALANCE.combat.upgradeCostMinimum,
-    Math.round(TYPES[u.t].cost * BALANCE.combat.upgradeCostMultiplier * (pv(u, i) + 1))
-  );
+  return UPGRADE_REGISTRY.towers[u.t].paths['ABC'[i]].upgrades[pv(u, i)].cost;
 }
 function drawUp() {
   const p = S.pick,
