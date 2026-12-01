@@ -24,12 +24,24 @@ const SET_DEF = {
   scan: 1,
   vig: 1,
   hpbar: 1,
+  reduceMotion: 0,
+  reduceFlash: 0,
+  largeText: 0,
+  highContrast: 0,
+  largeTouch: 0,
+  inputMode: 'auto',
+  startSpeed: 1,
+  keyHints: 1,
 };
 const sets = Object.assign({}, SET_DEF);
 try {
   Object.assign(sets, JSON.parse(store.getItem('flc_set') || '{}'));
 } catch (e) {}
 sets.pmax = Math.max(60, Math.min(240, +sets.pmax || 120));
+sets.dpr = [1, 1.5, 2].includes(+sets.dpr) ? +sets.dpr : 1.5;
+sets.vol = Math.max(0, Math.min(100, +sets.vol || 0));
+sets.inputMode = ['auto', 'touch', 'desktop'].includes(sets.inputMode) ? sets.inputMode : 'auto';
+sets.startSpeed = [1, 2, 3].includes(+sets.startSpeed) ? +sets.startSpeed : 1;
 let S;
 // Build a fresh run from the selected mode, then clear every transient visual/gameplay effect.
 function reset() {
