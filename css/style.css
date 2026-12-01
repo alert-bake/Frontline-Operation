@@ -68,3 +68,11 @@ body.high-contrast .chip,body.high-contrast .mb,body.high-contrast .btn{border-w
 body.high-contrast #sub,body.high-contrast #keys{color:#fff;text-shadow:0 0 5px #000,0 0 8px #000}
 
 .s-reset{border-color:#a65a4e;color:#ffb3a8;text-align:center;justify-content:center}
+
+/* Keyboard and high-contrast access for every interactive control. */
+.btn:focus-visible{outline:2px solid #4fc3ff;outline-offset:3px;z-index:2}
+body.high-contrast .s-tab,body.high-contrast .slabel,body.high-contrast .stoggle small{color:#fff}
+body.high-contrast .s-tab{border-width:2px}
+body.high-contrast .srange{outline:1px solid #fff;outline-offset:3px}
+.s-reset{border-color:#a65a4e;color:#ffb3a8;text-align:center;justify-content:center}
+@media(prefers-reduced-motion:reduce){.btn,.mb,.ub,#sbx button,.mode{transition:none!important}}
