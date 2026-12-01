@@ -3,6 +3,7 @@ const ST = UI_TEXT.sandbox;
 let inMenu = true,
   hasRun = false,
   armed = '';
+// Rebuild the sandbox controls from current sandbox state.
 function sbxRender() {
   const el = $('sbx');
   if (!SB.on) {
@@ -77,6 +78,7 @@ $('sbx').addEventListener('click', (e) => {
   sbxRender();
   updUI();
 });
+// Read the sandbox form controls and apply their values to the active sandbox settings.
 const mset = () => {
   store.setItem('flc_set', JSON.stringify(sets));
   if (MG) MG.gain.value = false ? 0 : sets.vol / 100;
