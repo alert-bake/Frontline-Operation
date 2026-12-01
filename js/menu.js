@@ -115,7 +115,7 @@ function menuView(v) {
     m.innerHTML = '<div class="mt sm">SETTINGS</div><div class="stab">' +
       tabs.map(([key, label]) => '<button class="s-tab' + (settingsTab === key ? ' on' : '') +
       '" data-tab="' + key + '" aria-pressed="' + (settingsTab === key) + '">' + label + '</button>').join('') +
-      '</div><div class="sr">' + body + '</div><button class="mb s-reset" data-reset="1">RESET ALL SETTINGS</button><button class="mb" data-a="main">‹ BACK</button>';
+      '</div><div class="sr">' + body + '</div><button class="mb s-reset" data-reset="1">RESET ALL SETTINGS</button><button class="mb s-back" data-a="main">‹ BACK</button>';
     const activeTab = m.querySelector('.s-tab.on');
     if (activeTab) activeTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
