@@ -48,6 +48,7 @@ function setUI(touch) {
     document.body.classList.toggle('pc', pc);
     resize();
   }
+  if (typeof applySettings === 'function') applySettings();
 }
 setUI(
   'ontouchstart' in window || navigator.maxTouchPoints > 0 || matchMedia('(pointer:coarse)').matches
