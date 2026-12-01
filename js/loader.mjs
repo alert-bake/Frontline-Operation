@@ -108,6 +108,20 @@ async function loadNode(node,path='data'){
  }
  throw new Error('Invalid data manifest entry at '+path+'.');
 }
+function validateUpgradeRegistry(registry){
+ if(!registry||registry.version!==1||!registry.towers||typeof registry.towers!=='object')throw new Error('Invalid upgrade registry header.');
+ for(const [tower,definition] of Object.entries(registry.towers)){
+  if(!definition.paths||typeof definition.paths!=='object')throw new Error('Missing upgrade paths for '+tower+'.');
+  for(const path of ['A','B','C']){
+   const branch=definition.paths[path];
+   if(!branch||typeof branch.name!=='string'||!Array.isArray(branch.upgrades)||branch.upgrades.length!==4)throw new Error('Invalid '+path+' upgrade path for '+tower+'.');
+   for(let i=0;i<branch.upgrades.length;i++){
+    const upgrade=branch.upgrades[i];
+    if(upgrade.path!==path||upgrade.tier!==i+1||typeof upgrade.name!=='string'||typeof upgrade.description!=='string'||!upgrade.description||!Number.isFinite(upgrade.cost)||upgrade.cost<0||!upgrade.effects||typeof upgrade.effects!=='object'||!upgrade.modifiers||typeof upgrade.modifiers!=='object')throw new Error('Invalid '+path+' tier '+(i+1)+' upgrade for '+tower+'.');
+   }
+  }
+ }
+}
 try{
  setLoadingStatus('Loading: data/manifest.json');
  const manifestResponse=await fetch(dataUrl('manifest.json'),{cache:'no-store'});
@@ -117,6 +131,7 @@ try{
  markLoaded('data/manifest.json');
  const gameData=await loadNode(manifest);
  if(!gameData.BALANCE||!gameData.TYPES||!gameData.ETYPES||!gameData.WIKI)throw new Error('Game data is incomplete.');
+ validateUpgradeRegistry(gameData.UPGRADE_REGISTRY);
  window.GAME_DATA=gameData;
  for(const file of scripts){
   setLoadingStatus('Loading: js/'+file);
