@@ -14,7 +14,7 @@ function load(node,label='manifest'){
  return Object.fromEntries(Object.entries(node).map(([k,v])=>[k,load(v,label+'.'+k)]));
 }
 const data=load(manifest);
-const required=['BALANCE','MODES','TYPES','ETYPES','UP','PCT','SXP','PTN','DT','DE','NAMES','MODS','RANKS','UC','PAL','UI_TEXT','WIKI'];
+const required=['BALANCE','MODES','TYPES','ETYPES','UP','PCT','SXP','PTN','DT','DE','NAMES','MODS','RANKS','UC','PAL','UI_TEXT','WIKI','ASSETS'];
 for(const key of required)assert.ok(data[key]&&typeof data[key]==='object','Missing game data section: '+key);
 const wiki=data.WIKI;
 for(const key of ['towerStrategy','enemyStrategy','waveModifiers','modeInfo','guide','updates'])assert.ok(wiki[key],'Missing wiki content: '+key);
@@ -36,3 +36,18 @@ const spawnRules=data.BALANCE.waves.spawnRules;
 for(const key of ['scout','sapper','armor','officer','humanWave','tank','swarm','medic','shield','brute','ghost','regen','commando','leaper','insul','swarmRush','medicCorps'])assert.ok(spawnRules[key],'Missing wave spawn rule: '+key);
 
 assert.ok(data.BALANCE.behavior?.enemy&&data.BALANCE.behavior?.tower&&data.BALANCE.behavior?.projectile&&data.BALANCE.behavior?.airstrike,'Missing simulation behavior data');
+
+const assetGroups=data.ASSETS;
+for(const [group,entries] of Object.entries(assetGroups)){
+ assert.ok(entries&&typeof entries==='object','Invalid asset group: '+group);
+ for(const [name,entry] of Object.entries(entries)){
+  assert.ok(/^[a-zA-Z0-9_.:-]+$/.test(name),'Invalid asset name: '+group+':'+name);
+  const src=typeof entry==='string'?entry:entry?.src;
+  assert.ok(typeof src==='string'&&/^[a-zA-Z0-9_./-]+\\.(svg|png|jpe?g|webp|gif)$/i.test(src),'Invalid asset source: '+group+':'+name);
+  assert.ok(!src.startsWith('/')&&!src.split('/').includes('..'),'Asset path escapes assets/: '+src);
+  const path=resolve(root,'assets',src);
+  assert.ok(path.startsWith(resolve(root,'assets')+sep),'Asset path escapes assets/: '+src);
+  assert.ok(readFileSync(path).length>0,'Empty asset file: '+src);
+ }
+}
+console.log('Render assets valid: '+Object.values(assetGroups).reduce((n,g)=>n+Object.keys(g).length,0)+' registered assets.');
