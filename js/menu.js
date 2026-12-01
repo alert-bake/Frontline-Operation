@@ -119,7 +119,7 @@ function menuView(v) {
         '<label class="slabel" for="debug-stress-count">Draw operations <b id="debug-stress-count-value">2000</b></label><input class="srange" id="debug-stress-count" type="range" min="100" max="10000" step="100" value="2000">' +
         '<button class="mb" data-debug="stress">RUN CANVAS TEST</button></div>' +
         '<button class="mb" data-debug="diagnostics">SHOW RUNTIME DIAGNOSTICS</button>' +
-        '<p class="snote">Debug tests run only when started. Asset dump performs sequential image requests and may use network bandwidth.</p>';
+        '<p class="snote">Debug tests run only when started. Normal asset dumping checks one image at a time; Accelerated Dumping uses up to six concurrent image requests and may use more network bandwidth.</p>';
     } else if (settingsTab === 'interface') {
       body = toggle('keyHints', 'Keyboard hints', 'Show desktop shortcut reminders') +
         toggle('showFPS', 'Performance counter', 'Display approximate frames per second') +

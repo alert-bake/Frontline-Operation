@@ -20,7 +20,7 @@ jobs:
           node-version: 22
       - name: Combine classic scripts in load order
         run: |
-          cat js/data.js js/engine.js js/actions.js js/wiki.js js/sandbox.js js/menu.js js/simulation.js js/render.js js/runtime.js > /tmp/frontline-game.js
+          cat js/data.js js/engine.js js/actions.js js/waves.js js/combat.js js/wiki-icons.js js/wiki.js js/sandbox.js js/menu.js js/simulation.js js/simulation-ui.js js/render-assets.js js/render.js js/runtime.js js/debug-tools.js > /tmp/frontline-game.js
       - name: Run static analysis
         run: |
           npx --yes eslint@9 --no-config-lookup --no-ignore \
