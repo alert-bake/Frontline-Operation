@@ -57,6 +57,7 @@ window.FO_RENDER_ASSETS = Object.freeze({
   unregister: (id) => renderAssetCache.delete(id),
   draw: drawRenderAsset,
   has: (id) => renderAssetCache.has(id),
+  list: () => Array.from(renderAssetCache, ([id, asset]) => ({ id, src: asset.src, status: asset.failed ? 'error' : asset.loaded ? 'ready' : 'loading', width: asset.image.naturalWidth || 0, height: asset.image.naturalHeight || 0 })),
   status: (id) => {
     const asset = renderAssetCache.get(id);
     return !asset ? 'missing' : asset.failed ? 'error' : asset.loaded ? 'ready' : 'loading';

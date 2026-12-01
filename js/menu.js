@@ -110,7 +110,16 @@ function menuView(v) {
         '<p class="snote">The in-game speed button still cycles through 1x, 2x and 3x.</p>';
     } else if (settingsTab === 'debug') {
       body = toggle('forceLegacySkins', 'Force Legacy Skins', 'Forces use of old (currently fallback) turret assets.') +
-        '<p class="snote">Debug options may change rendering or expose unfinished development behavior.</p>';
+        '<div class="debug-tool"><b>FAKE LOADING SCREEN</b><small>Load fake objects at a controlled rate to test progress UI and frame pacing.</small>' +
+        '<label class="slabel" for="debug-load-count">Object count <b id="debug-load-count-value">1000</b></label><input class="srange" id="debug-load-count" type="range" min="10" max="1000" step="10" value="1000">' +
+        '<label class="slabel" for="debug-load-speed">Objects per second <b id="debug-load-speed-value">50</b></label><input class="srange" id="debug-load-speed" type="range" min="1" max="250" step="1" value="50">' +
+        '<button class="mb" data-debug="loading">RUN LOADING TEST</button></div>' +
+        '<div class="debug-tool"><b>ASSET DUMP</b><small>Loads and renders each registered image once per second, checks decoding and dimensions, then releases the previous image.</small><button class="mb" data-debug="assets">START ASSET DUMP</button></div>' +
+        '<div class="debug-tool"><b>CANVAS STRESS TEST</b><small>Draw a configurable number of moving shapes on a separate test canvas. Does not modify the game board.</small>' +
+        '<label class="slabel" for="debug-stress-count">Draw operations <b id="debug-stress-count-value">2000</b></label><input class="srange" id="debug-stress-count" type="range" min="100" max="10000" step="100" value="2000">' +
+        '<button class="mb" data-debug="stress">RUN CANVAS TEST</button></div>' +
+        '<button class="mb" data-debug="diagnostics">SHOW RUNTIME DIAGNOSTICS</button>' +
+        '<p class="snote">Debug tests run only when started. Asset dump performs sequential image requests and may use network bandwidth.</p>';
     } else if (settingsTab === 'interface') {
       body = toggle('keyHints', 'Keyboard hints', 'Show desktop shortcut reminders') +
         toggle('showFPS', 'Performance counter', 'Display approximate frames per second') +
@@ -162,6 +171,8 @@ function startPlay(fresh) {
   hasRun = true;
 }
 $('menu').addEventListener('click', (e) => {
+  const debugAction = e.target.closest('[data-debug]');
+  if (debugAction && window.FO_DEBUG) { window.FO_DEBUG.run(debugAction.dataset.debug); return; }
   if (e.target.closest('[data-reset]')) { resetSettings(); return; }
   const t = e.target.closest('[data-t]');
   if (e.target.closest('[data-tab]')) {
@@ -260,4 +271,10 @@ addEventListener('keydown', (e) => {
     const u = S.cells[S.pick.r][S.pick.c];
     if (u && UP[u.t]) buy(u, e.code === 'KeyE' ? 1 : e.code === 'KeyR' ? 2 : 0);
   }
+});
+
+$('menu').addEventListener('input', (e) => {
+  const pairs = { 'debug-load-count': 'debug-load-count-value', 'debug-load-speed': 'debug-load-speed-value', 'debug-stress-count': 'debug-stress-count-value' };
+  const target = pairs[e.target.id];
+  if (target) { const output = $(target); if (output) output.textContent = e.target.value; }
 });
