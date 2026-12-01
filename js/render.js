@@ -17,18 +17,19 @@ function drawBloom() {
   bloomCtx.setTransform(0.5, 0, 0, 0.5, 0, 0);
   bloomCtx.clearRect(0, 0, W, H);
   bloomCtx.globalCompositeOperation = 'lighter';
-  bloomCtx.shadowBlur = 18;
+  bloomCtx.shadowBlur = 7;
   for (const f of fx) {
-    if (f.kind === 1 || f.kind === 3) continue;
+    // Ion range rings, Tesla beams and smoke are effects, not light sources.
+    if (f.kind !== 0) continue;
     const a = Math.max(0, f.life / f.max);
-    bloomCtx.globalAlpha = a * 0.8;
+    bloomCtx.globalAlpha = a * 0.55;
     bloomCtx.shadowColor = f.col;
     bloomCtx.fillStyle = f.col;
     bloomCtx.beginPath();
     bloomCtx.arc(f.x, f.y, Math.max(2, CS * f.size * 0.55), 0, 6.28);
     bloomCtx.fill();
   }
-  bloomCtx.globalAlpha = 0.8;
+  bloomCtx.globalAlpha = 0.55;
   bloomCtx.shadowColor = '#fff3b0';
   bloomCtx.fillStyle = '#fff3b0';
   for (const s of S.shells) {
@@ -41,9 +42,9 @@ function drawBloom() {
   }
   for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
     const u = S.cells[r][c];
-    if (!u || (u.t !== 'tesla' && u.t !== 'ion')) continue;
+    if (!u || u.t !== 'tesla') continue;
     const x = cx_(c), y = cy_(r);
-    bloomCtx.globalAlpha = 0.45;
+    bloomCtx.globalAlpha = 0.3;
     bloomCtx.shadowColor = u.t === 'tesla' ? '#4fe8ff' : '#7cf0c0';
     bloomCtx.fillStyle = bloomCtx.shadowColor;
     bloomCtx.beginPath();
@@ -55,7 +56,7 @@ function drawBloom() {
   ctx.save();
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   ctx.globalCompositeOperation = 'screen';
-  ctx.globalAlpha = 0.48;
+  ctx.globalAlpha = 0.3;
   ctx.drawImage(bloomCanvas, 0, 0, W, H);
   ctx.restore();
 }
