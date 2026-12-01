@@ -19,6 +19,7 @@ function applySettings() {
 // Render a menu screen by replacing the menu container with the selected view.
 function menuView(v) {
   const m = $('menu');
+  m.classList.toggle('settings-view', v === 'settings');
   inMenu = true;
   m.style.display = 'flex';
   if (v === 'play') {
@@ -84,6 +85,7 @@ function menuView(v) {
         toggle('hpbar', 'Enemy health bars', 'Show damaged enemy health') +
         toggle('scan', 'Scanlines', 'Background CRT effect') +
         toggle('vig', 'Screen vignette', 'Darkened screen edges') +
+        toggle('rtx', 'RTX mode', 'Fake RTX: adds bloom lighting only, not ray tracing') +
         '<button class="mb" data-t="dpr"><span><b>Graphics quality</b><small>Canvas resolution</small></span><strong>' +
         ({1:'LOW',1.5:'MEDIUM',2:'HIGH'}[sets.dpr] || 'MEDIUM') + ' ↻</strong></button>';
     } else if (settingsTab === 'audio') {
