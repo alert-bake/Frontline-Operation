@@ -8,7 +8,7 @@ function rr(x, y, w, h) {
 function render() {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   ctx.drawImage(bgc, 0, 0, W, H);
-  const sx = (Math.random() - 0.5) * shake * sets.shake,
+  const sx = (Math.random() - 0.5) * shake * sets.shake * (sets.reduceMotion ? 0.2 : 1),
     sy = (Math.random() - 0.5) * shake * sets.shake;
   ctx.translate(sx, sy);
   const gw = CS * COLS,
@@ -339,7 +339,7 @@ function render() {
     ctx.textAlign = 'center';
     ctx.fillText('ETERNAL MIDNIGHT', W / 2, OY + dh * 0.5);
   }
-  if (sets.flash && flash > 0) {
+  if (sets.flash && !sets.reduceFlash && flash > 0) {
     ctx.fillStyle = `rgba(255,220,160,${flash * 0.5})`;
     ctx.fillRect(0, 0, W, H);
   }
