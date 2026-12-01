@@ -106,43 +106,11 @@ function fdesc(f) {
 }
 // Build one upgrade-path table from the shared upgrade definitions and wiki descriptions.
 function pathTable(t, p) {
-  const T = TYPES[t],
-    nm = PTN[t][p];
-  let r =
-    '<div class="sh">Path ' +
-    'ABC'[p] +
-    ' — ' +
-    nm +
-    '</div><table class="wk"><tr><th>Tier</th><th>Name</th><th>Cost</th><th>Effect</th></tr>';
-  for (let i = 0; i < 4; i++) {
-    let f = {};
-    if (p === 2) f = PCT[t][i][1];
-    else if (SXP[t] && i >= 2) {
-      f = Object.assign({}, SXP[t][p ? 'B' : 'A'][i - 2]);
-    }
-    const cost = Math.max(
-      BALANCE.combat.upgradeCostMinimum,
-      Math.round(T.cost * BALANCE.combat.upgradeCostMultiplier * (i + 1))
-    );
-    let d =
-      p === 2
-        ? 'Special: ' + fdesc(f) + (i ? ' (replaces earlier values where higher).' : '.')
-        : statLine(t, p, i + 1);
-    if (p < 2 && i >= 2) {
-      const x = fdesc(f);
-      if (x) d += ' <b>Special:</b> ' + x + '.';
-    }
-    if (p === 2) d += ' ' + statLine(t, 2, i + 1);
-    r +=
-      '<tr><td>' +
-      (i + 1) +
-      '</td><td>' +
-      UP[t][p][i] +
-      '</td><td>⛁' +
-      cost +
-      '</td><td>' +
-      d +
-      '</td></tr>';
+  const branch = UPGRADE_REGISTRY.towers[t].paths['ABC'[p]];
+  let r = '<div class="sh">Path ' + 'ABC'[p] + ' — ' + branch.name + '</div><table class="wk"><tr><th>Tier</th><th>Name</th><th>Cost</th><th>Effect</th></tr>';
+  for (const upgrade of branch.upgrades) {
+    const stat = statLine(t, p, upgrade.tier);
+    r += '<tr><td>' + upgrade.tier + '</td><td>' + upgrade.name + '</td><td>⛁' + upgrade.cost + '</td><td>' + upgrade.description + (stat ? ' ' + stat : '') + '</td></tr>';
   }
   return r + '</table>';
 }
