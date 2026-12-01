@@ -15,6 +15,8 @@ Enable GitHub Pages with **GitHub Actions** as the build and deployment source i
 - `index.html` — page shell and ordered script loading.
 - `css/style.css` — game styling and safe-area layout.
 - `data/manifest.json` — data-tree entry point mapping runtime sections to individual files.
+- `data/assets/manifest.json` — built-in visual asset registry.
+- `assets/` — SVG and raster artwork loaded by the Canvas renderer.
 - `data/balance/` — world, waves, combat, economy, enemy, modifier, mode and simulation-behaviour tuning.
 - `data/towers/` — tower definitions, names, unlocks, descriptions and individual upgrade tables.
 - `data/enemies/` — enemy types and descriptions.
@@ -30,7 +32,7 @@ Enable GitHub Pages with **GitHub Actions** as the build and deployment source i
 - `js/sandbox.js` — sandbox controls and testing tools.
 - `js/menu.js` — main menu, mode selection, settings and menu input.
 - `js/simulation.js` — wave simulation, enemy movement and tower behaviour.
-- `js/render.js` — canvas rendering.
+- `js/render.js` — Canvas rendering, SVG/raster asset loading, caching and fallback drawing.
 - `js/runtime.js` — browser input, animation loop and page lifecycle.
 
 ## Data-driven balance
@@ -46,3 +48,11 @@ The files are loaded as ordered classic scripts. They intentionally share the ex
 The game no longer loads Nanogram's GRP bridge or NG runtime. Host callbacks, session messaging, telemetry, and host save integration have been removed. Game progress and settings use browser-local storage; browser visibility events manage audio suspension.
 
 The game creates its own interactive canvas in JavaScript. The unused empty canvas from the original page shell has been removed so it cannot sit above the gameplay canvas and intercept pointer input.
+
+## Render assets and modding foundation
+
+The game still renders through Canvas 2D. Visual assets are decoded as browser images and composited into the game canvas; SVG files are supported alongside PNG, JPEG, WebP and GIF. Built-in assets are registered in `data/assets/manifest.json`, with paths relative to the repository's `assets/` directory.
+
+The renderer exposes `window.FO_RENDER_ASSETS.register(id, definition)` for future extensions. IDs use a group prefix such as `towers:rifle`; definitions accept a relative asset path and optional `fit` (`contain` or `cover`) and `scale`. Asset paths must stay inside `assets/`. If an asset is missing or still loading, the existing procedural Canvas drawing remains the fallback.
+
+This is an asset-loading foundation, not a complete mod loader yet. A future mod system still needs package manifests, namespaced content registration, validation, compatibility rules and lifecycle management.
