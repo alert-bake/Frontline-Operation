@@ -333,9 +333,14 @@ function render() {
     ctx.ellipse(x, y + s * 0.9, s * 0.8, s * 0.25, 0, 0, 6.28);
     ctx.fill();
     ctx.save();
-    ctx.translate(x, y);
     if (e.cloak) ctx.globalAlpha = 0.4;
-    ctx.fillStyle = e.hit ? '#fff' : '#3a0d0a';
+    const customEnemy = drawRenderAsset('enemies:' + e.t, x, y, s * 2, s * 2);
+    ctx.restore();
+    if (!customEnemy) {
+      ctx.save();
+      ctx.translate(x, y);
+      if (e.cloak) ctx.globalAlpha = 0.4;
+      ctx.fillStyle = e.hit ? '#fff' : '#3a0d0a';
     ctx.strokeStyle = PAL.hostile;
     ctx.lineWidth = 2;
     ctx.beginPath();
@@ -400,7 +405,8 @@ function render() {
       ctx.ellipse(0, 0, s * 0.55, s * 0.3, 0, 0, 6.28);
       ctx.stroke();
     }
-    ctx.restore();
+      ctx.restore();
+    }
     if (e.boost) {
       ctx.fillStyle = PAL.gold;
       ctx.fillRect(x + s * 0.7, y - s, 3, 3);
