@@ -32,6 +32,9 @@ const SET_DEF = {
   inputMode: 'auto',
   startSpeed: 1,
   keyHints: 1,
+  pauseHidden: 1,
+  autoDeselect: 0,
+  showFPS: 0,
 };
 const sets = Object.assign({}, SET_DEF);
 try {
