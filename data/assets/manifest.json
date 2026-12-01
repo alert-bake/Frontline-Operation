@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "towers": {
+    "rifle": {
+      "src": "towers/rifle.svg",
+      "fit": "contain",
+      "scale": 1
+    },
+    "sand": {
+      "src": "towers/sand.svg",
+      "fit": "contain",
+      "scale": 1
+    },
+    "arty": {
+      "src": "towers/arty.svg",
+      "fit": "contain",
+      "scale": 1
+    },
+    "mg": {
+      "src": "towers/mg.svg",
+      "fit": "contain",
+      "scale": 1
+    },
+    "mine": {
+      "src": "towers/mine.svg",
+      "fit": "contain",
+      "scale": 1
+    },
+    "depot": {
+      "src": "towers/depot.svg",
+      "fit": "contain",
+      "scale": 1
+    },
+    "sniper": {
+      "src": "towers/sniper.svg",
+      "fit": "contain",
+      "scale": 1
+    },
+    "flame": {
+      "src": "towers/flame.svg",
+      "fit": "contain",
+      "scale": 1
+    },
+    "tesla": {
+      "src": "towers/tesla.svg",
+      "fit": "contain",
+      "scale": 1
+    },
+    "cannon": {
+      "src": "towers/cannon.svg",
+      "fit": "contain",
+      "scale": 1
+    },
+    "ion": {
+      "src": "towers/ion.svg",
+      "fit": "contain",
+      "scale": 1
+    },
+    "mortar": {
+      "src": "towers/mortar.svg",
+      "fit": "contain",
+      "scale": 1
+    }
+  }
+}
