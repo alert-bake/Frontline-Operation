@@ -31,6 +31,7 @@ try {
 } catch (e) {}
 sets.pmax = Math.max(60, Math.min(240, +sets.pmax || 120));
 let S;
+// Build a fresh run from the selected mode, then clear every transient visual/gameplay effect.
 function reset() {
   COLS = MODES[mode].cols;
   SB.on = SB.want;
@@ -78,6 +79,7 @@ const fx = [],
 let shake = 0,
   stop = 0,
   flash = 0;
+// Particle and text arrays are shared with the simulation and renderer.
 function part(x, y, vx, vy, life, col, size, kind) {
   if (fx.length > sets.pmax) fx.shift();
   fx.push({ x, y, vx, vy, life, max: life, col, size, kind: kind || 0 });
@@ -116,6 +118,7 @@ function txt(x, y, s, col, sz) {
 // audio
 let AC = null,
   MG = null;
+// Audio is initialized lazily from user input so browsers allow playback.
 function initAudio() {
   if (AC) {
     if (AC.state === 'suspended') AC.resume();
@@ -170,6 +173,7 @@ function noise(d, v, lp) {
 }
 // layout
 const vgc = document.createElement('canvas');
+// Recompute canvas resolution and board geometry; coordinates below are in CSS pixels.
 function resize() {
   W = innerWidth;
   H = innerHeight;
