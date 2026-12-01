@@ -7,7 +7,7 @@ Working balance-design notes for the Rifle tower.
 | Tier | Upgrade | Description / effects | Status |
 |---|---|---|---|
 | A:1 | Sharper Bullets | +1 damage and +15% range | Defined |
-| A:2 | TBD | TBD | Not designed |
+| A:2 | Barrel Refinement | +1 damage, +15% range, and 50% armor piercing. Armor is treated as half its normal value when calculating damage reduction. | Defined |
 | A:3 | TBD | TBD | Not designed |
 | A:4 | TBD | TBD | Not designed |
 | A:5 | TBD | TBD | Not designed |
