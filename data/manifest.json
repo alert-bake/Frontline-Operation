@@ -12,10 +12,6 @@
   "MODES": "modes/definitions.json",
   "TYPES": "towers/definitions.json",
   "UNLOCK": "towers/unlocks.json",
-  "UP": "towers/upgrades/paths.json",
-  "PCT": "towers/upgrades/path-costs.json",
-  "SXP": "towers/upgrades/special-effects.json",
-  "PTN": "towers/upgrades/path-names.json",
   "DT": "towers/descriptions.json",
   "NAMES": "towers/names.json",
   "UC": "towers/upgrades/costs.json",
@@ -33,5 +29,6 @@
     "updates": "wiki/updates.json"
   },
   "UI_TEXT": "ui/text.json",
-  "ASSETS": "assets/manifest.json"
+  "ASSETS": "assets/manifest.json",
+  "UPGRADE_REGISTRY": "towers/upgrades/registry.json"
 }
