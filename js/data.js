@@ -28,10 +28,7 @@ const {
   MODES,
   TYPES,
   UNLOCK,
-  UP,
-  PCT,
-  SXP,
-  PTN,
+  UPGRADE_REGISTRY,
   DT,
   DE,
   NAMES,
@@ -44,6 +41,26 @@ const {
   WIKI: GAME_WIKI,
   ASSETS: RENDER_ASSET_DEFS,
 } = window.GAME_DATA;
+// Compatibility views are derived from the unified registry; upgrade definitions live in one place.
+const UP = {}, PCT = {}, SXP = {}, PTN = {};
+for (const [tower, definition] of Object.entries(UPGRADE_REGISTRY.towers)) {
+  UP[tower] = [];
+  PTN[tower] = [];
+  for (const path of ['A', 'B', 'C']) {
+    const branch = definition.paths[path];
+    if (!branch) continue;
+    PTN[tower].push(branch.name);
+    UP[tower].push(branch.upgrades.map((upgrade) => upgrade.name));
+    if (path === 'C') PCT[tower] = branch.upgrades.map((upgrade) => [upgrade.name, upgrade.effects]);
+    else {
+      const special = branch.upgrades.slice(2).map((upgrade) => upgrade.effects);
+      if (special.some((effects) => Object.keys(effects).length)) {
+        SXP[tower] = SXP[tower] || {};
+        SXP[tower][path] = special;
+      }
+    }
+  }
+}
 const modeBalance = () => BALANCE.modes[mode] || BALANCE.modes.base;
 const ROWS = BALANCE.world.rows,
   START_SUPPLY = BALANCE.world.startSupply,
