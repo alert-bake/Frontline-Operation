@@ -76,7 +76,7 @@ function updUI(light) {
     $('selected-tower-cost').textContent = isAirstrike
       ? (S.strike >= 1 ? 'SPECIAL ABILITY · READY' : 'SPECIAL ABILITY · CHARGING ' + Math.floor(S.strike * 100) + '%')
       : 'COST · ' + TYPES[selected].cost + ' SUPPLY';
-    $('selected-upgrades').disabled = isAirstrike;
+    $('selected-upgrades').disabled = true;
     $('auto-select-toggle').disabled = isAirstrike;
     $('auto-select-toggle').classList.toggle('on', !sets.autoDeselect);
     $('auto-select-toggle').setAttribute('aria-pressed', String(!sets.autoDeselect));
