@@ -9,7 +9,7 @@ function startWave() {
     w >= BALANCE.waves.modifierFromWave && Math.random() < BALANCE.waves.modifierChance
       ? MODS[Math.floor(Math.random() * MODS.length)]
       : '';
-  let n = BALANCE.waves.baseCount + BALANCE.waves.perWave * w;
+  let n = Math.max(1, Math.round((BALANCE.waves.baseCount + BALANCE.waves.perWave * w) * DEBUG_CHEATS.enemyCount));
   if (S.mod === 'HUMAN WAVE') n = Math.round(n * BALANCE.waves.humanWaveMultiplier);
   S.toSpawn = [];
   for (let i = 0; i < n; i++) {
@@ -86,7 +86,7 @@ function spawn(t, lc, ly) {
     armorMaximum = Math.floor(interpolateEnemyRoll(armorConfig.maximumByWave, S.wave, 'amount')),
     getsArmor = isArmored || Math.random() < armorChance,
     rolledArmor = getsArmor && armorMaximum > 0 ? 1 + Math.floor(Math.random() * armorMaximum) : 0,
-    armor = isArmored ? rolledArmor * 2 : rolledArmor;
+    armor = (isArmored ? rolledArmor * 2 : rolledArmor) * DEBUG_CHEATS.enemyArmor;
   S.enemies.push({
     t,
     c: lc !== undefined ? lc : t === 'boss' ? COLS >> 1 : Math.floor(Math.random() * COLS),
@@ -115,7 +115,7 @@ function waveClear() {
   S.supply += bonus * DEBUG_CHEATS.supply;
   S.breakT = 3.2;
   banner(
-    'WAVE ' + S.wave + ' HELD\n' + (gain ? 'FRONTIER ADVANCED · ' : '') + '+' + bonus + ' SUPPLY',
+    'WAVE ' + S.wave + ' HELD\n' + (gain ? 'FRONTIER ADVANCED · ' : '') + '+' + Math.round(bonus * DEBUG_CHEATS.supply) + ' SUPPLY',
     2
   );
   flash = 0.25;
