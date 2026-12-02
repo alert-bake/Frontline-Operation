@@ -5,11 +5,13 @@ function hurt(e, d, u, hitMeta = null) {
   const D = ETYPES[e.t];
   const x = u ? pcx(u) : E0;
   const isRifle = !!u && u.t === 'rifle';
+  const damageOverTime = !!hitMeta?.damageOverTime;
   if (isRifle) {
     if (e.t === 'boss') d += x.bossDamage || 0;
     if (e.t === 'armor') d += x.armoredDamage || 0;
     if (e.cloak) d += x.cloakedDamage || 0;
   }
+  if (!damageOverTime) d *= DEBUG_CHEATS.damage;
   if (e.vuln) d *= 1 + e.vuln;
   if (isRifle && e.ricochetVulnTime > 0) {
     d *= e.ricochetVulnMultiplier || 1.5;
@@ -39,9 +41,7 @@ function hurt(e, d, u, hitMeta = null) {
   // Splintershot permanently removes the Cloak property on its first hit.
   if (u && x.stripCloak) e.cloak = false;
   if (D.emr && u && u.t === 'tesla') d *= D.emr;
-  if (u) d *= DEBUG_CHEATS.damage;
   const armorPierce = u ? Math.max(0, Math.min(1, x.armorPierce || 0)) : 0;
-  const damageOverTime = !!hitMeta?.damageOverTime;
   const effectiveArmor = damageOverTime ? 0 : e.armorShattered ? 0 : Math.max(0, (e.armor || 0) * (1 - armorPierce));
   d = Math.max(damageOverTime ? 0 : 1, d - effectiveArmor);
   if (executeBelow) d = e.hp + 1;
