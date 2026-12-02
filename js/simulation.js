@@ -443,11 +443,13 @@ function update(dt) {
             const dx = enemy.c - c;
             const dy = enemy.y - r;
             if (dx * dx + dy * dy > flashRange * flashRange) continue;
+            const continuingBurn = enemy.burn > 0 && enemy.burnCloakPending;
             enemy.burn = px_.burnDuration || 2.5;
             enemy.bd = (px_.burnDamage || 5) / enemy.burn;
-            enemy.burnElapsed = 0;
+            if (!continuingBurn) enemy.burnElapsed = 0;
             enemy.burnCloakDelay = px_.cloakBurnDelay || 1.5;
-            enemy.burnCloakPending = !!enemy.cloak && !!px_.cloakRemovedOnBurnClear;
+            enemy.burnCloakPending =
+              (continuingBurn || !!enemy.cloak) && !!px_.cloakRemovedOnBurnClear;
           }
         }
         if (px_.multi) {
