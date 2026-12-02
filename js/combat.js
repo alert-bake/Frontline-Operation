@@ -1,13 +1,23 @@
 // Combat resolution, HQ breaches and run termination.
 // Loaded after actions.js and waves.js; called by the simulation loop.
-function hurt(e, d, u) {
+function hurt(e, d, u, hitMeta = null) {
   if (e.hp <= 0) return;
   const D = ETYPES[e.t];
+  const x = u ? pcx(u) : E0;
+  const isRifle = !!u && u.t === 'rifle';
   if (e.vuln) d *= 1 + e.vuln;
+  if (isRifle && e.ricochetVulnTime > 0) {
+    d *= e.ricochetVulnMultiplier || 1.5;
+    e.ricochetVulnTime = 0;
+    e.ricochetVulnMultiplier = 1;
+  }
   if (u && (u.pc || u.pd || u.pa > 2 || u.pb > 2)) {
-    const x = pcx(u);
-    if (x.crit && Math.random() < x.crit) d *= 3;
+    if (x.crit && (hitMeta?.forceCrit || Math.random() < x.crit)) {
+      d *= 2 + (x.critSeverity || 0);
+    }
     if (x.exec && e.t !== 'boss' && e.hp < D.hp * x.exec) d = e.hp + 1;
+    if (x.executeBelow && !['officer', 'juggernaut', 'boss'].includes(e.t) && e.hp / Math.max(1, e.max) <= x.executeBelow)
+      d = e.hp + 1;
     if (x.slow) e.slow = Math.max(e.slow || 0, x.slow);
     if (x.burn) {
       e.burn = 3;
@@ -16,10 +26,14 @@ function hurt(e, d, u) {
     if (x.vuln) e.vuln = x.vuln;
     if (x.bounty && e.hp - d <= 0) S.supply += x.bounty;
   }
+  if (isRifle && x.armorShatterHits) {
+    e.armorShatterCounter = (e.armorShatterCounter || 0) + 1;
+    if (e.armorShatterCounter >= x.armorShatterHits) e.armorShattered = true;
+  }
   // Splintershot permanently removes the Cloak property on its first hit.
-  if (u && pcx(u).stripCloak) e.cloak = false;
+  if (u && x.stripCloak) e.cloak = false;
   if (D.emr && u && u.t === 'tesla') d *= D.emr;
-  const armorPierce = u ? Math.max(0, Math.min(1, pcx(u).armorPierce || 0)) : 0;
+  const armorPierce = u ? Math.max(0, Math.min(1, x.armorPierce || 0)) : 0;
   const effectiveArmor = e.armorShattered ? 0 : Math.max(0, (e.armor || 0) * (1 - armorPierce));
   d = Math.max(1, d - effectiveArmor);
   e.hp -= d;
@@ -32,7 +46,7 @@ function hurt(e, d, u) {
       stop = 0.18;
       shake = 20;
       flash = 0.7;
-      banner('JUGGERNAUT DOWN!\n+60', 1.4);
+      banner('JUGGERNAUT DOWN!\\n+60', 1.4);
       for (let i = 0; i < 4; i++)
         boom(x + (Math.random() - 0.5) * CS * 2, y + (Math.random() - 0.5) * CS * 2, 16, true);
     }
@@ -53,7 +67,6 @@ function hurt(e, d, u) {
     updUI();
   }
 }
-
 function breach(e) {
   const D = ETYPES[e.t];
   if (!(SB.on && SB.invhq)) S.hq -= D.dmgHQ;
