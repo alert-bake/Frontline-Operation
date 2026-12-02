@@ -67,17 +67,20 @@ addEventListener('pointerdown', (e) => {
   if (e.button === 0) setUI(e.pointerType !== 'mouse');
   initAudio();
 });
-document.querySelectorAll('.btn').forEach((b) =>
-  b.addEventListener(
-    'pointerdown',
-    (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      select(b.dataset.t);
-    },
-    { passive: false }
-  )
-);
+$('controls').addEventListener('click', (e) => {
+  const auto = e.target.closest('#auto-select-toggle');
+  if (auto) {
+    if (!S.sel || S.sel === 'air') return;
+    sets.autoDeselect = sets.autoDeselect ? 0 : 1;
+    mset();
+    uiCache = '';
+    updUI();
+    tone(560, 0.05, 'square', 0.06);
+    return;
+  }
+  const button = e.target.closest('.tower-btn');
+  if (button) select(button.dataset.t);
+});
 // Convert pointer coordinates from the viewport into board column/row indices.
 function cellAt(e) {
   return { c: Math.floor((e.clientX - OX) / CS), r: Math.floor((e.clientY - OY) / CS) };
