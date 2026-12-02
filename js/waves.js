@@ -91,13 +91,13 @@ function spawn(t, lc, ly) {
     t,
     c: lc !== undefined ? lc : t === 'boss' ? COLS >> 1 : Math.floor(Math.random() * COLS),
     y: ly !== undefined ? ly : -0.7,
-    hp: d.hp * sc * modeBalance().enemyHpMultiplier,
-    max: d.hp * sc * modeBalance().enemyHpMultiplier,
+    hp: d.hp * sc * modeBalance().enemyHpMultiplier * DEBUG_CHEATS.enemyHealth,
+    max: d.hp * sc * modeBalance().enemyHpMultiplier * DEBUG_CHEATS.enemyHealth,
     spd:
       d.spd *
       (1 + BALANCE.waves.enemySpeedPerWave * S.wave) *
       (S.mod === 'BLITZ' ? 1 + BALANCE.modifiers.blitzSpeedBonus : 1) *
-      modeBalance().enemySpeedMultiplier,
+      modeBalance().enemySpeedMultiplier * DEBUG_CHEATS.enemySpeed,
     atk: 0,
     hit: 0,
     jx: (Math.random() - 0.5) * 0.18,
@@ -112,7 +112,7 @@ function waveClear() {
   if (gain) S.frontier--;
   const bonus =
     BALANCE.economy.frontierBonusBase + BALANCE.economy.frontierBonusPerRow * (ROWS - S.frontier);
-  S.supply += bonus;
+  S.supply += bonus * DEBUG_CHEATS.supply;
   S.breakT = 3.2;
   banner(
     'WAVE ' + S.wave + ' HELD\n' + (gain ? 'FRONTIER ADVANCED · ' : '') + '+' + bonus + ' SUPPLY',
