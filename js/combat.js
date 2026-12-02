@@ -50,7 +50,7 @@ function hurt(e, d, u, hitMeta = null) {
       stop = 0.18;
       shake = 20;
       flash = 0.7;
-      banner('JUGGERNAUT DOWN!\\n+60', 1.4);
+      banner('JUGGERNAUT DOWN!\n+60', 1.4);
       for (let i = 0; i < 4; i++)
         boom(x + (Math.random() - 0.5) * CS * 2, y + (Math.random() - 0.5) * CS * 2, 16, true);
     }
