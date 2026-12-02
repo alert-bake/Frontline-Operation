@@ -169,3 +169,11 @@ body.high-contrast .tower-btn,body.high-contrast #selected-tower-info{border-wid
 .ub-close{color:#ff9b8d}
 .ub-sell{color:#ffd85a}
 @media (max-width:420px){.upgrade-card{flex-basis:calc(50% - 8px);max-width:none;min-height:132px}#upg{max-height:44vh}}
+
+
+/* Debug settings navigation and compact cheat controls. */
+.debug-stab{display:flex;gap:5px;justify-content:stretch;margin:2px 0 10px;}
+.debug-stab .s-tab{flex:1 1 0;min-width:0;padding:8px 4px;font-size:10px;}
+.debug-inline{display:flex;gap:7px;align-items:center;margin-top:8px;}
+.debug-inline input{box-sizing:border-box;min-width:0;flex:1 1 80px;padding:10px;background:#08170f;border:1px solid #3d6b4a;border-radius:4px;color:#d8f5c8;font:inherit;}
+.debug-inline .mb{width:auto;flex:1 1 120px;margin:0;text-align:center;justify-content:center;}
