@@ -114,3 +114,33 @@ body.high-contrast .srange{outline:1px solid #fff;outline-offset:3px}
 #fo-debug-overlay button{font:inherit;font-weight:bold;letter-spacing:1px;background:#12281a;color:#d8f5c8;border:1px solid #4fc3ff;border-radius:4px;padding:10px 18px}
 #fo-debug-overlay .debug-error{color:#ff8a7a}
 \n/* Accelerated asset-dump option. */\n.debug-check{display:flex;align-items:flex-start;gap:9px;margin:10px 2px;padding:9px;border:1px solid #31543b;border-radius:4px;color:#d8f5c8;font-size:.82em;line-height:1.4}\n.debug-check input{flex:0 0 auto;width:18px;height:18px;margin:1px 0 0;accent-color:#4fc3ff}\n.debug-check span{display:flex;flex-direction:column;gap:3px}\n.debug-check strong{color:#ffd85a}\n.debug-check small{color:#9fc9a0;font-size:.9em}\n
+
+/* Two-row, horizontally swipeable tower selector. */
+#controls{gap:6px;align-items:stretch;box-sizing:border-box;padding:0 7px;touch-action:pan-x}
+#selected-tower-info{display:none;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:40px;box-sizing:border-box;padding:4px 6px;background:rgba(8,20,14,.94);border:1px solid #3d6b4a;border-radius:6px;pointer-events:auto}
+.selected-tower-details{display:flex;min-width:0;flex-direction:column;gap:2px;text-align:left;line-height:1.15}
+#selected-tower-name{overflow:hidden;color:#fff;font-size:clamp(11px,3vw,14px);font-weight:bold;letter-spacing:.5px;text-overflow:ellipsis;white-space:nowrap}
+#selected-tower-cost{color:#ffd85a;font-size:clamp(9px,2.5vw,11px);white-space:nowrap}
+.selection-action,.auto-select-toggle{display:flex;align-items:center;justify-content:center;gap:4px;min-width:34px;height:32px;box-sizing:border-box;border:1px solid #3d6b4a;border-radius:5px;background:#10281b;color:#d8f5c8;font: bold 9px "Courier New",monospace}
+.selection-action svg,.auto-select-toggle svg{width:15px;height:15px;flex:0 0 15px}
+.selection-action:disabled{opacity:.38}
+.auto-select-toggle{padding:0 7px;color:#9fc9a0}
+.auto-select-toggle.on{border-color:#ffd85a;background:#3a3515;color:#ffd85a}
+.auto-select-toggle:disabled{opacity:.35}
+#tower-selector{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,52px);grid-auto-columns:clamp(58px,16vw,72px);gap:5px;width:100%;height:109px;box-sizing:border-box;padding:2px 0 3px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x;pointer-events:auto}
+#tower-selector::-webkit-scrollbar{display:none}
+.tower-btn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;height:52px;min-width:0;box-sizing:border-box;padding:3px 2px;border:1px solid #3d6b4a;border-radius:7px;background:rgba(10,26,18,.94);color:#d8f5c8;font: bold 9px "Courier New",monospace;line-height:1.05;overflow:hidden;pointer-events:auto;-webkit-tap-highlight-color:transparent;touch-action:pan-x}
+.tower-icon{display:flex;align-items:center;justify-content:center;width:20px;height:20px;flex:0 0 20px;color:#d8f5c8}
+.tower-icon img,.tower-icon svg{display:block;width:18px;height:18px;max-width:18px;max-height:18px;object-fit:contain}
+.tower-name{display:block;width:100%;overflow:hidden;text-align:center;text-overflow:ellipsis;white-space:nowrap;font-size:8px;letter-spacing:0}
+.tower-btn.sel{border:2px solid #ffd85a;background:rgba(40,46,18,.96);box-shadow:0 0 8px #ffd85a66}
+.tower-btn.lock{opacity:.38}
+.tower-btn.poor{color:#ff8f7a}
+.tower-charge{position:absolute;left:0;bottom:0;width:0;height:3px;background:#ff9b3d}
+.tower-btn:active{filter:brightness(1.35);transform:scale(.97)}
+.tower-btn:focus-visible,.selection-action:focus-visible,.auto-select-toggle:focus-visible{outline:2px solid #4fc3ff;outline-offset:2px}
+body.large-text .tower-name{font-size:9px}
+body.large-touch #tower-selector{grid-template-rows:repeat(2,56px);height:117px}
+body.large-touch .tower-btn{height:56px}
+body.high-contrast .tower-btn,body.high-contrast #selected-tower-info{border-width:2px}
+@media(prefers-reduced-motion:reduce){.tower-btn,.selection-action,.auto-select-toggle{transition:none!important}}
