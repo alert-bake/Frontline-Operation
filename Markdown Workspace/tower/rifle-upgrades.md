@@ -58,10 +58,19 @@ Working balance-design notes for the Rifle tower.
 - +5 flat damage
 - +5 damage against boss-type enemies
 - 100% armor penetration
+- **Armor Shatter:** Every third hit from an A5 Longshot permanently shatters that enemy's armor for the rest of its life. The effect applies to all allied turrets, not just Longshot.
+
+**Armor Shatter rules:**
+- Each hit from an A5 Longshot adds to that enemy's hit counter.
+- Hit progress is shared between A5 Longshots.
+- The counter does not decay or reset when Longshot stops attacking.
+- On the third hit, the enemy receives a debuff that removes 100% of its armor for damage calculations.
+- The debuff lasts until the enemy dies.
+- All allied turrets benefit from the armor removal.
 
 **Status:** Defined
 
-Range bonuses stack additively. Armor-piercing bonuses are percentage-point increases. Longshot's 100% armor penetration is the final total, not an additional 100 percentage points.
+Range bonuses stack additively. Armor-piercing bonuses are percentage-point increases. Longshot's 100% armor penetration is the final total, not an additional 100 percentage points. Armor Shatter is a separate team-wide debuff; Longshot already ignores armor with its own 100% armor penetration.
 
 ## Path B
 
@@ -116,7 +125,7 @@ Range bonuses stack additively. Armor-piercing bonuses are percentage-point incr
 - +45% fire rate
 - +33% damage
 - +15% range
-- Each bullet splits into two additional bullets when it hits an enemy. The split bullets can only target enemies behind the original target, usually spreading in a V or // pattern.
+- Each bullet splits into two additional bullets when it hits an enemy. The split bullets can only target enemies behind the original target, usually spreading in a V or // pattern. Each split bullet deals 44% of the original bullet's damage.
 - Nearby Rifle turrets gain Advanced Targeting.
 - Nearby T0–T4 turrets gain +30% range.
 - Instantly kills enemies below 22% health. This does not affect Officers, Juggernauts, or any boss enemy.
