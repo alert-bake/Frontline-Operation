@@ -10,6 +10,7 @@ function setDebugWave(value) {
   S.shells = [];
   S.toSpawn = [];
   S.over = 0;
+  if (S.hq <= 0) S.hq = HQ_MAX;
   fx.length = 0;
   texts.length = 0;
   S.breakT = 0;
