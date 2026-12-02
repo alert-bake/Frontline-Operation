@@ -53,8 +53,8 @@ const grid = (l, foe) =>
   '</div>';
 // Build one upgrade-path table from the shared upgrade definitions and wiki descriptions.
 function pathTable(t, p) {
-  const branch = UPGRADE_REGISTRY.towers[t].paths['ABC'[p]];
-  let r = '<div class="sh">Path ' + 'ABC'[p] + ' — ' + branch.name + '</div><table class="wk"><tr><th>Tier</th><th>Name</th><th>Cost</th><th>Effect</th></tr>';
+  const branch = UPGRADE_REGISTRY.towers[t].paths[['A','B','C','D'][p]];
+  let r = '<div class="sh">Path ' + ['A','B','C','D'][p] + ' — ' + branch.name + '</div><table class="wk"><tr><th>Tier</th><th>Name</th><th>Cost</th><th>Effect</th></tr>';
   for (const upgrade of branch.upgrades) {
     r += '<tr><td>' + upgrade.tier + '</td><td>' + upgrade.name + '</td><td>⛁' + upgrade.cost + '</td><td>' + upgrade.description + '</td></tr>';
   }
@@ -107,16 +107,12 @@ function towerPage(t) {
     '</p>';
   if (UPGRADE_REGISTRY.towers[t])
     r +=
-      '<div class="sh">Upgrades</div><p>Each tower has three paths. You may take any path to tier 2, but only <b>one</b> path can go beyond tier 2. Costs are the greater of ⛁' +
-      BALANCE.combat.upgradeCostMinimum +
-      ' or ' +
-      Math.round(BALANCE.combat.upgradeCostMultiplier * 100) +
-      '% of base price times the tier number. Each tier adds +' +
+      '<div class="sh">Upgrades</div><p>Upgrade paths and costs are defined per tower. You may take any path to tier 2, but only <b>one</b> path can go beyond tier 2. Each tier adds + +
       Math.round(
         (t === 'sand' ? modeBalance().sandUpgradeHpBonus : BALANCE.combat.towerUpgradeHpBonus) * 100
       ) +
       '% max HP.</p>' +
-      [0, 1, 2].map((p) => pathTable(t, p)).join('');
+      Object.keys(UPGRADE_REGISTRY.towers[t].paths).map((p) => pathTable(t, ['A','B','C','D'].indexOf(p))).join('');
   return (
     r +
     '<div class="sh">See also</div><p>' +
