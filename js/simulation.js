@@ -293,7 +293,8 @@ function update(dt) {
       u.cd -= dt;
       if (u.cd > 0) continue;
       let tg = null,
-        bestY = -99;
+        bestY = -99,
+        bestDistance = -1;
       const px_ = pcx(u),
         rg = T.range + (px_.rangeBonus || 0) + (px_.rng || 0),
         towerTier = Math.max(u.pa | 0, u.pb | 0, u.pc | 0, u.pd | 0),
@@ -309,11 +310,27 @@ function update(dt) {
         if (e.hp <= 0 || e.y < -0.3) continue;
         const dx = e.c - c,
           dy = e.y - r;
-        if (dx * dx + dy * dy <= detectionRange(e) ** 2) {
-          const k = u.t === 'sniper' ? e.hp : e.y;
-          if (k > bestY) {
-            bestY = k;
-            tg = e;
+        const distanceSquared = dx * dx + dy * dy;
+        if (distanceSquared <= detectionRange(e) ** 2) {
+          if (u.t === 'rifle' && (u.pb | 0) >= 3) {
+            const mode = u.targetMode || 'farthest';
+            let better = false;
+            if (mode === 'farthest') better = distanceSquared > bestDistance;
+            else if (mode === 'closest') better = bestDistance < 0 || distanceSquared < bestDistance;
+            else if (mode === 'strongest') better = !tg || e.hp > tg.hp;
+            else if (mode === 'weakest') better = !tg || e.hp < tg.hp;
+            else better = !tg || e.y > bestY;
+            if (better) {
+              bestDistance = distanceSquared;
+              bestY = e.y;
+              tg = e;
+            }
+          } else {
+            const k = u.t === 'sniper' ? e.hp : e.y;
+            if (k > bestY) {
+              bestY = k;
+              tg = e;
+            }
           }
         }
       }
