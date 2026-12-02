@@ -10,6 +10,8 @@ function setDebugWave(value) {
   S.shells = [];
   S.toSpawn = [];
   S.over = 0;
+  fx.length = 0;
+  texts.length = 0;
   S.breakT = 0;
   S.mod = '';
   startWave();
