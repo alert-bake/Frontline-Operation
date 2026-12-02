@@ -3,9 +3,15 @@
 function rifleProjectileHit(target, damage, tower, range, options = {}) {
   if (!target || target.hp <= 0) return;
   const upgrades = pcx(tower);
-  const fragmentChance = upgrades.fragmentChance || 0;
+  let fragmentChance = upgrades.fragmentChance || 0;
   const fragments = upgrades.fragmentCount || 0;
-  const fragmenting = !upgrades.replaceFragmentation && fragments > 0 && Math.random() < fragmentChance;
+  if ((tower.pa | 0) > 0) fragmentChance *= 0.5;
+  if ((tower.pb | 0) > 0 && (tower.pb | 0) < 5) fragmentChance *= 0.5;
+  const fragmenting =
+    !upgrades.replaceFragmentation &&
+    (tower.pb | 0) < 5 &&
+    fragments > 0 &&
+    Math.random() < fragmentChance;
   const count = fragmenting ? fragments : 1;
   const fragmentDamage = fragmenting ? damage * (upgrades.fragmentDamage || 1 / fragments) : damage;
   const sharedCrit = fragmenting ? !!upgrades.crit && Math.random() < upgrades.crit : null;
