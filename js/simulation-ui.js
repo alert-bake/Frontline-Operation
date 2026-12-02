@@ -90,3 +90,6 @@ function select(t) {
   tone(700, 0.05, 'square', 0.06);
   updUI();
 }
+
+// Create the dynamic controls before the runtime performs its initial HUD refresh.
+buildTowerSelector();
