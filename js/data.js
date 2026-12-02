@@ -92,6 +92,22 @@ const pcx = (u) => {
   const k = u.t + ':' + u.pa + ':' + u.pb + ':' + (u.pc | 0) + ':' + (u.pd | 0);
   return pcm[k] || (pcm[k] = pcmk(u));
 };
+function rifleAdvancedAvailable(tower) {
+  if (!tower || tower.t !== 'rifle') return false;
+  if (pcx(tower).advancedTargeting) return true;
+  if (!S) return false;
+  for (let row = 0; row < ROWS; row++)
+    for (let col = 0; col < COLS; col++) {
+      const source = S.cells[row][col];
+      if (!source || source === tower || source.t !== 'rifle') continue;
+      const effects = pcx(source);
+      if (!effects.advancedTargetingAura) continue;
+      const dx = col - tower.c, dy = row - tower.r;
+      const range = TYPES.rifle.range + (effects.rangeBonus || 0);
+      if (dx * dx + dy * dy <= range * range) return true;
+    }
+  return false;
+}
 const UPGRADE_PATHS = ['A', 'B', 'C', 'D'];
 const pathKey = (i) => 'p' + UPGRADE_PATHS[i].toLowerCase();
 const pv = (u, i) => u[pathKey(i)] | 0;
