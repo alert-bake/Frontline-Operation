@@ -79,7 +79,7 @@ function pcmk(u) {
 // Cache resolved effects because combat asks for them repeatedly.
 const pcx = (u) => {
   if (!UPGRADE_REGISTRY.towers[u.t]) return E0;
-  const k = u.t + ':' + u.pa + ':' + u.pb + ':' + (u.pc | 0);
+  const k = u.t + ':' + u.pa + ':' + u.pb + ':' + (u.pc | 0) + ':' + (u.pd | 0);
   return pcm[k] || (pcm[k] = pcmk(u));
 };
 const UPGRADE_PATHS = ['A', 'B', 'C', 'D'];
