@@ -12,9 +12,8 @@ function hurt(e, d, u, hitMeta = null) {
     e.ricochetVulnMultiplier = 1;
   }
   if (u && (u.pc || u.pd || u.pa > 2 || u.pb > 2)) {
-    if (x.crit && (hitMeta?.forceCrit || Math.random() < x.crit)) {
-      d *= 2 + (x.critSeverity || 0);
-    }
+    const didCrit = hitMeta?.critSet ? hitMeta.crit : Math.random() < (x.crit || 0);
+    if (x.crit && didCrit) d *= 2 + (x.critSeverity || 0);
     if (x.exec && e.t !== 'boss' && e.hp < D.hp * x.exec) d = e.hp + 1;
     if (x.executeBelow && !['officer', 'juggernaut', 'boss'].includes(e.t) && e.hp / Math.max(1, e.max) <= x.executeBelow)
       d = e.hp + 1;
