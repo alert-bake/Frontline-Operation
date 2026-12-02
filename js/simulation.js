@@ -337,7 +337,7 @@ function update(dt) {
         if (distanceSquared <= detectionRange(e) ** 2) {
           const mode = u.targetMode || (u.t === 'sniper' ? 'strongest' : 'basic');
           let better = false;
-          if (support.advanced) {
+          if (support.advanced && mode === 'advanced') {
             const nextRow = Math.floor(e.y) + 1;
             const blocked = nextRow >= 0 && nextRow < ROWS && !!S.cells[nextRow][e.c];
             const eta = (ROWS - e.y) / Math.max(0.001, e.spd);
@@ -515,7 +515,7 @@ function update(dt) {
             if (dx * dx + dy * dy > flashRange * flashRange) continue;
             const continuingBurn = enemy.burn > 0 && enemy.burnCloakPending;
             enemy.burn = px_.burnDuration || 2.5;
-            enemy.bd = (px_.burnDamage || 5) / enemy.burn;
+            enemy.bd = (px_.burnDamage || 5) * DEBUG_CHEATS.damage / enemy.burn;
             if (!continuingBurn) enemy.burnElapsed = 0;
             enemy.burnCloakDelay = px_.cloakBurnDelay || 1.5;
             enemy.burnCloakPending =
