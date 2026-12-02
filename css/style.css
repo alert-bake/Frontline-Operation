@@ -137,6 +137,7 @@ body.high-contrast .srange{outline:1px solid #fff;outline-offset:3px}
 .tower-btn.lock{opacity:.38}
 .tower-btn.poor{color:#ff8f7a}
 .tower-charge{position:absolute;left:0;bottom:0;width:0;height:3px;background:#ff9b3d}
+.tower-btn{transition:filter .08s,transform .08s,border-color .12s,background-color .12s}
 .tower-btn:active{filter:brightness(1.35);transform:scale(.97)}
 .tower-btn:focus-visible,.selection-action:focus-visible,.auto-select-toggle:focus-visible{outline:2px solid #4fc3ff;outline-offset:2px}
 body.large-text .tower-name{font-size:9px}
