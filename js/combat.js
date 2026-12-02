@@ -6,6 +6,8 @@ function hurt(e, d, u, hitMeta = null) {
   const x = u ? pcx(u) : E0;
   const isRifle = !!u && u.t === 'rifle';
   const damageOverTime = !!hitMeta?.damageOverTime;
+  const fractionalDamage = !!hitMeta?.fractionalDamage;
+  const ignoreArmor = !!hitMeta?.ignoreArmor;
   if (isRifle) {
     if (e.t === 'boss') d += x.bossDamage || 0;
     if (e.t === 'armor') d += x.armoredDamage || 0;
@@ -30,6 +32,7 @@ function hurt(e, d, u, hitMeta = null) {
     if (x.burn) {
       e.burn = 3;
       e.bd = d * x.burn;
+      e.burnIgnoreArmor = false;
     }
     if (x.vuln) e.vuln = x.vuln;
     if (x.bounty && e.hp - d <= 0) S.supply += x.bounty * DEBUG_CHEATS.supply;
@@ -42,8 +45,8 @@ function hurt(e, d, u, hitMeta = null) {
   if (u && x.stripCloak) e.cloak = false;
   if (D.emr && u && u.t === 'tesla') d *= D.emr;
   const armorPierce = u ? Math.max(0, Math.min(1, x.armorPierce || 0)) : 0;
-  const effectiveArmor = damageOverTime ? 0 : e.armorShattered ? 0 : Math.max(0, (e.armor || 0) * (1 - armorPierce));
-  d = Math.max(damageOverTime ? 0 : 1, d - effectiveArmor);
+  const effectiveArmor = ignoreArmor ? 0 : e.armorShattered ? 0 : Math.max(0, (e.armor || 0) * (1 - armorPierce));
+  d = Math.max(fractionalDamage ? 0 : 1, d - effectiveArmor);
   if (executeBelow) d = e.hp + 1;
   e.hp -= d;
   e.hit = 0.12;
