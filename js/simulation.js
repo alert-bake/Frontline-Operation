@@ -74,6 +74,17 @@ function rifleProjectileHit(target, damage, tower, range, options = {}) {
 }
 
 // Advance one simulation step. dt is seconds and is capped by the browser loop upstream.
+function buildAdvancedNavmesh() {
+  // Enemies move forward in their current lane; mark whether their next cell is blocked.
+  // Every Advanced Targeting Rifle reads this shared per-tick threat map.
+  for (const enemy of S.enemies) {
+    const nextRow = Math.floor(enemy.y) + 1;
+    const blocker = nextRow >= 0 && nextRow < ROWS ? S.cells[nextRow][enemy.c] : null;
+    enemy.advancedBlocked = !!blocker && blocker.t !== 'mine';
+    enemy.advancedEta = (ROWS - enemy.y) / Math.max(0.001, enemy.spd);
+  }
+}
+
 function rifleSupport(c, r, tower, tier) {
   let advanced = tower.t === 'rifle' && !!pcx(tower).advancedTargeting;
   let rangeMultiplier = 1;
@@ -255,6 +266,7 @@ function update(dt) {
       if (e.y > ROWS - BALANCE.behavior.enemy.attack.breachOffset) breach(e);
     }
   }
+  buildAdvancedNavmesh();
   for (let r = 0; r < ROWS; r++)
     for (let c = 0; c < COLS; c++) {
       const u = S.cells[r][c];
@@ -338,11 +350,9 @@ function update(dt) {
           const mode = u.targetMode || (u.t === 'sniper' ? 'strongest' : 'basic');
           let better = false;
           if (support.advanced && mode === 'advanced') {
-            const nextRow = Math.floor(e.y) + 1;
-            const blocked = nextRow >= 0 && nextRow < ROWS && !!S.cells[nextRow][e.c];
-            const eta = (ROWS - e.y) / Math.max(0.001, e.spd);
-            better = !tg || (bestBlocked && !blocked) || (bestBlocked === blocked && eta < bestThreat);
-            if (better) { bestBlocked = blocked; bestThreat = eta; }
+            better = !tg || (bestBlocked && !e.advancedBlocked) ||
+              (bestBlocked === e.advancedBlocked && e.advancedEta < bestThreat);
+            if (better) { bestBlocked = e.advancedBlocked; bestThreat = e.advancedEta; }
           } else if (mode === 'farthest') better = distanceSquared > bestDistance;
           else if (mode === 'closest') better = bestDistance < 0 || distanceSquared < bestDistance;
           else if (mode === 'strongest') better = !tg || e.hp > bestY;
