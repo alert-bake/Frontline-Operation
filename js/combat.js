@@ -75,7 +75,7 @@ function hurt(e, d, u, hitMeta = null) {
 }
 function breach(e) {
   const D = ETYPES[e.t];
-  if (!(SB.on && SB.invhq)) S.hq -= D.dmgHQ;
+  if (!(SB.on && SB.invhq)) S.hq -= D.dmgHQ * DEBUG_CHEATS.hqDamage;
   e.hp = 0;
   shake = 12;
   flash = 0.4;
