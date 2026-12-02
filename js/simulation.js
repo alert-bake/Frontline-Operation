@@ -312,25 +312,18 @@ function update(dt) {
           dy = e.y - r;
         const distanceSquared = dx * dx + dy * dy;
         if (distanceSquared <= detectionRange(e) ** 2) {
-          if (u.t === 'rifle' && (u.pb | 0) >= 3) {
-            const mode = u.targetMode || 'farthest';
-            let better = false;
-            if (mode === 'farthest') better = distanceSquared > bestDistance;
-            else if (mode === 'closest') better = bestDistance < 0 || distanceSquared < bestDistance;
-            else if (mode === 'strongest') better = !tg || e.hp > tg.hp;
-            else if (mode === 'weakest') better = !tg || e.hp < tg.hp;
-            else better = !tg || e.y > bestY;
-            if (better) {
-              bestDistance = distanceSquared;
-              bestY = e.y;
-              tg = e;
-            }
-          } else {
-            const k = u.t === 'sniper' ? e.hp : e.y;
-            if (k > bestY) {
-              bestY = k;
-              tg = e;
-            }
+          const mode = u.targetMode || 'basic';
+          let better = false;
+          if (mode === 'farthest') better = distanceSquared > bestDistance;
+          else if (mode === 'closest') better = bestDistance < 0 || distanceSquared < bestDistance;
+          else if (mode === 'strongest') better = !tg || e.hp > tg.hp;
+          else if (mode === 'weakest') better = !tg || e.hp < tg.hp;
+          else if (u.t === 'sniper') better = !tg || e.hp > bestY;
+          else better = !tg || e.y > bestY;
+          if (better) {
+            bestDistance = distanceSquared;
+            bestY = mode === 'strongest' || (mode === 'basic' && u.t === 'sniper') ? e.hp : e.y;
+            tg = e;
           }
         }
       }
