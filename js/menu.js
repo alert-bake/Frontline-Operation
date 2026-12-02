@@ -275,9 +275,20 @@ $('menu').addEventListener('click', (e) => {
 $('menu').addEventListener('input', (e) => {
   const cheat = e.target.dataset.cheat;
   if (cheat && Object.prototype.hasOwnProperty.call(DEBUG_CHEATS, cheat)) {
+    const previous = DEBUG_CHEATS[cheat];
     DEBUG_CHEATS[cheat] = Math.max(Number(e.target.min), Math.min(Number(e.target.max), Number(e.target.value)));
+    if (S && previous > 0 && cheat === 'enemyHealth') {
+      const ratio = DEBUG_CHEATS.enemyHealth / previous;
+      for (const enemy of S.enemies) { enemy.hp *= ratio; enemy.max *= ratio; }
+    } else if (S && previous > 0 && cheat === 'enemySpeed') {
+      const ratio = DEBUG_CHEATS.enemySpeed / previous;
+      for (const enemy of S.enemies) enemy.spd *= ratio;
+    } else if (S && previous > 0 && cheat === 'damage') {
+      const ratio = DEBUG_CHEATS.damage / previous;
+      for (const enemy of S.enemies) if (enemy.burn > 0 && enemy.bd > 0) enemy.bd *= ratio;
+    }
     const output = $('debug-value-' + cheat);
-    if (output) output.textContent = DEBUG_CHEATS[cheat].toFixed(2).replace(/\\.?0+$/, '') + 'x';
+    if (output) output.textContent = String(Number(DEBUG_CHEATS[cheat].toFixed(2))) + 'x';
     return;
   }
   const k = e.target.dataset.k;
