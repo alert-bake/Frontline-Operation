@@ -54,8 +54,8 @@ function pcmk(u) {
   const result = {},
     definition = UPGRADE_REGISTRY.towers[u.t];
   if (!definition) return result;
-  for (const path of ['A', 'B', 'C']) {
-    const level = path === 'A' ? u.pa : path === 'B' ? u.pb : u.pc | 0;
+  for (const path of Object.keys(definition.paths)) {
+    const level = u['p' + path.toLowerCase()] | 0;
     const upgrades = definition.paths[path]?.upgrades || [];
     const pathEffects = {};
     for (let i = 0; i < level; i++) {
@@ -82,10 +82,15 @@ const pcx = (u) => {
   const k = u.t + ':' + u.pa + ':' + u.pb + ':' + (u.pc | 0);
   return pcm[k] || (pcm[k] = pcmk(u));
 };
-const pv = (u, i) => [u.pa, u.pb, u.pc | 0][i];
-// A path is capped at level 4; reaching level 3 on another path blocks further investment here.
+const UPGRADE_PATHS = ['A', 'B', 'C', 'D'];
+const pathKey = (i) => 'p' + UPGRADE_PATHS[i].toLowerCase();
+const pv = (u, i) => u[pathKey(i)] | 0;
+// A path may reach its own maximum tier; only one path may advance beyond tier 2.
 const lockd = (u, i) => {
-  const p = [u.pa, u.pb, u.pc | 0];
-  return p[i] >= 4 || (p[i] >= 2 && p.some((v, j) => j !== i && v > 2));
+  const paths = UPGRADE_REGISTRY.towers[u.t]?.paths || {};
+  const path = UPGRADE_PATHS[i];
+  const levels = UPGRADE_PATHS.map((key) => u['p' + key.toLowerCase()] | 0);
+  const maxTier = paths[path]?.upgrades?.length || 0;
+  return levels[i] >= maxTier || (levels[i] >= 2 && levels.some((level, j) => j !== i && level > 2));
 };
 const SB = { on: false, want: false, lane: false, sel: 'inf', inf: true, invhq: true, open: false };
