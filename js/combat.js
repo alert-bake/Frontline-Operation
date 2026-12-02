@@ -39,6 +39,7 @@ function hurt(e, d, u, hitMeta = null) {
   // Splintershot permanently removes the Cloak property on its first hit.
   if (u && x.stripCloak) e.cloak = false;
   if (D.emr && u && u.t === 'tesla') d *= D.emr;
+  if (u) d *= DEBUG_CHEATS.damage;
   const armorPierce = u ? Math.max(0, Math.min(1, x.armorPierce || 0)) : 0;
   const damageOverTime = !!hitMeta?.damageOverTime;
   const effectiveArmor = damageOverTime ? 0 : e.armorShattered ? 0 : Math.max(0, (e.armor || 0) * (1 - armorPierce));
