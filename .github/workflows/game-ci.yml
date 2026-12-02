@@ -1,0 +1,78 @@
+name: Game CI Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: game-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate game data and scripts
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate game data and registered assets
+        run: node scripts/validate-game-data.mjs
+
+      - name: Check JavaScript syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' file; do
+            echo "Checking $file"
+            node --check "$file"
+          done < <(find js scripts -type f \\( -name '*.js' -o -name '*.mjs' \\) -print0)
+
+      - name: Check required site files
+        run: |
+          test -f index.html
+          test -f css/style.css
+          test -f data/manifest.json
+
+      - name: Reject legacy Nanogram runtime references
+        run: |
+          if grep -R -n -E 'NanogramAndroid|__ngGRP|grp-manifest|ng-runtime.js|grp-bridge.js|\\bGRP\\.' index.html css js; then
+            echo "Legacy Nanogram runtime reference found."
+            exit 1
+          fi
+
+  static-analysis:
+    name: Static JavaScript analysis
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Combine classic scripts in load order
+        run: |
+          cat js/data.js js/engine.js js/actions.js js/waves.js js/combat.js js/wiki-icons.js js/wiki.js js/sandbox.js js/menu.js js/simulation.js js/simulation-ui.js js/render-assets.js js/render.js js/runtime.js js/debug-tools.js > /tmp/frontline-game.js
+
+      - name: Run static analysis
+        run: |
+          npx --yes eslint@9 --no-config-lookup --no-ignore \\
+            --rule 'no-unused-vars: [warn, {vars: all, args: none, caughtErrors: none}]' \\
+            --rule 'no-unreachable: error' \\
+            --rule 'no-dupe-keys: error' \\
+            --rule 'no-constant-condition: error' \\
+            --rule 'valid-typeof: error' \\
+            /tmp/frontline-game.js
