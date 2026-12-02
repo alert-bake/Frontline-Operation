@@ -25,9 +25,11 @@ assert.equal(upgradeRegistry.version,1,'Unsupported upgrade registry version');
 assert.ok(upgradeRegistry.towers&&typeof upgradeRegistry.towers==='object','Invalid upgrade registry towers');
 for(const [tower,definition] of Object.entries(upgradeRegistry.towers)){
  assert.ok(data.TYPES[tower],'Upgrade registry references unknown tower: '+tower);
- for(const path of ['A','B','C']){
+ const expectedPaths=tower==='rifle'?['A','B','C','D']:['A','B','C'];
+ for(const path of expectedPaths){
+  const expectedTiers=tower==='rifle'?5:4;
   const branch=definition.paths?.[path];
-  assert.ok(branch&&typeof branch.name==='string'&&Array.isArray(branch.upgrades)&&branch.upgrades.length===4,'Invalid upgrade path: '+tower+'/'+path);
+  assert.ok(branch&&typeof branch.name==='string'&&Array.isArray(branch.upgrades)&&branch.upgrades.length===expectedTiers,'Invalid upgrade path: '+tower+'/'+path);
   for(let i=0;i<branch.upgrades.length;i++){
    const upgrade=branch.upgrades[i];
    assert.equal(upgrade.path,path,'Incorrect path label: '+tower+'/'+path+'/'+(i+1));
