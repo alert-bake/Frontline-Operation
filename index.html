@@ -4,6 +4,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 
 <title>Frontline Operation</title>
+<meta name="theme-color" content="#08170f">
+<meta name="description" content="Frontline Operation tower defense.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./assets/pwa/icon-192.svg">
 <link rel="stylesheet" href="css/style.css">
 
 </head>
@@ -30,13 +34,14 @@
 </div>
 <div id="keys">1 Rifle 2 Wall 3 Arty 4 Strike 5 MG 6 Mine 7 Depot 8 Sniper 9 Flame 0 Tesla · Z Cannon X Ion C Mortar · Q/E/R upgrade · H wiki · F speed · click / arrows+space to deploy</div>
 
-
-
-
-
-
-
-
-
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js').catch((error) => {
+      console.warn('Frontline Operation offline support could not start:', error);
+    });
+  });
+}
+</script>
 <script type="module" src="js/loader.mjs?v=1.0.1"></script>
 </body></html>
