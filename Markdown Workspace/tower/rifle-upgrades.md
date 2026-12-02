@@ -208,13 +208,49 @@ The C path focuses on ricocheting bullets and critical-hit scaling.
 - C1 provides +20% fire rate.
 - The path provides up to 6 additional bullet bounces in total: +1 from C3, +2 from C4, and +3 from C5.
 - The 1.5× ricochet vulnerability is a temporary mark consumed by the next Rifle hit. A bounced bullet is eligible to consume and benefit from it.
+- C-path ricochet upgrades also affect D-path fragmentation fragments: fragments can bounce using the C-path bounce bonuses.
+- Under the C-path fragmentation interaction, fragments retain/share critical-hit results: when one fragment crits, the other fragments from that fragmentation event are guaranteed to crit as well.
+
+## Path D — Fragmentation
+
+The D path introduces unstable ammunition that can fragment into multiple smaller projectiles.
+
+### D:1 — Better Platform
+
+**Description:** Clunkier Internals make it more stable but slower
+
+**Effects:**
+- +5% accuracy
+- -5% fire rate
+
+**Status:** Defined
+
+### D:2 — Fragmentations
+
+**Description:** Why is our munitions unstable
+
+**Effects:**
+- Bullets have a base 10% chance to shatter into 3 fragments.
+- Each fragment deals 33% of the original bullet's damage.
+- -5% fire rate.
+- Fragments can bounce when combined with C-path ricochet upgrades.
+
+**Fragmentation chance and crosspath interactions:**
+- Base fragmentation chance is 10%.
+- With Path A, fragmentation chance is halved.
+- With Path B before B5, fragmentation chance is halved; successful procs still produce normal fragmentation.
+- With B5 Splintershot, fragmentation is replaced by Splintershot's additional-bullet behavior rather than producing normal fragments. The B5 interaction produces three bullets instead of one.
+- With Path C, fragmentation chance is 15%. Fragments inherit the C-path bouncing behavior.
+- With Path C, if one fragment from a fragmentation event scores a critical hit, the other fragments from that same event are guaranteed to crit as well.
+
+**Status:** Defined
 
 ## Path D
 
 | Tier | Upgrade | Description | Effects | Status |
 |---|---|---|---|---|
-| D:1 | TBD | TBD | TBD | Not designed |
-| D:2 | TBD | TBD | TBD | Not designed |
+| D:1 | Better Platform | Clunkier Internals make it more stable but slower | +5% accuracy; -5% fire rate | Defined |
+| D:2 | Fragmentations | Why is our munitions unstable | 10% base chance to fragment into 3 projectiles dealing 33% damage each; -5% fire rate. Crosspath interactions are documented above. | Defined |
 | D:3 | TBD | TBD | TBD | Not designed |
 | D:4 | TBD | TBD | TBD | Not designed |
 | D:5 | TBD | TBD | TBD | Not designed |
