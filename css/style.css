@@ -147,3 +147,25 @@ body.large-touch #tower-selector{grid-template-rows:repeat(2,56px);height:122px}
 body.large-touch .tower-btn{height:56px}
 body.high-contrast .tower-btn,body.high-contrast #selected-tower-info{border-width:2px}
 @media(prefers-reduced-motion:reduce){.tower-btn,.selection-action,.auto-select-toggle{transition:none!important}}
+
+/* Upgrade cards and Advanced Targeting selector */
+#targeting{position:fixed;z-index:13;top:calc(var(--ui-top) + 58px);left:50%;transform:translateX(-50%);display:none;align-items:center;justify-content:center;gap:12px;min-width:210px;max-width:calc(100vw - 24px);padding:6px 9px;background:rgba(8,20,14,.97);border:1px solid #9fc9a0;border-radius:5px;color:#9fc9a0;font-size:11px;letter-spacing:1px}
+#targeting strong{color:#d8f5c8;font-size:13px;letter-spacing:1.5px;min-width:76px;text-align:center}
+#targeting button{width:30px;height:28px;border:1px solid #3d6b4a;border-radius:3px;background:#10281b;color:#9fc9a0;font-size:22px;line-height:1;touch-action:manipulation}
+#upg{top:calc(var(--ui-top) + 104px);width:min(96vw,620px);box-sizing:border-box;display:none;align-items:stretch;justify-content:center;flex-wrap:wrap;gap:7px;padding:7px;max-height:min(48vh,390px);overflow-y:auto;touch-action:pan-y}
+.ub{box-sizing:border-box}
+.upgrade-card{position:relative;display:flex;flex:1 1 112px;max-width:140px;min-width:92px;min-height:142px;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;padding:6px 5px;background:#10281b;border:1px solid #3d6b4a;border-radius:5px;color:#d8f5c8;font:inherit;touch-action:pan-y;overflow:hidden}
+.upgrade-card:disabled{opacity:.5}
+.upgrade-card.off{opacity:.48}
+.upgrade-card.maxed{border-color:#9fc9a0;opacity:.8}
+.upgrade-path{font-size:10px;color:#9fc9a0;letter-spacing:1px}
+.upgrade-art-wrap{display:flex;width:58px;height:58px;align-items:center;justify-content:center;color:#9fc9a0}
+.upgrade-art-wrap svg,.upgrade-art{display:block;width:100%;height:100%;object-fit:contain}
+.upgrade-name{font-size:11px;line-height:1.15;min-height:25px;color:#d8f5c8}
+.upgrade-cost{font-size:10px;color:#ffd85a}
+.upgrade-description{display:none;position:absolute;inset:4px;padding:8px 6px;background:rgba(5,16,10,.97);border:1px solid #9fc9a0;border-radius:3px;color:#d8f5c8;font-size:11px;line-height:1.35;overflow-y:auto;align-items:center;justify-content:center}
+.upgrade-card.show-description .upgrade-description{display:flex}
+.ub-close,.ub-sell{display:flex;align-items:center;justify-content:center;min-width:38px;min-height:38px;padding:5px;background:#10281b;border:1px solid #3d6b4a;border-radius:4px;color:#d8f5c8;font:inherit}
+.ub-close{color:#ff9b8d}
+.ub-sell{color:#ffd85a}
+@media (max-width:420px){.upgrade-card{flex-basis:calc(50% - 8px);max-width:none;min-height:132px}#upg{max-height:44vh}}
