@@ -1,6 +1,20 @@
 // Menus, settings and menu input. Loaded in order by index.html.
 const MT = UI_TEXT.menu;
 let settingsTab = 'graphics';
+let debugTab = 'gameplay';
+function setDebugWave(value) {
+  const wave = Math.max(1, Math.min(9999, Math.floor(Number(value) || 1)));
+  if (!S) { DEBUG_CHEATS.pendingWave = wave; return; }
+  S.wave = wave - 1;
+  S.enemies = [];
+  S.shells = [];
+  S.toSpawn = [];
+  S.over = 0;
+  S.breakT = 0;
+  S.mod = '';
+  startWave();
+  updUI();
+}
 function resetSettings() {
   Object.assign(sets, SET_DEF);
   mset();
@@ -111,17 +125,42 @@ function menuView(v) {
         toggle('autoDeselect', 'Deselect after placement', 'Return to no tower selection after placing') +
         '<p class="snote">The in-game speed button still cycles through 1x, 2x and 3x.</p>';
     } else if (settingsTab === 'debug') {
-      body = toggle('forceLegacySkins', 'Force Legacy Skins', 'Forces use of old (currently fallback) turret assets.') +
-        '<div class="debug-tool"><b>FAKE LOADING SCREEN</b><small>Load fake objects at a controlled rate to test progress UI and frame pacing.</small>' +
-        '<label class="slabel" for="debug-load-count">Object count <b id="debug-load-count-value">1000</b></label><input class="srange" id="debug-load-count" type="range" min="10" max="1000" step="10" value="1000">' +
-        '<label class="slabel" for="debug-load-speed">Objects per second <b id="debug-load-speed-value">50</b></label><input class="srange" id="debug-load-speed" type="range" min="1" max="250" step="1" value="50">' +
-        '<button class="mb" data-debug="loading">RUN LOADING TEST</button></div>' +
-        '<div class="debug-tool"><b>ASSET DUMP</b><small>Checks registered images for load and decode integrity. Normal mode renders each image for inspection; accelerated mode skips rendering and processes assets as fast as possible.</small><label class="debug-check"><input id="debug-accelerated-dump" type="checkbox"> <span><strong>Accelerated Dumping</strong><small>Load test mode. Skip visual rendering and remove the one-second delay.</small></span></label><button class="mb" data-debug="assets">START ASSET DUMP</button></div>' +
-        '<div class="debug-tool"><b>CANVAS STRESS TEST</b><small>Draw a configurable number of moving shapes on a separate test canvas. Does not modify the game board.</small>' +
-        '<label class="slabel" for="debug-stress-count">Draw operations <b id="debug-stress-count-value">2000</b></label><input class="srange" id="debug-stress-count" type="range" min="100" max="10000" step="100" value="2000">' +
-        '<button class="mb" data-debug="stress">RUN CANVAS TEST</button></div>' +
-        '<button class="mb" data-debug="diagnostics">SHOW RUNTIME DIAGNOSTICS</button>' +
-        '<p class="snote">Debug tests run only when started. Normal asset dumping checks one image at a time; Accelerated Dumping uses up to six concurrent image requests and may use more network bandwidth.</p>';
+      const debugTabs = [['gameplay', 'GAMEPLAY'], ['diagnostics', 'DIAGNOSTICS'], ['misc', 'MISC']];
+      const cheatSlider = (key, label, min, max, step) =>
+        '<label class="slabel" for="debug-' + key + '">' + label + ' <b id="debug-value-' + key + '">' + DEBUG_CHEATS[key] + 'x</b></label>' +
+        '<input class="srange" id="debug-' + key + '" data-cheat="' + key + '" type="range" min="' + min + '" max="' + max + '" step="' + step + '" value="' + DEBUG_CHEATS[key] + '">';
+      let debugBody = '';
+      if (debugTab === 'gameplay') {
+        debugBody = '<div class="debug-tool"><b>SET WAVE</b><small>Jump directly to a wave. Current run enemies and queued spawns are cleared.</small>' +
+          '<div class="debug-inline"><input id="debug-wave-value" type="number" min="1" max="9999" step="1" value="' + (S ? Math.max(1, S.wave) : DEBUG_CHEATS.pendingWave || 1) + '">' +
+          '<button class="mb" data-set-wave="1">SET WAVE</button></div></div>' +
+          '<div class="debug-tool"><b>CROSSPATH OVERRIDE</b><small>Allows every upgrade path to reach tier 5 simultaneously. Yes, 5-5-5-5.</small>' +
+          '<button class="mb stoggle" data-cheat-toggle="ignoreCrosspath"><span><b>Ignore crosspath restrictions</b><small>Disable the normal crosspath lock.</small></span><strong>' + (DEBUG_CHEATS.ignoreCrosspath ? 'ON' : 'OFF') + '</strong></button></div>' +
+          '<div class="debug-tool"><b>GLOBAL GAMEPLAY MULTIPLIERS</b><small>Changes apply immediately to the active run.</small>' +
+          cheatSlider('attackSpeed', 'Global attack speed', 0.1, 10, 0.1) +
+          cheatSlider('damage', 'Global tower damage', 0.1, 10, 0.1) +
+          cheatSlider('range', 'Global tower range', 0.25, 4, 0.05) +
+          cheatSlider('enemyHealth', 'Enemy health', 0.1, 10, 0.1) +
+          cheatSlider('enemySpeed', 'Enemy movement speed', 0.1, 5, 0.1) +
+          cheatSlider('supply', 'Supply gain', 0, 10, 0.1) + '</div>';
+      } else if (debugTab === 'diagnostics') {
+        debugBody = '<div class="debug-tool"><b>FAKE LOADING SCREEN</b><small>Load fake objects at a controlled rate to test progress UI and frame pacing.</small>' +
+          '<label class="slabel" for="debug-load-count">Object count <b id="debug-load-count-value">1000</b></label><input class="srange" id="debug-load-count" type="range" min="10" max="1000" step="10" value="1000">' +
+          '<label class="slabel" for="debug-load-speed">Objects per second <b id="debug-load-speed-value">50</b></label><input class="srange" id="debug-load-speed" type="range" min="1" max="250" step="1" value="50">' +
+          '<button class="mb" data-debug="loading">RUN LOADING TEST</button></div>' +
+          '<div class="debug-tool"><b>ASSET DUMP</b><small>Checks registered images for load and decode integrity. Normal mode renders each image for inspection; accelerated mode skips rendering and processes assets as fast as possible.</small><label class="debug-check"><input id="debug-accelerated-dump" type="checkbox"> <span><strong>Accelerated Dumping</strong><small>Skip visual rendering and remove the one-second delay.</small></span></label><button class="mb" data-debug="assets">START ASSET DUMP</button></div>' +
+          '<div class="debug-tool"><b>CANVAS STRESS TEST</b><small>Draw moving shapes on an isolated test canvas.</small>' +
+          '<label class="slabel" for="debug-stress-count">Draw operations <b id="debug-stress-count-value">2000</b></label><input class="srange" id="debug-stress-count" type="range" min="100" max="10000" step="100" value="2000">' +
+          '<button class="mb" data-debug="stress">RUN CANVAS TEST</button></div>' +
+          '<button class="mb" data-debug="diagnostics">SHOW RUNTIME DIAGNOSTICS</button>' +
+          '<p class="snote">These tests use isolated diagnostic surfaces and do not intentionally modify the game board.</p>';
+      } else {
+        debugBody = toggle('forceLegacySkins', 'Force Legacy Skins', 'Forces use of old turret assets when available.') +
+          '<p class="snote">Miscellaneous developer switches live here. Gameplay cheats are under Gameplay; renderer and performance tests are under Diagnostics.</p>';
+      }
+      body = '<div class="debug-stab">' + debugTabs.map(([key, label]) =>
+        '<button class="s-tab debug-subtab' + (debugTab === key ? ' on' : '') + '" data-debug-tab="' + key + '" aria-pressed="' + (debugTab === key) + '">' + label + '</button>'
+      ).join('') + '</div>' + debugBody;
     } else if (settingsTab === 'interface') {
       body = toggle('keyHints', 'Keyboard hints', 'Show desktop shortcut reminders') +
         toggle('showFPS', 'Performance counter', 'Display approximate frames per second') +
@@ -169,12 +208,23 @@ function startPlay(fresh) {
   applySettings();
   if (fresh || !hasRun) {
     reset();
+    if (DEBUG_CHEATS.pendingWave > 0) {
+      const pendingWave = DEBUG_CHEATS.pendingWave;
+      DEBUG_CHEATS.pendingWave = 0;
+      S.wave = pendingWave - 1;
+      startWave();
+    }
   }
   hasRun = true;
 }
 $('menu').addEventListener('click', (e) => {
   const debugAction = e.target.closest('[data-debug]');
   if (debugAction && window.FO_DEBUG) { window.FO_DEBUG.run(debugAction.dataset.debug); return; }
+  const debugSubtab = e.target.closest('[data-debug-tab]');
+  if (debugSubtab) { debugTab = debugSubtab.dataset.debugTab; menuView('settings'); return; }
+  const cheatToggle = e.target.closest('[data-cheat-toggle]');
+  if (cheatToggle) { const key = cheatToggle.dataset.cheatToggle; DEBUG_CHEATS[key] = !DEBUG_CHEATS[key]; menuView('settings'); return; }
+  if (e.target.closest('[data-set-wave]')) { setDebugWave($('debug-wave-value')?.value); menuView('settings'); return; }
   if (e.target.closest('[data-reset]')) { resetSettings(); return; }
   const t = e.target.closest('[data-t]');
   if (e.target.closest('[data-tab]')) {
@@ -223,6 +273,13 @@ $('menu').addEventListener('click', (e) => {
   else menuView(v);
 });
 $('menu').addEventListener('input', (e) => {
+  const cheat = e.target.dataset.cheat;
+  if (cheat && Object.prototype.hasOwnProperty.call(DEBUG_CHEATS, cheat)) {
+    DEBUG_CHEATS[cheat] = Math.max(Number(e.target.min), Math.min(Number(e.target.max), Number(e.target.value)));
+    const output = $('debug-value-' + cheat);
+    if (output) output.textContent = DEBUG_CHEATS[cheat].toFixed(2).replace(/\\.?0+$/, '') + 'x';
+    return;
+  }
   const k = e.target.dataset.k;
   if (!k) return;
   sets[k] = +e.target.value;
