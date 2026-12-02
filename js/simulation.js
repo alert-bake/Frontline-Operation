@@ -7,15 +7,14 @@ function rifleProjectileHit(target, damage, tower, range, options = {}) {
   const fragments = upgrades.fragmentCount || 0;
   if ((tower.pa | 0) > 0) fragmentChance *= 0.5;
   if ((tower.pb | 0) > 0 && (tower.pb | 0) < 5) fragmentChance *= 0.5;
+  if ((tower.pc | 0) > 0) fragmentChance += 0.05;
   const fragmenting =
     !upgrades.replaceFragmentation &&
-    (tower.pb | 0) < 5 &&
     fragments > 0 &&
     Math.random() < fragmentChance;
   const count = fragmenting ? fragments : 1;
   const fragmentDamage = fragmenting ? damage * (upgrades.fragmentDamage || 1 / fragments) : damage;
   const sharedCrit = fragmenting ? !!upgrades.crit && Math.random() < upgrades.crit : null;
-  const hitSet = new Set([target]);
   const applyHit = (enemy, amount, bounced) => {
     if (!enemy || enemy.hp <= 0) return;
     hurt(enemy, amount, tower, fragmenting ? { critSet: true, crit: sharedCrit } : null);
@@ -27,6 +26,7 @@ function rifleProjectileHit(target, damage, tower, range, options = {}) {
   for (let fragment = 0; fragment < count; fragment++) {
     let current = target;
     let amount = fragmentDamage;
+    const hitSet = new Set([target]);
     applyHit(current, amount, false);
     for (let bounce = 0; bounce < (upgrades.bounces || 0); bounce++) {
       let next = null;
