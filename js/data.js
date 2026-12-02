@@ -56,6 +56,9 @@ const DEBUG_CHEATS = {
   enemyHealth: 1,
   enemySpeed: 1,
   supply: 1,
+  enemyArmor: 1,
+  enemyCount: 1,
+  hqDamage: 1,
   pendingWave: 0,
 };
 // Resolve all purchased upgrades directly from the registry. Path C effects use the
