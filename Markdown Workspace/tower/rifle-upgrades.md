@@ -208,12 +208,13 @@ The C path focuses on ricocheting bullets and critical-hit scaling.
 - C1 provides +20% fire rate.
 - The path provides up to 6 additional bullet bounces in total: +1 from C3, +2 from C4, and +3 from C5.
 - The 1.5× ricochet vulnerability is a temporary mark consumed by the next Rifle hit. A bounced bullet is eligible to consume and benefit from it.
-- C-path ricochet upgrades also affect D-path fragmentation fragments: fragments can bounce using the C-path bounce bonuses.
-- Under the C-path fragmentation interaction, fragments retain/share critical-hit results: when one fragment crits, the other fragments from that fragmentation event are guaranteed to crit as well.
+- C-path ricochet upgrades also affect D-path fragments while D2 fragmentation is active. Fragments can bounce using the C-path bounce bonuses.
+- While D2 fragmentation is active, if one fragment from a fragmentation event scores a critical hit, the other fragments from that same event are guaranteed to crit as well.
+- D3 Buckshot replaces fragmentation, so these fragment-specific interactions no longer apply after D3 is purchased.
 
-## Path D — Fragmentation
+## Path D — Shotgun
 
-The D path introduces unstable ammunition that can fragment into multiple smaller projectiles.
+The D path develops the Rifle into a close-range shotgun, trading accuracy and range for multiple projectiles and rapid fire.
 
 ### D:1 — Better Platform
 
@@ -242,6 +243,50 @@ The D path introduces unstable ammunition that can fragment into multiple smalle
 - With B5 Splintershot, fragmentation is replaced by Splintershot's additional-bullet behavior rather than producing normal fragments. The B5 interaction produces three bullets instead of one.
 - With Path C, fragmentation chance is 15%. Fragments inherit the C-path bouncing behavior.
 - With Path C, if one fragment from a fragmentation event scores a critical hit, the other fragments from that same event are guaranteed to crit as well.
+- D3 Buckshot replaces the fragmentation mechanic entirely. Fragmentation and its crosspath interactions are no longer active after D3 is purchased.
+
+**Status:** Defined
+
+### D:3 — Buckshot
+
+**Description:** Some kind of Buckshot Roulette
+
+**Effects:**
+- Replaces D2's fragmentation behavior with 5 bullets fired simultaneously.
+- -12% damage
+- +4 projectiles
+- -50% accuracy
+- -10% range
+- **Shotgun flash:** A very short-range muzzle flash attack that hits nearby enemies and applies Burn.
+- Burn lasts 2.5 seconds and deals 5 total damage.
+- Cloaked is removed after an enemy has been burning for 1.5 seconds.
+- If Burn is removed before the 1.5-second mark, Cloaked is removed immediately instead.
+
+**Status:** Defined
+
+### D:4 — Double Barrel
+
+**Description:** Ah yes the nifty double barrel shotgun
+
+**Effects:**
+- +100% attack speed
+- +3 projectiles
+- -20% accuracy
+
+**Status:** Defined
+
+### D:5 — AA-88
+
+**Description:** <INITIATIVE>DESTROY ALL ENEMIES<INITIATIVE/>
+
+**Effects:**
+- +50% attack speed
+- +130% damage
+- +3 projectiles
+- +10% accuracy
+- +50% range
+- +3 damage
+- +20 percentage points armor piercing
 
 **Status:** Defined
 
@@ -250,7 +295,7 @@ The D path introduces unstable ammunition that can fragment into multiple smalle
 | Tier | Upgrade | Description | Effects | Status |
 |---|---|---|---|---|
 | D:1 | Better Platform | Clunkier Internals make it more stable but slower | +5% accuracy; -5% fire rate | Defined |
-| D:2 | Fragmentations | Why is our munitions unstable | 10% base chance to fragment into 3 projectiles dealing 33% damage each; -5% fire rate. Crosspath interactions are documented above. | Defined |
-| D:3 | TBD | TBD | TBD | Not designed |
-| D:4 | TBD | TBD | TBD | Not designed |
-| D:5 | TBD | TBD | TBD | Not designed |
+| D:2 | Fragmentations | Why is our munitions unstable | 10% base chance to fragment into 3 projectiles dealing 33% damage each; -5% fire rate. Replaced entirely by D3. | Defined |
+| D:3 | Buckshot | Some kind of Buckshot Roulette | Replaces fragmentation with 5 simultaneous bullets; -12% damage; +4 projectiles; -50% accuracy; -10% range; short-range shotgun flash applies Burn (2.5 seconds, 5 total damage) and removes Cloaked after 1.5 seconds or immediately if Burn is removed. | Defined |
+| D:4 | Double Barrel | Ah yes the nifty double barrel shotgun | +100% attack speed; +3 projectiles; -20% accuracy | Defined |
+| D:5 | AA-88 | <INITIATIVE>DESTROY ALL ENEMIES<INITIATIVE/> | +50% attack speed; +130% damage; +3 projectiles; +10% accuracy; +50% range; +3 damage; +20 percentage points armor piercing | Defined |
