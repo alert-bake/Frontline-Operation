@@ -111,6 +111,37 @@ let wikiOn = false;
 function upCost(u, i) {
   return UPGRADE_REGISTRY.towers[u.t].paths[UPGRADE_PATHS[i]].upgrades[pv(u, i)].cost;
 }
+function escapeUpgradeText(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[char]);
+}
+function upgradePlaceholder() {
+  return '<svg viewBox="0 0 64 64" role="img" aria-label="Placeholder upgrade icon">' +
+    '<rect x="5" y="5" width="54" height="54" rx="3" fill="none" stroke="#9fc9a0" stroke-width="2"/>' +
+    '<path d="M10 10h44v44H10z" fill="none" stroke="#9fc9a0" stroke-width=".6" stroke-dasharray="2 3"/>' +
+    '<text x="32" y="28" text-anchor="middle" fill="#9fc9a0" font-size="9" font-family="monospace">PLACE</text>' +
+    '<text x="32" y="40" text-anchor="middle" fill="#9fc9a0" font-size="9" font-family="monospace">HOLDER</text></svg>';
+}
+function drawTargeting(u) {
+  const el = $('targeting');
+  const enabled = u && u.t === 'rifle' && (u.pb | 0) >= 3;
+  if (!enabled) {
+    el.style.display = 'none';
+    el.innerHTML = '';
+    return;
+  }
+  const modes = ['farthest', 'closest', 'strongest', 'weakest'];
+  const mode = modes.includes(u.targetMode) ? u.targetMode : 'farthest';
+  u.targetMode = mode;
+  const index = modes.indexOf(mode);
+  el.innerHTML =
+    '<button type="button" data-target-step="-1" aria-label="Previous targeting mode">‹</button>' +
+    '<span>TARGETING</span><strong>' + mode.toUpperCase() + '</strong>' +
+    '<button type="button" data-target-step="1" aria-label="Next targeting mode">›</button>';
+  el.style.display = 'flex';
+  el.dataset.modeIndex = index;
+}
 function drawUp() {
   const p = S.pick,
     el = $('upg'),
@@ -118,34 +149,41 @@ function drawUp() {
   if (!u) {
     S.pick = null;
     el.style.display = 'none';
+    $('targeting').style.display = 'none';
+    $('targeting').innerHTML = '';
     return;
   }
   const U = UPGRADE_REGISTRY.towers[u.t];
-  let h = '<div class="ub" data-a="x">✕<br>' + u.t.toUpperCase() + '</div>';
+  let h = '<div class="ub ub-close" data-a="x" aria-label="Close upgrades">✕</div>';
   if (U)
     for (let i = 0; i < UPGRADE_PATHS.length; i++) {
       const path = UPGRADE_PATHS[i];
       if (!U.paths[path]) continue;
       const k = pv(u, i),
-        maxTier = U.paths[path].upgrades.length,
-        lk = lockd(u, i);
-      h +=
-        '<div class="ub' +
-        (lk || S.supply < upCost(u, i) ? ' off' : '') +
-        '" data-a="' +
-        i +
-        '"><b>' +
-        UPGRADE_PATHS[i] +
-        ' ' +
-        '●'.repeat(k) +
-        '○'.repeat(maxTier - k) +
-        '</b><br>' +
-        (k >= maxTier ? 'MAXED' : lk ? 'LOCKED' : '<span title="' + U.paths[path].upgrades[k].description.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;') + '">' + U.paths[path].upgrades[k].name + '</span><br>⛁' + upCost(u, i)) +
-        '</div>';
+        upgrades = U.paths[path].upgrades,
+        maxTier = upgrades.length,
+        lk = lockd(u, i),
+        next = upgrades[k],
+        maxed = k >= maxTier,
+        cost = maxed ? 0 : upCost(u, i),
+        unavailable = !maxed && (lk || S.supply < cost),
+        icon = next && next.icon
+          ? '<img class="upgrade-art" src="assets/' + escapeUpgradeText(next.icon) + '" alt="">'
+          : upgradePlaceholder();
+      h += '<button type="button" class="ub upgrade-card' +
+        (unavailable ? ' off' : '') + (maxed ? ' maxed' : '') +
+        '" data-a="' + i + '" aria-label="' + escapeUpgradeText(maxed ? path + ' maxed' : path + ' ' + next.name) + '">' +
+        '<span class="upgrade-path">' + path + ' · ' + k + '/' + maxTier + '</span>' +
+        '<span class="upgrade-art-wrap">' + icon + '</span>' +
+        '<strong class="upgrade-name">' + (maxed ? 'MAXED' : escapeUpgradeText(next.name)) + '</strong>' +
+        '<span class="upgrade-cost">' + (maxed ? 'COMPLETE' : lk ? 'LOCKED' : '⛁ ' + cost) + '</span>' +
+        (next && !maxed ? '<span class="upgrade-description">' + escapeUpgradeText(next.description) + '</span>' : '') +
+        '</button>';
     }
-  h += '<div class="ub" data-a="s">SELL<br>⛁' + Math.floor(u.spent * 0.6) + '</div>';
+  h += '<button type="button" class="ub ub-sell" data-a="s">SELL<br>⛁' + Math.floor(u.spent * 0.6) + '</button>';
   el.innerHTML = h;
   el.style.display = 'flex';
+  drawTargeting(u);
 }
 // Apply one upgrade after checking path locks and available supply.
 function buy(u, i) {
@@ -175,13 +213,26 @@ function buy(u, i) {
   drawUp();
   updUI();
 }
+let pressedUpgradeCard = null;
 $('upg').addEventListener('pointerdown', (e) => {
   e.preventDefault();
   e.stopPropagation();
-  const b = e.target.closest('[data-a]'),
-    p = S.pick,
+  const b = e.target.closest('[data-a]');
+  if (!b) return;
+  pressedUpgradeCard = b;
+  b.classList.add('show-description');
+  if (b.setPointerCapture) b.setPointerCapture(e.pointerId);
+});
+$('upg').addEventListener('pointerup', (e) => {
+  e.preventDefault();
+  e.stopPropagation();
+  const b = pressedUpgradeCard;
+  pressedUpgradeCard = null;
+  if (!b || !b.isConnected) return;
+  b.classList.remove('show-description');
+  const p = S.pick,
     u = p && S.cells[p.r][p.c];
-  if (!b || !u) return;
+  if (!u) return;
   const a = b.dataset.a;
   if (a === 'x') {
     S.pick = null;
@@ -193,5 +244,23 @@ $('upg').addEventListener('pointerdown', (e) => {
     S.pick = null;
     drawUp();
     updUI();
-  } else buy(u, +a);
+  } else if (a !== undefined) buy(u, +a);
+});
+$('upg').addEventListener('pointercancel', () => {
+  if (pressedUpgradeCard) pressedUpgradeCard.classList.remove('show-description');
+  pressedUpgradeCard = null;
+});
+$('targeting').addEventListener('pointerdown', (e) => {
+  const button = e.target.closest('[data-target-step]');
+  if (!button) return;
+  e.preventDefault();
+  e.stopPropagation();
+  const p = S.pick,
+    u = p && S.cells[p.r][p.c],
+    modes = ['farthest', 'closest', 'strongest', 'weakest'];
+  if (!u || u.t !== 'rifle' || (u.pb | 0) < 3) return;
+  const current = modes.indexOf(u.targetMode || 'farthest');
+  u.targetMode = modes[(current + Number(button.dataset.targetStep) + modes.length) % modes.length];
+  drawTargeting(u);
+  tone(520, 0.04, 'square', 0.05);
 });
