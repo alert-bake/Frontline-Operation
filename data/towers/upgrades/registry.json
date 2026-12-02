@@ -4,165 +4,309 @@
     "rifle": {
       "paths": {
         "A": {
-          "name": "Marksman",
+          "name": "Raw Damage / Armor Destruction",
           "upgrades": [
             {
               "path": "A",
               "tier": 1,
-              "name": "Hollow Point",
-              "description": "Increases damage by 45% per tier.",
-              "cost": 12,
+              "name": "Sharper Bullets",
+              "description": "Improved ammunition deals more damage and travels farther.",
+              "cost": 67,
               "effects": {},
               "modifiers": {
-                "damageBonus": 0.45
+                "flatDamage": 1,
+                "rangeBonus": 0.15
               }
             },
             {
               "path": "A",
               "tier": 2,
-              "name": "Armor Piercing",
-              "description": "Increases damage by 45% per tier. Ignores standard bullet armor reduction.",
-              "cost": 24,
+              "name": "Barrel Refinement",
+              "description": "Apparently, our old barrels were crooked. These ones are straighter, smoother, and let bullets punch through armor.",
+              "cost": 67,
               "effects": {},
               "modifiers": {
-                "damageBonus": 0.45,
-                "armorPierce": true
+                "flatDamage": 1,
+                "rangeBonus": 0.15,
+                "armorPierce": 0.5
               }
             },
             {
               "path": "A",
               "tier": 3,
-              "name": "Marksman",
-              "description": "Increases damage by 45% per tier. Shots pass through up to 1 additional enemies (70% damage).",
-              "cost": 36,
-              "effects": {
-                "pierce": 1
-              },
+              "name": "Four Inches of Metal",
+              "description": "65% more bullet per bullet! We even started shooting the casing. That's 65% more bullet, right?",
+              "cost": 67,
+              "effects": {},
               "modifiers": {
-                "damageBonus": 0.45
+                "flatDamage": 3,
+                "rangeBonus": 0.2,
+                "armorPierce": 0.3
               }
             },
             {
               "path": "A",
               "tier": 4,
-              "name": "Deadeye",
-              "description": "Increases damage by 45% per tier. Final tier adds a x1.5 damage multiplier. Shots pass through up to 2 additional enemies (70% damage).",
-              "cost": 48,
+              "name": "Huntersturret",
+              "description": "The entire rifle platform has been upgraded for devastating firepower, although firing speed takes a hit.",
+              "cost": 67,
+              "effects": {},
+              "modifiers": {
+                "flatDamage": 5,
+                "rangeBonus": 0.2,
+                "armorPierce": 0.2,
+                "fireRateBonus": -0.1
+              }
+            },
+            {
+              "path": "A",
+              "tier": 5,
+              "name": "Longshot",
+              "description": "The enemy will not see it coming.",
+              "cost": 67,
               "effects": {
-                "pierce": 2
+                "armorShatterHits": 3
               },
               "modifiers": {
-                "damageBonus": 0.45,
-                "finalDamageMultiplier": 1.5
+                "rangeBonus": 0.5,
+                "damageBonus": 0.33,
+                "flatDamage": 5,
+                "bossDamage": 5,
+                "armorPierce": 1
               }
             }
           ]
         },
         "B": {
-          "name": "Full Auto",
+          "name": "Tactical Support / Utility",
           "upgrades": [
             {
               "path": "B",
               "tier": 1,
-              "name": "Fast Bolt",
-              "description": "Increases fire rate by 30% and range by 0.35 per tier.",
-              "cost": 12,
+              "name": "Faster Mechanism",
+              "description": "Faster Mechanism is faster but shittier.",
+              "cost": 67,
               "effects": {},
               "modifiers": {
-                "fireRateBonus": 0.3,
-                "rangeBonus": 0.35
+                "fireRateBonus": 0.25,
+                "accuracyBonus": -0.08
               }
             },
             {
               "path": "B",
               "tier": 2,
-              "name": "Long Barrel",
-              "description": "Increases fire rate by 30% and range by 0.35 per tier.",
-              "cost": 24,
+              "name": "Iron Sight",
+              "description": "Why is a sight making a TURRET accurate, whatever.",
+              "cost": 67,
               "effects": {},
               "modifiers": {
-                "fireRateBonus": 0.3,
-                "rangeBonus": 0.35
+                "rangeBonus": 0.15,
+                "accuracyBonus": 0.04
               }
             },
             {
               "path": "B",
               "tier": 3,
-              "name": "Rapid Fire",
-              "description": "Increases fire rate by 30% and range by 0.35 per tier. Fires in bursts of 2 rounds.",
-              "cost": 36,
+              "name": "Advanced Circuits",
+              "description": "Bigger turret brain = better targeting!",
+              "cost": 67,
               "effects": {
-                "burst": 2
+                "advancedTargeting": true
               },
-              "modifiers": {
-                "fireRateBonus": 0.3,
-                "rangeBonus": 0.35
-              }
+              "modifiers": {}
             },
             {
               "path": "B",
               "tier": 4,
-              "name": "Hail of Lead",
-              "description": "Increases fire rate by 30% and range by 0.35 per tier. Fires in bursts of 4 rounds. Multiplies damage by 0.8.",
-              "cost": 48,
+              "name": "Double Magazine",
+              "description": "WHY ARE WE DOUBLING THAT",
+              "cost": 67,
               "effects": {
-                "burst": 4,
-                "dmg": 0.8
+                "fullCloakDetection": true
               },
               "modifiers": {
-                "fireRateBonus": 0.3,
-                "rangeBonus": 0.35
+                "fireRateBonus": 1,
+                "accuracyBonus": -0.06,
+                "flatDamage": 1,
+                "armoredDamage": 3,
+                "cloakedDamage": 5
+              }
+            },
+            {
+              "path": "B",
+              "tier": 5,
+              "name": "Splintershot",
+              "description": "enemies wish it never befell them.",
+              "cost": 67,
+              "effects": {
+                "splitBullets": 2,
+                "splitDamage": 0.44,
+                "advancedTargetingAura": true,
+                "nearbyRangeBonus": 0.3,
+                "executeBelow": 0.22,
+                "stripCloak": true
+              },
+              "modifiers": {
+                "fireRateBonus": 0.45,
+                "damageBonus": 0.33,
+                "rangeBonus": 0.15
               }
             }
           ]
         },
         "C": {
-          "name": "Bounty",
+          "name": "Ricochet / Critical Hits",
           "upgrades": [
             {
               "path": "C",
               "tier": 1,
-              "name": "Crit Rounds",
-              "description": "20% chance to deal triple damage.",
-              "cost": 12,
-              "effects": {
-                "crit": 0.2
-              },
-              "modifiers": {}
+              "name": "Actual Coolant",
+              "description": "Who guessed cooling the turret makes it better",
+              "cost": 67,
+              "effects": {},
+              "modifiers": {
+                "rangeBonus": 0.2,
+                "fireRateBonus": 0.2,
+                "critChance": 0.05
+              }
             },
             {
               "path": "C",
               "tier": 2,
-              "name": "Twin Shot",
-              "description": "Hits 1 additional target per shot.",
-              "cost": 24,
-              "effects": {
-                "multi": 1
-              },
-              "modifiers": {}
+              "name": "Mini Refrigerator",
+              "description": "We attached the internals of a refrigerator to the turret, obviously it made it better",
+              "cost": 67,
+              "effects": {},
+              "modifiers": {
+                "critChance": 0.07,
+                "critSeverity": 0.3
+              }
             },
             {
               "path": "C",
               "tier": 3,
-              "name": "Executioner",
-              "description": "Executes non-boss enemies below 25% of base health.",
-              "cost": 36,
+              "name": "Bullet Ricochet",
+              "description": "Who made them to bounce like that",
+              "cost": 67,
               "effects": {
-                "exec": 0.25
+                "bounces": 1
               },
-              "modifiers": {}
+              "modifiers": {
+                "critChance": 0.07,
+                "critSeverity": 0.2
+              }
             },
             {
               "path": "C",
               "tier": 4,
-              "name": "Bounty Hunter",
-              "description": "Awards 5 extra supply per kill. 30% chance to deal triple damage.",
-              "cost": 48,
+              "name": "Bounce Town",
+              "description": "OH GOD WHY IS IT BOUNCING SO MUCH",
+              "cost": 67,
               "effects": {
-                "bounty": 5,
-                "crit": 0.3
+                "bounces": 2
               },
-              "modifiers": {}
+              "modifiers": {
+                "critSeverity": 0.4
+              }
+            },
+            {
+              "path": "C",
+              "tier": 5,
+              "name": "Everywhere All At Once",
+              "description": "OH GOD.",
+              "cost": 67,
+              "effects": {
+                "bounces": 3,
+                "ricochetVulnerability": 1.5
+              },
+              "modifiers": {
+                "rangeBonus": 0.3,
+                "critChance": 0.06,
+                "critSeverity": 1.1
+              }
+            }
+          ]
+        },
+        "D": {
+          "name": "Shotgun",
+          "upgrades": [
+            {
+              "path": "D",
+              "tier": 1,
+              "name": "Better Platform",
+              "description": "Clunkier Internals make it more stable but slower",
+              "cost": 67,
+              "effects": {},
+              "modifiers": {
+                "accuracyBonus": 0.05,
+                "fireRateBonus": -0.05
+              }
+            },
+            {
+              "path": "D",
+              "tier": 2,
+              "name": "Fragmentations",
+              "description": "Why is our munitions unstable",
+              "cost": 67,
+              "effects": {
+                "fragmentChance": 0.1,
+                "fragmentCount": 3,
+                "fragmentDamage": 0.33
+              },
+              "modifiers": {
+                "fireRateBonus": -0.05
+              }
+            },
+            {
+              "path": "D",
+              "tier": 3,
+              "name": "Buckshot",
+              "description": "Some kind of Buckshot Roulette",
+              "cost": 67,
+              "effects": {
+                "replaceFragmentation": true,
+                "shotgunFlash": true,
+                "burnDuration": 2.5,
+                "burnDamage": 5,
+                "cloakBurnDelay": 1.5,
+                "cloakRemovedOnBurnClear": true
+              },
+              "modifiers": {
+                "damageBonus": -0.12,
+                "projectileBonus": 4,
+                "accuracyBonus": -0.5,
+                "rangeBonus": -0.1
+              }
+            },
+            {
+              "path": "D",
+              "tier": 4,
+              "name": "Double Barrel",
+              "description": "Ah yes the nifty double barrel shotgun",
+              "cost": 67,
+              "effects": {},
+              "modifiers": {
+                "fireRateBonus": 1,
+                "projectileBonus": 3,
+                "accuracyBonus": -0.2
+              }
+            },
+            {
+              "path": "D",
+              "tier": 5,
+              "name": "AA-88",
+              "description": "<INITIATIVE>DESTROY ALL ENEMIES<INITIATIVE/>",
+              "cost": 67,
+              "effects": {},
+              "modifiers": {
+                "fireRateBonus": 0.5,
+                "damageBonus": 1.3,
+                "projectileBonus": 3,
+                "accuracyBonus": 0.1,
+                "rangeBonus": 0.5,
+                "flatDamage": 3,
+                "armorPierce": 0.2
+              }
             }
           ]
         }
