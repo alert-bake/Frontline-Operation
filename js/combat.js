@@ -11,7 +11,7 @@ function hurt(e, d, u, hitMeta = null) {
     e.ricochetVulnTime = 0;
     e.ricochetVulnMultiplier = 1;
   }
-  if (u && (u.pc || u.pd || u.pa > 2 || u.pb > 2)) {
+  if (u) {
     const didCrit = hitMeta?.critSet ? hitMeta.crit : Math.random() < (x.crit || 0);
     if (x.crit && didCrit) d *= 2 + (x.critSeverity || 0);
     if (x.exec && e.t !== 'boss' && e.hp < D.hp * x.exec) d = e.hp + 1;
