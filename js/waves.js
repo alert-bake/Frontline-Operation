@@ -64,9 +64,29 @@ function startWave() {
   updUI();
 }
 
+function interpolateEnemyRoll(points, wave, valueKey) {
+  if (!points?.length) return 0;
+  if (wave <= points[0].wave) return points[0][valueKey];
+  for (let i = 1; i < points.length; i++) {
+    const next = points[i], previous = points[i - 1];
+    if (wave <= next.wave) {
+      const progress = (wave - previous.wave) / (next.wave - previous.wave);
+      return previous[valueKey] + (next[valueKey] - previous[valueKey]) * progress;
+    }
+  }
+  return points[points.length - 1][valueKey];
+}
+
 function spawn(t, lc, ly) {
   const d = ETYPES[t],
-    sc = 1 + BALANCE.waves.enemyHpPerWave * (Math.max(S.wave, 1) - 1);
+    sc = 1 + BALANCE.waves.enemyHpPerWave * (Math.max(S.wave, 1) - 1),
+    armorConfig = BALANCE.enemy.armorRoll,
+    isArmored = t === 'armor',
+    armorChance = interpolateEnemyRoll(armorConfig.chanceByWave, S.wave, 'chance'),
+    armorMaximum = Math.floor(interpolateEnemyRoll(armorConfig.maximumByWave, S.wave, 'amount')),
+    getsArmor = isArmored || Math.random() < armorChance,
+    rolledArmor = getsArmor && armorMaximum > 0 ? 1 + Math.floor(Math.random() * armorMaximum) : 0,
+    armor = isArmored ? rolledArmor * 2 : rolledArmor;
   S.enemies.push({
     t,
     c: lc !== undefined ? lc : t === 'boss' ? COLS >> 1 : Math.floor(Math.random() * COLS),
@@ -82,6 +102,8 @@ function spawn(t, lc, ly) {
     hit: 0,
     jx: (Math.random() - 0.5) * 0.18,
     cloak: t === 'ghost',
+    armor,
+    armorShattered: false,
   });
 }
 
