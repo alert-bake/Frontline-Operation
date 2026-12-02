@@ -2,6 +2,10 @@
 
 Working balance-design notes for the Rifle tower.
 
+## Provisional pricing
+
+All 20 Rifle upgrades currently cost **67 supply each**. These are placeholder prices for implementation and balance testing, not final balance decisions.
+
 ## Path A
 
 ### A:1 — Sharper Bullets
