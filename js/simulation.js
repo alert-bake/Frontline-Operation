@@ -528,6 +528,7 @@ function update(dt) {
             const continuingBurn = enemy.burn > 0 && enemy.burnCloakPending;
             enemy.burn = px_.burnDuration || 2.5;
             enemy.bd = (px_.burnDamage || 5) * DEBUG_CHEATS.damage / enemy.burn;
+            enemy.burnIgnoreArmor = true;
             if (!continuingBurn) enemy.burnElapsed = 0;
             enemy.burnCloakDelay = px_.cloakBurnDelay || 1.5;
             enemy.burnCloakPending =
@@ -615,7 +616,12 @@ function update(dt) {
           e.burnCloakPending = false;
         }
       }
-      hurt(e, e.bd * elapsed, null, { damageOverTime: true });
+      hurt(e, e.bd * elapsed, null, {
+        damageOverTime: true,
+        fractionalDamage: !!e.burnIgnoreArmor,
+        ignoreArmor: !!e.burnIgnoreArmor,
+      });
+      if (e.burn <= 0) e.burnIgnoreArmor = false;
     }
   }
   if (SB.on) {
