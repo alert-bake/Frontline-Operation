@@ -130,8 +130,11 @@ function drawTargeting(u) {
     el.innerHTML = '';
     return;
   }
-  const modes = ['basic', 'farthest', 'closest', 'strongest', 'weakest'];
-  const mode = modes.includes(u.targetMode) ? u.targetMode : 'basic';
+  const modes = u.t === 'sniper'
+    ? ['strongest', 'farthest', 'closest', 'weakest', 'basic']
+    : ['basic', 'closest', 'farthest', 'strongest', 'weakest'];
+  const defaultMode = u.t === 'sniper' ? 'strongest' : 'basic';
+  const mode = modes.includes(u.targetMode) ? u.targetMode : defaultMode;
   u.targetMode = mode;
   const index = modes.indexOf(mode);
   el.innerHTML =
@@ -256,9 +259,12 @@ $('targeting').addEventListener('pointerdown', (e) => {
   e.stopPropagation();
   const p = S.pick,
     u = p && S.cells[p.r][p.c],
-    modes = ['basic', 'farthest', 'closest', 'strongest', 'weakest'];
+    modes = u && u.t === 'sniper'
+      ? ['strongest', 'farthest', 'closest', 'weakest', 'basic']
+      : ['basic', 'closest', 'farthest', 'strongest', 'weakest'];
   if (!u) return;
-  const current = modes.indexOf(u.targetMode || 'basic');
+  const defaultMode = u.t === 'sniper' ? 'strongest' : 'basic';
+  const current = modes.indexOf(u.targetMode || defaultMode);
   u.targetMode = modes[(current + Number(button.dataset.targetStep) + modes.length) % modes.length];
   drawTargeting(u);
   tone(520, 0.04, 'square', 0.05);
