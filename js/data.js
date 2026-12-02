@@ -48,6 +48,15 @@ const ROWS = BALANCE.world.rows,
   STRIKE_KILLS = BALANCE.world.strikeKills;
 const E0 = {},
   pcm = {};
+const DEBUG_CHEATS = {
+  ignoreCrosspath: false,
+  attackSpeed: 1,
+  damage: 1,
+  range: 1,
+  enemyHealth: 1,
+  enemySpeed: 1,
+  supply: 1,
+};
 // Resolve all purchased upgrades directly from the registry. Path C effects use the
 // latest purchased value; A/B special effects retain their strongest-value behaviour.
 function pcmk(u) {
@@ -91,6 +100,6 @@ const lockd = (u, i) => {
   const path = UPGRADE_PATHS[i];
   const levels = UPGRADE_PATHS.map((key) => u['p' + key.toLowerCase()] | 0);
   const maxTier = paths[path]?.upgrades?.length || 0;
-  return levels[i] >= maxTier || (levels[i] >= 2 && levels.some((level, j) => j !== i && level > 2));
+  return levels[i] >= maxTier || (!DEBUG_CHEATS.ignoreCrosspath && levels[i] >= 2 && levels.some((level, j) => j !== i && level > 2));
 };
 const SB = { on: false, want: false, lane: false, sel: 'inf', inf: true, invhq: true, open: false };
