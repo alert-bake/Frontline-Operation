@@ -39,8 +39,9 @@ function hurt(e, d, u, hitMeta = null) {
   if (u && x.stripCloak) e.cloak = false;
   if (D.emr && u && u.t === 'tesla') d *= D.emr;
   const armorPierce = u ? Math.max(0, Math.min(1, x.armorPierce || 0)) : 0;
-  const effectiveArmor = e.armorShattered ? 0 : Math.max(0, (e.armor || 0) * (1 - armorPierce));
-  d = Math.max(1, d - effectiveArmor);
+  const damageOverTime = !!hitMeta?.damageOverTime;
+  const effectiveArmor = damageOverTime ? 0 : e.armorShattered ? 0 : Math.max(0, (e.armor || 0) * (1 - armorPierce));
+  d = Math.max(damageOverTime ? 0 : 1, d - effectiveArmor);
   e.hp -= d;
   e.hit = 0.12;
   if (e.hp <= 0) {
@@ -57,7 +58,7 @@ function hurt(e, d, u, hitMeta = null) {
     }
     S.streak = S.time - S.lastKill < BALANCE.combat.streakWindow ? S.streak + 1 : 1;
     S.lastKill = S.time;
-    const rew = D.reward + Math.min(BALANCE.combat.streakBonusCap, S.streak - 1);
+    const rew = (D.reward + Math.min(BALANCE.combat.streakBonusCap, S.streak - 1)) * DEBUG_CHEATS.supply;
     S.supply += rew;
     if (unlocked('air')) S.strike = Math.min(1, S.strike + 1 / STRIKE_KILLS);
     boom(x, y, e.t === 'tank' ? 22 : 10, e.t === 'tank');
