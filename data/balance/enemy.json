@@ -41,5 +41,6 @@
     "tier0To2": 0.5,
     "tier3To4": 0.7,
     "tier5": 0.9
-  }
+  },
+  "ricochetVulnerabilityDuration": 3
 }
