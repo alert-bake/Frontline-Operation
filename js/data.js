@@ -96,14 +96,19 @@ function rifleAdvancedAvailable(tower) {
   if (!tower || tower.t !== 'rifle') return false;
   if (pcx(tower).advancedTargeting) return true;
   if (!S) return false;
+  let towerCol = -1, towerRow = -1;
+  for (let row = 0; row < ROWS && towerRow < 0; row++)
+    for (let col = 0; col < COLS; col++)
+      if (S.cells[row][col] === tower) { towerCol = col; towerRow = row; break; }
+  if (towerRow < 0) return false;
   for (let row = 0; row < ROWS; row++)
     for (let col = 0; col < COLS; col++) {
       const source = S.cells[row][col];
       if (!source || source === tower || source.t !== 'rifle') continue;
       const effects = pcx(source);
       if (!effects.advancedTargetingAura) continue;
-      const dx = col - tower.c, dy = row - tower.r;
-      const range = TYPES.rifle.range + (effects.rangeBonus || 0);
+      const dx = col - towerCol, dy = row - towerRow;
+      const range = (TYPES.rifle.range + (effects.rangeBonus || 0)) * DEBUG_CHEATS.range;
       if (dx * dx + dy * dy <= range * range) return true;
     }
   return false;
