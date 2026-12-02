@@ -14,7 +14,8 @@ function rifleProjectileHit(target, damage, tower, range, options = {}) {
     Math.random() < fragmentChance;
   const count = fragmenting ? fragments : 1;
   const fragmentDamage = fragmenting ? damage * (upgrades.fragmentDamage || 1 / fragments) : damage;
-  const sharedCrit = fragmenting ? !!upgrades.crit && Math.random() < upgrades.crit : null;
+  const critChance = upgrades.critChance || upgrades.crit || 0;
+  const sharedCrit = fragmenting ? critChance > 0 && Math.random() < critChance : null;
   const applyHit = (enemy, amount, bounced) => {
     if (!enemy || enemy.hp <= 0) return;
     hurt(enemy, amount, tower, fragmenting ? { critSet: true, crit: sharedCrit } : null);
