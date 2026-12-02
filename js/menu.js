@@ -16,6 +16,8 @@ function setDebugWave(value) {
   updUI();
 }
 function resetSettings() {
+  settingsTab = 'graphics';
+  debugTab = 'gameplay';
   Object.assign(sets, SET_DEF);
   mset();
   uiCache = '';
@@ -136,13 +138,13 @@ function menuView(v) {
           '<button class="mb" data-set-wave="1">SET WAVE</button></div></div>' +
           '<div class="debug-tool"><b>CROSSPATH OVERRIDE</b><small>Allows every upgrade path to reach tier 5 simultaneously. Yes, 5-5-5-5.</small>' +
           '<button class="mb stoggle" data-cheat-toggle="ignoreCrosspath"><span><b>Ignore crosspath restrictions</b><small>Disable the normal crosspath lock.</small></span><strong>' + (DEBUG_CHEATS.ignoreCrosspath ? 'ON' : 'OFF') + '</strong></button></div>' +
-          '<div class="debug-tool"><b>GLOBAL GAMEPLAY MULTIPLIERS</b><small>Changes apply immediately to the active run.</small>' +
+          '<div class="debug-tool"><b>GLOBAL GAMEPLAY MULTIPLIERS</b><small>Most changes apply immediately. Enemy count affects waves started after changing it.</small>' +
           cheatSlider('attackSpeed', 'Global attack speed', 0.1, 10, 0.1) +
           cheatSlider('damage', 'Global tower damage', 0.1, 10, 0.1) +
           cheatSlider('range', 'Global tower range', 0.25, 4, 0.05) +
           cheatSlider('enemyHealth', 'Enemy health', 0.1, 10, 0.1) +
           cheatSlider('enemySpeed', 'Enemy movement speed', 0.1, 5, 0.1) +
-          cheatSlider('enemyArmor', 'Enemy armor', 0, 5, 0.1) +
+          cheatSlider('enemyArmor', 'Enemy armor', 0.1, 5, 0.1) +
           cheatSlider('enemyCount', 'Enemies per wave', 0.1, 3, 0.1) +
           cheatSlider('hqDamage', 'Enemy HQ damage', 0.1, 5, 0.1) +
           cheatSlider('supply', 'Supply gain', 0, 10, 0.1) + '</div>';
