@@ -415,12 +415,7 @@ function update(dt) {
           noise(0.12, 0.25, 2500);
         }
         const projectileCount = u.t === 'rifle' ? 1 + (px_.projectileBonus || 0) : 1;
-        const shotDamage =
-          dmg +
-          (px_.flatDamage || 0) +
-          (tg.t === 'boss' ? (px_.bossDamage || 0) : 0) +
-          (tg.t === 'armor' ? (px_.armoredDamage || 0) : 0) +
-          (tg.cloak ? (px_.cloakedDamage || 0) : 0);
+        const shotDamage = dmg + (u.t === 'rifle' ? (px_.flatDamage || 0) : 0);
         for (let projectile = 0; projectile < projectileCount; projectile++) {
           fx.push({
             x: cx_(c),
