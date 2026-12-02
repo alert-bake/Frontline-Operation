@@ -417,18 +417,49 @@ function update(dt) {
         const projectileCount = u.t === 'rifle' ? 1 + (px_.projectileBonus || 0) : 1;
         const shotDamage = dmg + (u.t === 'rifle' ? (px_.flatDamage || 0) : 0);
         for (let projectile = 0; projectile < projectileCount; projectile++) {
-          fx.push({
-            x: cx_(c),
-            y: cy_(r),
-            x2: cx_(tg.c) + tg.jx * CS + (mg ? (Math.random() - 0.5) * CS * 0.3 : 0),
-            y2: cy_(tg.y),
-            life: 0.08,
-            max: 0.08,
-            kind: 3,
-            col: mg ? '#e0ccff' : '#bff6ff',
-          });
-          if (u.t === 'rifle') rifleProjectileHit(tg, shotDamage, u, rg);
-          else hurt(tg, shotDamage, u);
+          if (u.t === 'rifle') {
+            const accuracy = Math.max(0, Math.min(1, 1 + (px_.accuracyBonus || 0)));
+            const aimX = cx_(tg.c) - cx_(c);
+            const aimY = cy_(tg.y) - cy_(r);
+            const aimAngle = Math.atan2(aimY, aimX);
+            const spread = Math.PI * 2 * (1 - accuracy);
+            const shotAngle = aimAngle + (Math.random() - 0.5) * spread;
+            const dirX = Math.cos(shotAngle);
+            const dirY = Math.sin(shotAngle);
+            let hitTarget = null;
+            let hitDistance = rg;
+            for (const enemy of S.enemies) {
+              if (enemy.hp <= 0 || enemy.y < -0.3) continue;
+              const dx = enemy.c - c;
+              const dy = enemy.y - r;
+              const along = dx * dirX + dy * dirY;
+              const across = Math.abs(dx * dirY - dy * dirX);
+              if (along >= 0 && along <= hitDistance && across <= 0.22) {
+                hitDistance = along;
+                hitTarget = enemy;
+              }
+            }
+            const endX = hitTarget ? cx_(hitTarget.c) : cx_(c) + dirX * rg * CS;
+            const endY = hitTarget ? cy_(hitTarget.y) : cy_(r) + dirY * rg * CS;
+            u.aim = shotAngle;
+            fx.push({
+              x: cx_(c), y: cy_(r), x2: endX, y2: endY,
+              life: 0.08, max: 0.08, kind: 3, col: '#bff6ff'
+            });
+            if (hitTarget) rifleProjectileHit(hitTarget, shotDamage, u, rg);
+          } else {
+            fx.push({
+              x: cx_(c),
+              y: cy_(r),
+              x2: cx_(tg.c) + tg.jx * CS + (mg ? (Math.random() - 0.5) * CS * 0.3 : 0),
+              y2: cy_(tg.y),
+              life: 0.08,
+              max: 0.08,
+              kind: 3,
+              col: mg ? '#e0ccff' : '#bff6ff',
+            });
+            hurt(tg, shotDamage, u);
+          }
         }
         u.punch = mg ? 0.15 : 0.3;
         if (u.t === 'rifle' && px_.shotgunFlash) {
