@@ -431,6 +431,25 @@ function update(dt) {
           else hurt(tg, shotDamage, u);
         }
         u.punch = mg ? 0.15 : 0.3;
+        if (u.t === 'rifle' && px_.shotgunFlash) {
+          const flashRange = 0.2 + 0.2 * Math.floor(rg / 10);
+          fx.push({
+            x: cx_(c), y: cy_(r),
+            life: 0.12, max: 0.12, kind: 2, size: flashRange,
+            col: '#ffb36b'
+          });
+          for (const enemy of S.enemies) {
+            if (enemy.hp <= 0) continue;
+            const dx = enemy.c - c;
+            const dy = enemy.y - r;
+            if (dx * dx + dy * dy > flashRange * flashRange) continue;
+            enemy.burn = px_.burnDuration || 2.5;
+            enemy.bd = (px_.burnDamage || 5) / enemy.burn;
+            enemy.burnElapsed = 0;
+            enemy.burnCloakDelay = px_.cloakBurnDelay || 1.5;
+            enemy.burnCloakPending = !!enemy.cloak && !!px_.cloakRemovedOnBurnClear;
+          }
+        }
         if (px_.multi) {
           let n = px_.multi;
           for (const e of S.enemies) {
@@ -497,11 +516,24 @@ function update(dt) {
           });
       }
     }
-  for (const e of S.enemies)
-    if (e.burn > 0) {
-      e.burn -= dt;
-      hurt(e, e.bd * dt);
+  for (const e of S.enemies) {
+    if (e.burnCloakPending && e.burn <= 0) {
+      e.cloak = false;
+      e.burnCloakPending = false;
     }
+    if (e.burn > 0) {
+      const elapsed = Math.min(dt, e.burn);
+      e.burn -= dt;
+      if (e.burnCloakPending) {
+        e.burnElapsed = (e.burnElapsed || 0) + elapsed;
+        if (e.burnElapsed >= e.burnCloakDelay) {
+          e.cloak = false;
+          e.burnCloakPending = false;
+        }
+      }
+      hurt(e, e.bd * elapsed);
+    }
+  }
   if (SB.on) {
     S.breakT = 99;
     if (SB.inf) S.supply = 99999;
