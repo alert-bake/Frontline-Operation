@@ -4,7 +4,7 @@ function hurt(e, d, u) {
   if (e.hp <= 0) return;
   const D = ETYPES[e.t];
   if (e.vuln) d *= 1 + e.vuln;
-  if (u && (u.pc || u.pa > 2 || u.pb > 2)) {
+  if (u && (u.pc || u.pd || u.pa > 2 || u.pb > 2)) {
     const x = pcx(u);
     if (x.crit && Math.random() < x.crit) d *= 3;
     if (x.exec && e.t !== 'boss' && e.hp < D.hp * x.exec) d = e.hp + 1;
