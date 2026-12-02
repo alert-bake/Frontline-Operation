@@ -8,18 +8,19 @@ The legacy canvas skin is the source of truth. This is a modular SVG study of th
 - Barrel: legacy white aim line, `#e8fbff`.
 - Cooling modules: cyan, inside the body, with their bottom edges aligned to the body's bottom wall.
 - Mini Refrigerator replaces Actual Coolant; it does not stack with it.
+- Bullet Ricochet adds two yellow triangular markers on the body, pointing inward (`>   <`). The barrel is rendered after the markers, so it overlays them.
 
-The four previews show the base, Double Barrel, Actual Coolant, and Mini Refrigerator.
+The previews show the base, Double Barrel, Actual Coolant, Mini Refrigerator, and Bullet Ricochet.
 
 ## Modular SVG preview
 
 ```svg
 <svg xmlns="http://www.w3.org/2000/svg"
-     viewBox="0 0 640 112"
+     viewBox="0 0 794 112"
      role="img"
      aria-labelledby="title desc">
   <title id="title">Legacy Rifle modular upgrade study</title>
-  <desc id="desc">Four versions of the original rectangular tower: base, double barrel, coolant module, and mini refrigerator module.</desc>
+  <desc id="desc">Five versions of the original rectangular tower: base, double barrel, coolant module, mini refrigerator module, and Bullet Ricochet markers.</desc>
 
   <defs>
     <!-- Exact legacy body geometry. currentColor is the runtime UC[t] color. -->
@@ -79,6 +80,13 @@ The four previews show the base, Double Barrel, Actual Coolant, and Mini Refrige
         <path d="M55.2 58.8 L54.3 57.2 L52.5 57.2 M44.8 63.2 L45.7 64.8 L47.5 64.8"/>
       </g>
     </g>
+
+    <!-- C3 Bullet Ricochet: inward-facing yellow triangles on either side of the barrel.
+         The barrel must be drawn AFTER this marker group to appear over it. -->
+    <g id="ricochet-markers" fill="#ffd43b">
+      <path d="M33 30 L46 41 L33 52 Z"/>
+      <path d="M67 30 L54 41 L67 52 Z"/>
+    </g>
   </defs>
 
   <!-- Base Rifle -->
@@ -110,6 +118,14 @@ The four previews show the base, Double Barrel, Actual Coolant, and Mini Refrige
     <use href="#mini-refrigerator"/>
     <use href="#barrel"/>
   </g>
+
+  <!-- C3 Bullet Ricochet: markers first, barrel last/on top. -->
+  <g id="preview-bullet-ricochet" transform="translate(628 20)" color="#4fe8ff">
+    <use href="#legacy-body"/>
+    <use href="#legacy-rifle-symbol"/>
+    <use href="#ricochet-markers"/>
+    <use href="#barrel"/>
+  </g>
 </svg>
 ```
 
@@ -121,5 +137,6 @@ The four previews show the base, Double Barrel, Actual Coolant, and Mini Refrige
 - `barrel-double`
 - `actual-coolant`
 - `mini-refrigerator`
+- `ricochet-markers`
 
-The SVG uses `currentColor` for the legacy outline and X so the game can supply the real `UC[u.t]` color. The preview sets it to cyan for illustration. The barrel is separate from the body and can be rotated using the runtime aim angle.
+The SVG uses `currentColor` for the legacy outline and X so the game can supply the real `UC[u.t]` color. The preview sets it to cyan for illustration. The barrel is separate from the body and can be rotated using the runtime aim angle. For Bullet Ricochet, render `ricochet-markers` before `barrel` to preserve the approved overlap.
