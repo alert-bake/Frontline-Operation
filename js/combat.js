@@ -5,6 +5,11 @@ function hurt(e, d, u, hitMeta = null) {
   const D = ETYPES[e.t];
   const x = u ? pcx(u) : E0;
   const isRifle = !!u && u.t === 'rifle';
+  if (isRifle) {
+    if (e.t === 'boss') d += x.bossDamage || 0;
+    if (e.t === 'armor') d += x.armoredDamage || 0;
+    if (e.cloak) d += x.cloakedDamage || 0;
+  }
   if (e.vuln) d *= 1 + e.vuln;
   if (isRifle && e.ricochetVulnTime > 0) {
     d *= e.ricochetVulnMultiplier || 1.5;
