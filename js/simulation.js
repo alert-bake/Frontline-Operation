@@ -81,7 +81,9 @@ function buildAdvancedNavmesh() {
     const nextRow = Math.floor(enemy.y) + 1;
     const blocker = nextRow >= 0 && nextRow < ROWS ? S.cells[nextRow][enemy.c] : null;
     enemy.advancedBlocked = !!blocker && blocker.t !== 'mine';
-    enemy.advancedEta = (ROWS - enemy.y) / Math.max(0.001, enemy.spd);
+    const speed = enemy.spd * (enemy.boost ? BALANCE.behavior.enemy.officerAura.multiplier : 1) *
+      (enemy.slow > 0 ? BALANCE.enemy.slowSpeedMultiplier : 1);
+    enemy.advancedEta = (ROWS - enemy.y) / Math.max(0.001, speed);
   }
 }
 
@@ -94,7 +96,7 @@ function rifleSupport(c, r, tower, tier) {
       if (!source || source === tower || source.t !== 'rifle') continue;
       const effects = pcx(source);
       if (!effects.advancedTargetingAura) continue;
-      const sourceRange = TYPES.rifle.range + (effects.rangeBonus || 0);
+      const sourceRange = (TYPES.rifle.range + (effects.rangeBonus || 0)) * DEBUG_CHEATS.range;
       const dx = col - c, dy = row - r;
       if (dx * dx + dy * dy > sourceRange * sourceRange) continue;
       if (tower.t === 'rifle') advanced = true;
@@ -327,8 +329,7 @@ function update(dt) {
       let tg = null,
         bestY = -99,
         bestDistance = -1,
-        bestThreat = Infinity,
-        bestBlocked = true;
+        bestThreat = Infinity;
       const px_ = pcx(u),
         towerTier = Math.max(u.pa | 0, u.pb | 0, u.pc | 0, u.pd | 0),
         support = rifleSupport(c, r, u, towerTier),
@@ -350,9 +351,9 @@ function update(dt) {
           const mode = u.targetMode || (u.t === 'sniper' ? 'strongest' : 'basic');
           let better = false;
           if (support.advanced && mode === 'advanced') {
-            better = !tg || (bestBlocked && !e.advancedBlocked) ||
-              (bestBlocked === e.advancedBlocked && e.advancedEta < bestThreat);
-            if (better) { bestBlocked = e.advancedBlocked; bestThreat = e.advancedEta; }
+            if (e.advancedBlocked) continue;
+            better = !tg || e.advancedEta < bestThreat;
+            if (better) bestThreat = e.advancedEta;
           } else if (mode === 'farthest') better = distanceSquared > bestDistance;
           else if (mode === 'closest') better = bestDistance < 0 || distanceSquared < bestDistance;
           else if (mode === 'strongest') better = !tg || e.hp > bestY;
