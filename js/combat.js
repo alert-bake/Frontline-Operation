@@ -16,7 +16,8 @@ function hurt(e, d, u) {
     if (x.vuln) e.vuln = x.vuln;
     if (x.bounty && e.hp - d <= 0) S.supply += x.bounty;
   }
-  // Cloak is a detection/targeting property; damage resolution never strips it implicitly.
+  // Splintershot permanently removes the Cloak property on its first hit.
+  if (u && pcx(u).stripCloak) e.cloak = false;
   if (D.emr && u && u.t === 'tesla') d *= D.emr;
   const armorPierce = u ? Math.max(0, Math.min(1, pcx(u).armorPierce || 0)) : 0;
   const effectiveArmor = e.armorShattered ? 0 : Math.max(0, (e.armor || 0) * (1 - armorPierce));
