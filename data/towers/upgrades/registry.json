@@ -203,7 +203,7 @@
               "description": "OH GOD WHY IS IT BOUNCING SO MUCH",
               "cost": 67,
               "effects": {
-                "bounces": 2
+                "bounces": 3
               },
               "modifiers": {
                 "critSeverity": 0.4
@@ -216,7 +216,7 @@
               "description": "OH GOD.",
               "cost": 67,
               "effects": {
-                "bounces": 3,
+                "bounces": 6,
                 "ricochetVulnerability": 1.5
               },
               "modifiers": {
