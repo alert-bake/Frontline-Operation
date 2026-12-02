@@ -19,7 +19,7 @@ For example, creating the Rifle Exemplar requires the four Rifle T5s. Other Rifl
 
 ## Exemplar Points (EP)
 
-Exemplar Points measure the investment and combat contribution of the towers used to create an Exemplar. EP contributes to the Exemplar's creation bonus.
+Exemplar Points measure the investment and combat contribution of the towers used to create an Exemplar. EP determines the Exemplar's **Grade**.
 
 There are two EP sources:
 
@@ -35,6 +35,14 @@ There are two EP sources:
 - The kill contribution is capped at **20,000 kills**, for a maximum of **40,000 EP**.
 - Kills are pooled across all towers of that type within the T5s' range, including the T5 towers themselves.
 
+## Exemplar Grade
+
+Exemplar Grade is analogous to the **Paragon Degree** system in Bloons TD 6.
+
+A Grade 100 Exemplar is equivalent in grade to a Degree 100 Paragon. Higher EP contributes toward a higher Grade.
+
+The exact conversion from total EP to Grade has not yet been specified here.
+
 ## EP limits
 
 | Source | Maximum contribution |
@@ -43,7 +51,7 @@ There are two EP sources:
 | Kills | 40,000 EP |
 | Combined potential | 110,000 EP |
 
-The exact conversion and application of EP to the final Exemplar bonus are still subject to the game's finalized formula. The contribution limits above describe the current design.
+The contribution limits above describe the current design.
 
 ## Sandbox
 
