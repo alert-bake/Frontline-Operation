@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: game-ci-\${{ github.ref }}
+  group: game-ci
   cancel-in-progress: true
 
 jobs:
