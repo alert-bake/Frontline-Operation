@@ -125,6 +125,8 @@ function update(dt) {
   for (const e of S.enemies) {
     if (e.hp <= 0) continue;
     e.hit = Math.max(0, e.hit - dt);
+    if (e.ricochetVulnTime > 0)
+      e.ricochetVulnTime = Math.max(0, e.ricochetVulnTime - dt);
     const D = ETYPES[e.t];
     if (e.t === 'regen' && e.hp < e.max)
       e.hp = Math.min(e.max, e.hp + dt * BALANCE.enemy.regenPerSecond);
