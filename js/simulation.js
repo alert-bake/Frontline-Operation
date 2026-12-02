@@ -219,12 +219,21 @@ function update(dt) {
       let tg = null,
         bestY = -99;
       const px_ = pcx(u),
-        rg = T.range + (px_.rangeBonus || 0) + (px_.rng || 0);
+        rg = T.range + (px_.rangeBonus || 0) + (px_.rng || 0),
+        towerTier = Math.max(u.pa | 0, u.pb | 0, u.pc | 0, u.pd | 0),
+        cloakRange = px_.fullCloakDetection
+          ? 1
+          : towerTier <= 2
+            ? BALANCE.enemy.cloakDetection.tier0To2
+            : towerTier <= 4
+              ? BALANCE.enemy.cloakDetection.tier3To4
+              : BALANCE.enemy.cloakDetection.tier5,
+        detectionRange = (enemy) => rg * (enemy.cloak ? cloakRange : 1);
       for (const e of S.enemies) {
         if (e.hp <= 0 || e.y < -0.3) continue;
         const dx = e.c - c,
           dy = e.y - r;
-        if (dx * dx + dy * dy <= rg * rg) {
+        if (dx * dx + dy * dy <= detectionRange(e) ** 2) {
           const k = u.t === 'sniper' ? e.hp : e.y;
           if (k > bestY) {
             bestY = k;
@@ -261,7 +270,7 @@ function update(dt) {
           if (e.hp > 0 && e.y > -0.3) {
             const dx = e.c - c,
               dy = e.y - r;
-            if (dx * dx + dy * dy <= rg * rg) {
+            if (dx * dx + dy * dy <= detectionRange(e) ** 2) {
               hurt(e, dmg, u);
               if (px_.push) e.y = Math.max(-0.6, e.y - px_.push);
             }
@@ -284,7 +293,7 @@ function update(dt) {
           if (e.hp > 0 && e.y > -0.3) {
             const dx = e.c - c,
               dy = e.y - r;
-            if (dx * dx + dy * dy <= rg * rg) {
+            if (dx * dx + dy * dy <= detectionRange(e) ** 2) {
               hurt(e, dmg, u);
               e.slow = Math.max(
                 BALANCE.enemy.ionSlowBase + (px_.ionSlowBonus || 0),
