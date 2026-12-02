@@ -125,14 +125,13 @@ function upgradePlaceholder() {
 }
 function drawTargeting(u) {
   const el = $('targeting');
-  const enabled = u && u.t === 'rifle' && (u.pb | 0) >= 3;
-  if (!enabled) {
+  if (!u) {
     el.style.display = 'none';
     el.innerHTML = '';
     return;
   }
-  const modes = ['farthest', 'closest', 'strongest', 'weakest'];
-  const mode = modes.includes(u.targetMode) ? u.targetMode : 'farthest';
+  const modes = ['basic', 'farthest', 'closest', 'strongest', 'weakest'];
+  const mode = modes.includes(u.targetMode) ? u.targetMode : 'basic';
   u.targetMode = mode;
   const index = modes.indexOf(mode);
   el.innerHTML =
@@ -257,9 +256,9 @@ $('targeting').addEventListener('pointerdown', (e) => {
   e.stopPropagation();
   const p = S.pick,
     u = p && S.cells[p.r][p.c],
-    modes = ['farthest', 'closest', 'strongest', 'weakest'];
-  if (!u || u.t !== 'rifle' || (u.pb | 0) < 3) return;
-  const current = modes.indexOf(u.targetMode || 'farthest');
+    modes = ['basic', 'farthest', 'closest', 'strongest', 'weakest'];
+  if (!u) return;
+  const current = modes.indexOf(u.targetMode || 'basic');
   u.targetMode = modes[(current + Number(button.dataset.targetStep) + modes.length) % modes.length];
   drawTargeting(u);
   tone(520, 0.04, 'square', 0.05);
