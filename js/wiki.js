@@ -107,7 +107,7 @@ function towerPage(t) {
     '</p>';
   if (UPGRADE_REGISTRY.towers[t])
     r +=
-      '<div class="sh">Upgrades</div><p>Upgrade paths and costs are defined per tower. You may take any path to tier 2, but only <b>one</b> path can go beyond tier 2. Each tier adds + +
+      '<div class="sh">Upgrades</div><p>Upgrade paths and costs are defined per tower. You may take any path to tier 2, but only <b>one</b> path can go beyond tier 2. Each upgrade tier adds +' +
       Math.round(
         (t === 'sand' ? modeBalance().sandUpgradeHpBonus : BALANCE.combat.towerUpgradeHpBonus) * 100
       ) +
