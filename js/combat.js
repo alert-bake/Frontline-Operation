@@ -16,13 +16,14 @@ function hurt(e, d, u, hitMeta = null) {
     e.ricochetVulnTime = 0;
     e.ricochetVulnMultiplier = 1;
   }
+  const executeBelow = !!u && !!x.executeBelow &&
+    !['officer', 'juggernaut', 'boss'].includes(e.t) &&
+    e.hp / Math.max(1, e.max) <= x.executeBelow;
   if (u) {
     const critChance = x.critChance || x.crit || 0;
     const didCrit = hitMeta?.critSet ? hitMeta.crit : Math.random() < critChance;
     if (critChance && didCrit) d *= 2 + (x.critSeverity || 0);
     if (x.exec && e.t !== 'boss' && e.hp < D.hp * x.exec) d = e.hp + 1;
-    if (x.executeBelow && !['officer', 'juggernaut', 'boss'].includes(e.t) && e.hp / Math.max(1, e.max) <= x.executeBelow)
-      d = e.hp + 1;
     if (x.slow) e.slow = Math.max(e.slow || 0, x.slow);
     if (x.burn) {
       e.burn = 3;
@@ -42,6 +43,7 @@ function hurt(e, d, u, hitMeta = null) {
   const damageOverTime = !!hitMeta?.damageOverTime;
   const effectiveArmor = damageOverTime ? 0 : e.armorShattered ? 0 : Math.max(0, (e.armor || 0) * (1 - armorPierce));
   d = Math.max(damageOverTime ? 0 : 1, d - effectiveArmor);
+  if (executeBelow) d = e.hp + 1;
   e.hp -= d;
   e.hit = 0.12;
   if (e.hp <= 0) {
