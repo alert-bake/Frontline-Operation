@@ -132,7 +132,9 @@ function drawTargeting(u) {
   }
   const modes = u.t === 'sniper'
     ? ['strongest', 'farthest', 'closest', 'weakest', 'basic']
-    : ['basic', 'closest', 'farthest', 'strongest', 'weakest'];
+    : u.t === 'rifle' && rifleAdvancedAvailable(u)
+      ? ['basic', 'closest', 'farthest', 'strongest', 'weakest', 'advanced']
+      : ['basic', 'closest', 'farthest', 'strongest', 'weakest'];
   const defaultMode = u.t === 'sniper' ? 'strongest' : 'basic';
   const mode = modes.includes(u.targetMode) ? u.targetMode : defaultMode;
   u.targetMode = mode;
@@ -261,7 +263,9 @@ $('targeting').addEventListener('pointerdown', (e) => {
     u = p && S.cells[p.r][p.c],
     modes = u && u.t === 'sniper'
       ? ['strongest', 'farthest', 'closest', 'weakest', 'basic']
-      : ['basic', 'closest', 'farthest', 'strongest', 'weakest'];
+      : u && u.t === 'rifle' && rifleAdvancedAvailable(u)
+        ? ['basic', 'closest', 'farthest', 'strongest', 'weakest', 'advanced']
+        : ['basic', 'closest', 'farthest', 'strongest', 'weakest'];
   if (!u) return;
   const defaultMode = u.t === 'sniper' ? 'strongest' : 'basic';
   const current = modes.indexOf(u.targetMode || defaultMode);
