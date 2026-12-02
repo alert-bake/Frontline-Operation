@@ -388,7 +388,7 @@ function update(dt) {
         T.dmg *
         (1 + (px_.damageBonus || 0)) *
         (px_.finalDamageMultiplier || 1) *
-        (px_.dmg || 1) * DEBUG_CHEATS.damage;
+        (px_.dmg || 1);
       if (u.t === 'flame') {
         u.punch = 0.2;
         for (const e of S.enemies)
