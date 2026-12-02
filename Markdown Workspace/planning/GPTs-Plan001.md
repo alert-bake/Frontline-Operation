@@ -1,6 +1,6 @@
 # GPT's Plan 001 — Portrait Tower-Selection UI
 
-**Status:** Revised Draft 2  
+**Status:** Finalized  
 **Scope:** Replace the fixed tower-button rows with a horizontally swipeable, two-row selector and add a selected-item information strip.
 
 ## 1. Goals
@@ -16,7 +16,7 @@
 
 - The current tower controls are hardcoded in index.html, and runtime.js attaches pointer handlers to the initial `.btn` elements. The new selector will render buttons dynamically, so selection handling must use delegation or an equivalent mechanism that also works for newly rendered buttons.
 - `select(t)` currently toggles `S.sel`, clears `S.pick`, closes the existing board-tower upgrade panel, and refreshes the HUD. Preserve those semantics.
-- `place(c, r)` currently deselects after placement when `sets.autoDeselect` is enabled. The new Auto Select toggle should be the inverse presentation of that existing setting, not a competing second setting: Auto Select ON means `autoDeselect` OFF.
+- `place(c, r)` currently deselects after placement when `sets.autoDeselect` is enabled. The new Auto Select toggle is the inverse presentation of that existing setting, not a competing second setting: Auto Select ON means `autoDeselect` OFF.
 - Tower costs are in `TYPES`; display names are in the existing tower-name data with a fallback for keys such as Rifle and Wall.
 - The existing asset manifest already registers SVG artwork for the twelve buildable tower types. Reuse those assets rather than introducing replacement art.
 - Airstrike is a special ability, not a normal priced tower. Preserve its current selection and charge behavior as a special selector item; its information area should show its ability/charge state rather than inventing a tower price.
