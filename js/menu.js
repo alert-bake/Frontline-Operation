@@ -4,6 +4,8 @@ let settingsTab = 'graphics';
 function resetSettings() {
   Object.assign(sets, SET_DEF);
   mset();
+  uiCache = '';
+  updUI();
   setUI(sets.inputMode === 'touch' || (sets.inputMode === 'auto' && ('ontouchstart' in window || navigator.maxTouchPoints > 0 || matchMedia('(pointer:coarse)').matches)));
   if (MG) MG.gain.value = sets.vol / 100;
   applySettings();
@@ -187,6 +189,7 @@ $('menu').addEventListener('click', (e) => {
     else if (k === 'startSpeed') sets.startSpeed = sets.startSpeed === 1 ? 2 : sets.startSpeed === 2 ? 3 : 1;
     else sets[k] = sets[k] ? 0 : 1;
     mset();
+    if (k === 'autoDeselect') { uiCache = ''; updUI(); }
     applySettings();
     if (k === 'inputMode') setUI(sets.inputMode === 'touch' || (sets.inputMode === 'auto' && ('ontouchstart' in window || navigator.maxTouchPoints > 0 || matchMedia('(pointer:coarse)').matches)));
     if (k === 'dpr' || k === 'scan') resize();
