@@ -505,5 +505,5 @@ function bot(dt) {
   if (S.supply >= TYPES[S.sel].cost && !S.cells[r][c]) place(c, r);
   S.cur = { c, r };
 }
-const towerButtons = [...document.querySelectorAll('.btn')];
+let towerButtons = [];
 let uiCache = '';
