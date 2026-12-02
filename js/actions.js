@@ -135,7 +135,7 @@ function drawUp() {
         '" data-a="' +
         i +
         '"><b>' +
-        'ABC'[i] +
+        UPGRADE_PATHS[i] +
         ' ' +
         '●'.repeat(k) +
         '○'.repeat(maxTier - k) +
