@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: game-ci-${{ github.ref }}
+  group: game-ci-\${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -36,7 +36,7 @@ jobs:
           while IFS= read -r -d '' file; do
             echo "Checking $file"
             node --check "$file"
-          done < <(find js scripts -type f \\( -name '*.js' -o -name '*.mjs' \\) -print0)
+          done < <(find js scripts -type f \( -name '*.js' -o -name '*.mjs' \) -print0)
 
       - name: Check required site files
         run: |
@@ -46,7 +46,7 @@ jobs:
 
       - name: Reject legacy Nanogram runtime references
         run: |
-          if grep -R -n -E 'NanogramAndroid|__ngGRP|grp-manifest|ng-runtime.js|grp-bridge.js|\\bGRP\\.' index.html css js; then
+          if grep -R -n -E 'NanogramAndroid|__ngGRP|grp-manifest|ng-runtime.js|grp-bridge.js|\bGRP\.' index.html css js; then
             echo "Legacy Nanogram runtime reference found."
             exit 1
           fi
@@ -69,10 +69,10 @@ jobs:
 
       - name: Run static analysis
         run: |
-          npx --yes eslint@9 --no-config-lookup --no-ignore \\
-            --rule 'no-unused-vars: [warn, {vars: all, args: none, caughtErrors: none}]' \\
-            --rule 'no-unreachable: error' \\
-            --rule 'no-dupe-keys: error' \\
-            --rule 'no-constant-condition: error' \\
-            --rule 'valid-typeof: error' \\
+          npx --yes eslint@9 --no-config-lookup --no-ignore \
+            --rule 'no-unused-vars: [warn, {vars: all, args: none, caughtErrors: none}]' \
+            --rule 'no-unreachable: error' \
+            --rule 'no-dupe-keys: error' \
+            --rule 'no-constant-condition: error' \
+            --rule 'valid-typeof: error' \
             /tmp/frontline-game.js
