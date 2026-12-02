@@ -8,11 +8,11 @@ function rifleProjectileHit(target, damage, tower, range, options = {}) {
   const fragmenting = !upgrades.replaceFragmentation && fragments > 0 && Math.random() < fragmentChance;
   const count = fragmenting ? fragments : 1;
   const fragmentDamage = fragmenting ? damage * (upgrades.fragmentDamage || 1 / fragments) : damage;
-  const sharedCrit = !!upgrades.crit && Math.random() < upgrades.crit;
+  const sharedCrit = fragmenting ? !!upgrades.crit && Math.random() < upgrades.crit : null;
   const hitSet = new Set([target]);
   const applyHit = (enemy, amount, bounced) => {
     if (!enemy || enemy.hp <= 0) return;
-    hurt(enemy, amount, tower, { forceCrit: sharedCrit });
+    hurt(enemy, amount, tower, fragmenting ? { critSet: true, crit: sharedCrit } : null);
     if (bounced && upgrades.ricochetVulnerability) {
       enemy.ricochetVulnMultiplier = upgrades.ricochetVulnerability;
       enemy.ricochetVulnTime = BALANCE.enemy.ricochetVulnerabilityDuration;
