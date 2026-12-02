@@ -139,15 +139,75 @@ Advanced Targeting is a selectable, context-aware targeting mode unlocked by Adv
 
 For example, it may target a Juggernaut, but switch to an enemy that has moved behind the Rifle and is now farther along the track, especially if that enemy is approaching the HQ and could damage it.
 
-## Path C
+## Path C — Ricochet
 
-| Tier | Upgrade | Description | Effects | Status |
-|---|---|---|---|---|
-| C:1 | TBD | TBD | TBD | Not designed |
-| C:2 | TBD | TBD | TBD | Not designed |
-| C:3 | TBD | TBD | TBD | Not designed |
-| C:4 | TBD | TBD | TBD | Not designed |
-| C:5 | TBD | TBD | TBD | Not designed |
+The C path focuses on ricocheting bullets and critical-hit scaling.
+
+### C:1 — Actual Coolant
+
+**Description:** Who guessed cooling the turret makes it better
+
+**Effects:**
+- +20% range
+- +20% fire rate
+- +5 percentage points critical-hit chance
+
+**Status:** Defined
+
+### C:2 — Mini Refrigerator
+
+**Description:** We attached the internals of a refrigerator to the turret, obviously it made it better
+
+**Effects:**
+- +7 percentage points critical-hit chance
+- +30 percentage points critical-hit severity
+
+**Status:** Defined
+
+### C:3 — Bullet Ricochet
+
+**Description:** Who made them to bounce like that
+
+**Effects:**
+- +1 bullet bounce
+- +7 percentage points critical-hit chance
+- +20 percentage points critical-hit severity
+
+**Status:** Defined
+
+### C:4 — Bounce Town
+
+**Description:** OH GOD WHY IS IT BOUNCING SO MUCH
+
+**Effects:**
+- +2 bullet bounces
+- +40 percentage points critical-hit severity
+
+**Status:** Defined
+
+### C:5 — Everywhere All At Once
+
+**Description:** OH GOD.
+
+**Effects:**
+- +3 bullet bounces
+- +6 percentage points critical-hit chance
+- +110 percentage points critical-hit severity
+- +30% range
+- **Ricochet vulnerability:** Enemies hit by a bounced Rifle bullet become vulnerable to 1.5× damage from the next Rifle hit for a few seconds. The vulnerability is Rifle-only: non-Rifle turrets do not trigger, consume, or benefit from this damage multiplier. Bounced bullets count as Rifle hits and can benefit from the multiplier.
+
+**Status:** Defined
+
+### Critical-hit and ricochet notes
+
+- Critical hits normally deal 200% damage (2.0×).
+- Critical-hit severity bonuses are additive percentage-point increases to that multiplier.
+- Critical-hit chance bonuses from C1, C2, C3, and C5 total +25 percentage points.
+- Critical-hit severity bonuses from C2, C3, C4, and C5 total +200 percentage points, raising critical damage from 2.0× to 4.0×.
+- C1 and C5 provide a combined +50% range.
+- C1 provides +20% fire rate.
+- The path provides up to 6 additional bullet bounces in total: +1 from C3, +2 from C4, and +3 from C5.
+- The 1.5× ricochet vulnerability is a temporary mark consumed by the next Rifle hit. A bounced bullet is eligible to consume and benefit from it.
 
 ## Path D
 
