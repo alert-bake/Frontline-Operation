@@ -293,7 +293,7 @@ function update(dt) {
                   Math.min(BALANCE.economy.depotInterestCap, S.supply * (pcx(u).int || 0))) *
                 10
             ) / 10;
-          S.supply += g;
+          S.supply += g * DEBUG_CHEATS.supply;
           u.punch = 0.5;
           txt(cx_(c), cy_(r) - CS * 0.3, '+' + g, PAL.gold, 0.7);
           for (const [dc, dr] of BALANCE.behavior.tower.depot.adjacentOffsets) {
