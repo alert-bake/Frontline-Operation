@@ -446,7 +446,7 @@ function update(dt) {
           px = ex;
           py = ey;
           let nx = null,
-            nd = BALANCE.behavior.tower.tesla.searchDistanceSquared;
+            nd = BALANCE.behavior.tower.tesla.searchDistanceSquared * DEBUG_CHEATS.range * DEBUG_CHEATS.range;
           for (const e of S.enemies)
             if (e.hp > 0 && !hit.includes(e)) {
               const d = (e.c - cur.c) ** 2 + (e.y - cur.y) ** 2;
