@@ -18,6 +18,20 @@ function setDebugWave(value) {
 function resetSettings() {
   settingsTab = 'graphics';
   debugTab = 'gameplay';
+  const previousCheats = { ...DEBUG_CHEATS };
+  Object.assign(DEBUG_CHEATS, {
+    ignoreCrosspath: false, attackSpeed: 1, damage: 1, range: 1,
+    enemyHealth: 1, enemySpeed: 1, supply: 1, enemyArmor: 1,
+    enemyCount: 1, hqDamage: 1, pendingWave: 0,
+  });
+  if (S) {
+    for (const enemy of S.enemies) {
+      if (previousCheats.enemyHealth > 0) { enemy.hp /= previousCheats.enemyHealth; enemy.max /= previousCheats.enemyHealth; }
+      if (previousCheats.enemySpeed > 0) enemy.spd /= previousCheats.enemySpeed;
+      if (previousCheats.enemyArmor > 0) enemy.armor /= previousCheats.enemyArmor;
+      if (previousCheats.damage > 0 && enemy.burn > 0) enemy.bd /= previousCheats.damage;
+    }
+  }
   Object.assign(sets, SET_DEF);
   mset();
   uiCache = '';
