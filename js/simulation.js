@@ -44,6 +44,26 @@ function rifleProjectileHit(target, damage, tower, range, options = {}) {
       applyHit(current, amount, true);
     }
   }
+  if (upgrades.splitBullets) {
+    const splitTargets = S.enemies
+      .filter((enemy) =>
+        enemy.hp > 0 &&
+        enemy.y > target.y &&
+        enemy.y > -0.3 &&
+        enemy !== target &&
+        (enemy.c - c) ** 2 + (enemy.y - r) ** 2 <= range * range
+      )
+      .sort((a, b) => (a.y - target.y) - (b.y - target.y))
+      .slice(0, upgrades.splitBullets);
+    for (const enemy of splitTargets) {
+      fx.push({
+        x: cx_(target.c), y: cy_(target.y),
+        x2: cx_(enemy.c), y2: cy_(enemy.y),
+        life: 0.08, max: 0.08, kind: 3, col: '#ffd0f0'
+      });
+      hurt(enemy, damage * (upgrades.splitDamage || 0.44), tower);
+    }
+  }
 }
 
 // Advance one simulation step. dt is seconds and is capped by the browser loop upstream.
@@ -387,7 +407,12 @@ function update(dt) {
           noise(0.12, 0.25, 2500);
         }
         const projectileCount = u.t === 'rifle' ? 1 + (px_.projectileBonus || 0) : 1;
-        const shotDamage = dmg + (px_.flatDamage || 0) + (tg.t === 'boss' ? (px_.bossDamage || 0) : 0);
+        const shotDamage =
+          dmg +
+          (px_.flatDamage || 0) +
+          (tg.t === 'boss' ? (px_.bossDamage || 0) : 0) +
+          (tg.t === 'armor' ? (px_.armoredDamage || 0) : 0) +
+          (tg.cloak ? (px_.cloakedDamage || 0) : 0);
         for (let projectile = 0; projectile < projectileCount; projectile++) {
           fx.push({
             x: cx_(c),
