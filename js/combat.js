@@ -16,12 +16,11 @@ function hurt(e, d, u) {
     if (x.vuln) e.vuln = x.vuln;
     if (x.bounty && e.hp - d <= 0) S.supply += x.bounty;
   }
-  if (e.cloak) {
-    e.cloak = false;
-    d *= 0.5;
-  }
+  // Cloak is a detection/targeting property; damage resolution never strips it implicitly.
   if (D.emr && u && u.t === 'tesla') d *= D.emr;
-  if (D.arm && u && !pcx(u).armorPierce && (u.t === 'rifle' || u.t === 'mg' || u.t === 'sniper')) d *= D.arm;
+  const armorPierce = u ? Math.max(0, Math.min(1, pcx(u).armorPierce || 0)) : 0;
+  const effectiveArmor = e.armorShattered ? 0 : Math.max(0, (e.armor || 0) * (1 - armorPierce));
+  d = Math.max(1, d - effectiveArmor);
   e.hp -= d;
   e.hit = 0.12;
   if (e.hp <= 0) {
