@@ -122,7 +122,9 @@ body.high-contrast .srange{outline:1px solid #fff;outline-offset:3px}
 #selected-tower-name{overflow:hidden;color:#fff;font-size:clamp(11px,3vw,14px);font-weight:bold;letter-spacing:.5px;text-overflow:ellipsis;white-space:nowrap}
 #selected-tower-cost{color:#ffd85a;font-size:clamp(9px,2.5vw,11px);white-space:nowrap}
 .selection-action,.auto-select-toggle{display:flex;align-items:center;justify-content:center;gap:4px;min-width:34px;height:32px;box-sizing:border-box;border:1px solid #3d6b4a;border-radius:5px;background:#10281b;color:#d8f5c8;font: bold 9px "Courier New",monospace}
+.selection-action{flex-direction:column;gap:0}
 .selection-action svg,.auto-select-toggle svg{width:15px;height:15px;flex:0 0 15px}
+.selection-action span{font-size:6px;line-height:1;color:#9fc9a0}
 .selection-action:disabled{opacity:.38}
 .auto-select-toggle{padding:0 7px;color:#9fc9a0}
 .auto-select-toggle.on{border-color:#ffd85a;background:#3a3515;color:#ffd85a}
