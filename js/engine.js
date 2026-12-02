@@ -206,7 +206,7 @@ function resize() {
     $('probeB').getBoundingClientRect().top +
     (document.body.classList.contains('pc')
       ? 70
-      : Math.min(96, W * 0.17) + Math.min(62, W * 0.12) + Math.min(56, W * 0.11) + 28);
+      : Math.min(44, W * 0.12) + 2 * Math.min(48, W * 0.14) + 20);
   CS = Math.floor(Math.min((W * 0.95) / COLS, (H - topY - botY) / ROWS));
   OX = Math.floor((W - CS * COLS) / 2);
   OY = Math.floor(topY + (H - topY - botY - CS * ROWS) / 2);
