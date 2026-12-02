@@ -109,7 +109,7 @@ function hideBanner() {
 let wikiOn = false;
 // Upgrade prices scale with the tower's base cost and the next level on the chosen path.
 function upCost(u, i) {
-  return UPGRADE_REGISTRY.towers[u.t].paths['ABC'[i]].upgrades[pv(u, i)].cost;
+  return UPGRADE_REGISTRY.towers[u.t].paths[UPGRADE_PATHS[i]].upgrades[pv(u, i)].cost;
 }
 function drawUp() {
   const p = S.pick,
@@ -123,8 +123,11 @@ function drawUp() {
   const U = UPGRADE_REGISTRY.towers[u.t];
   let h = '<div class="ub" data-a="x">✕<br>' + u.t.toUpperCase() + '</div>';
   if (U)
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < UPGRADE_PATHS.length; i++) {
+      const path = UPGRADE_PATHS[i];
+      if (!U.paths[path]) continue;
       const k = pv(u, i),
+        maxTier = U.paths[path].upgrades.length,
         lk = lockd(u, i);
       h +=
         '<div class="ub' +
@@ -135,9 +138,9 @@ function drawUp() {
         'ABC'[i] +
         ' ' +
         '●'.repeat(k) +
-        '○'.repeat(4 - k) +
+        '○'.repeat(maxTier - k) +
         '</b><br>' +
-        (k >= 4 ? 'MAXED' : lk ? 'LOCKED' : '<span title="' + U.paths['ABC'[i]].upgrades[k].description.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;') + '">' + U.paths['ABC'[i]].upgrades[k].name + '</span><br>⛁' + upCost(u, i)) +
+        (k >= maxTier ? 'MAXED' : lk ? 'LOCKED' : '<span title="' + U.paths[path].upgrades[k].description.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;') + '">' + U.paths[path].upgrades[k].name + '</span><br>⛁' + upCost(u, i)) +
         '</div>';
     }
   h += '<div class="ub" data-a="s">SELL<br>⛁' + Math.floor(u.spent * 0.6) + '</div>';
@@ -158,17 +161,15 @@ function buy(u, i) {
   }
   S.supply -= cost;
   u.spent += cost;
-  if (i === 2) u.pc = k + 1;
-  else if (i) u.pb++;
-  else u.pa++;
+  u[pathKey(i)] = k + 1;
   u.max =
     TYPES[u.t].hp *
     (1 +
       (u.t === 'sand' ? modeBalance().sandUpgradeHpBonus : BALANCE.combat.towerUpgradeHpBonus) *
-        (u.pa + u.pb + (u.pc | 0)));
+        (u.pa + u.pb + (u.pc | 0) + (u.pd | 0)));
   u.hp = u.max;
   u.punch = 1;
-  txt(cx_(S.pick.c), cy_(S.pick.r) - CS * 0.4, UPGRADE_REGISTRY.towers[u.t].paths['ABC'[i]].upgrades[k].name, PAL.gold, 0.9);
+  txt(cx_(S.pick.c), cy_(S.pick.r) - CS * 0.4, UPGRADE_REGISTRY.towers[u.t].paths[UPGRADE_PATHS[i]].upgrades[k].name, PAL.gold, 0.9);
   tone(450 + (u.pa + u.pb) * 110, 0.18, 'triangle', 0.15, 1.5);
   boom(cx_(S.pick.c), cy_(S.pick.r), 6);
   drawUp();
