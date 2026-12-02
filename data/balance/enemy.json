@@ -6,5 +6,35 @@
   "attackInterval": 0.5,
   "tankVsWallMultiplier": 2,
   "ionSlowBase": 1.5,
-  "ionSlowPerPathBTier": 0.5
+  "ionSlowPerPathBTier": 0.5,
+  "armorRoll": {
+    "chanceByWave": [
+      {
+        "wave": 1,
+        "chance": 0
+      },
+      {
+        "wave": 50,
+        "chance": 0.07
+      },
+      {
+        "wave": 100,
+        "chance": 0.32
+      }
+    ],
+    "maximumByWave": [
+      {
+        "wave": 1,
+        "amount": 0
+      },
+      {
+        "wave": 50,
+        "amount": 12
+      },
+      {
+        "wave": 100,
+        "amount": 47
+      }
+    ]
+  }
 }
