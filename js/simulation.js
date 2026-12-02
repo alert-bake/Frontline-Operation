@@ -1,4 +1,51 @@
 // Simulation and tower behaviour. Loaded in order by index.html.
+// Resolve one Rifle projectile, including its optional fragments and ricochets.
+function rifleProjectileHit(target, damage, tower, range, options = {}) {
+  if (!target || target.hp <= 0) return;
+  const upgrades = pcx(tower);
+  const fragmentChance = upgrades.fragmentChance || 0;
+  const fragments = upgrades.fragmentCount || 0;
+  const fragmenting = !upgrades.replaceFragmentation && fragments > 0 && Math.random() < fragmentChance;
+  const count = fragmenting ? fragments : 1;
+  const fragmentDamage = fragmenting ? damage * (upgrades.fragmentDamage || 1 / fragments) : damage;
+  const sharedCrit = !!upgrades.crit && Math.random() < upgrades.crit;
+  const hitSet = new Set([target]);
+  const applyHit = (enemy, amount, bounced) => {
+    if (!enemy || enemy.hp <= 0) return;
+    hurt(enemy, amount, tower, { forceCrit: sharedCrit });
+    if (bounced && upgrades.ricochetVulnerability) {
+      enemy.ricochetVulnMultiplier = upgrades.ricochetVulnerability;
+      enemy.ricochetVulnTime = BALANCE.enemy.ricochetVulnerabilityDuration;
+    }
+  };
+  for (let fragment = 0; fragment < count; fragment++) {
+    let current = target;
+    let amount = fragmentDamage;
+    applyHit(current, amount, false);
+    for (let bounce = 0; bounce < (upgrades.bounces || 0); bounce++) {
+      let next = null;
+      let best = Infinity;
+      for (const enemy of S.enemies) {
+        if (enemy.hp <= 0 || hitSet.has(enemy) || enemy.y < -0.3) continue;
+        const distance = (enemy.c - current.c) ** 2 + (enemy.y - current.y) ** 2;
+        if (distance <= range * range && distance < best) {
+          best = distance;
+          next = enemy;
+        }
+      }
+      if (!next) break;
+      hitSet.add(next);
+      fx.push({
+        x: cx_(current.c), y: cy_(current.y),
+        x2: cx_(next.c), y2: cy_(next.y),
+        life: 0.08, max: 0.08, kind: 3, col: '#fff2a0'
+      });
+      current = next;
+      applyHit(current, amount, true);
+    }
+  }
+}
+
 // Advance one simulation step. dt is seconds and is capped by the browser loop upstream.
 function update(dt) {
   if (wikiOn) return;
@@ -339,18 +386,23 @@ function update(dt) {
           shake = Math.max(shake, 3);
           noise(0.12, 0.25, 2500);
         }
-        fx.push({
-          x: cx_(c),
-          y: cy_(r),
-          x2: cx_(tg.c) + tg.jx * CS + (mg ? (Math.random() - 0.5) * CS * 0.3 : 0),
-          y2: cy_(tg.y),
-          life: 0.08,
-          max: 0.08,
-          kind: 3,
-          col: mg ? '#e0ccff' : '#bff6ff',
-        });
+        const projectileCount = u.t === 'rifle' ? 1 + (px_.projectileBonus || 0) : 1;
+        const shotDamage = dmg + (px_.flatDamage || 0) + (tg.t === 'boss' ? (px_.bossDamage || 0) : 0);
+        for (let projectile = 0; projectile < projectileCount; projectile++) {
+          fx.push({
+            x: cx_(c),
+            y: cy_(r),
+            x2: cx_(tg.c) + tg.jx * CS + (mg ? (Math.random() - 0.5) * CS * 0.3 : 0),
+            y2: cy_(tg.y),
+            life: 0.08,
+            max: 0.08,
+            kind: 3,
+            col: mg ? '#e0ccff' : '#bff6ff',
+          });
+          if (u.t === 'rifle') rifleProjectileHit(tg, shotDamage, u, rg);
+          else hurt(tg, shotDamage, u);
+        }
         u.punch = mg ? 0.15 : 0.3;
-        hurt(tg, dmg, u);
         if (px_.multi) {
           let n = px_.multi;
           for (const e of S.enemies) {
@@ -358,14 +410,8 @@ function update(dt) {
             if (e !== tg && e.hp > 0 && e.y > -0.3 && (e.c - c) ** 2 + (e.y - r) ** 2 <= rg * rg) {
               n--;
               fx.push({
-                x: cx_(c),
-                y: cy_(r),
-                x2: cx_(e.c),
-                y2: cy_(e.y),
-                life: 0.08,
-                max: 0.08,
-                kind: 3,
-                col: '#ffd0f0',
+                x: cx_(c), y: cy_(r), x2: cx_(e.c), y2: cy_(e.y),
+                life: 0.08, max: 0.08, kind: 3, col: '#ffd0f0'
               });
               hurt(e, dmg, u);
             }
@@ -376,22 +422,14 @@ function update(dt) {
           for (const e of S.enemies) {
             if (n <= 0) break;
             if (
-              e !== tg &&
-              e.hp > 0 &&
-              e.y > -0.3 &&
+              e !== tg && e.hp > 0 && e.y > -0.3 &&
               Math.abs(e.c - tg.c) < 0.6 &&
               (e.c - c) ** 2 + (e.y - r) ** 2 <= rg * rg
             ) {
               n--;
               fx.push({
-                x: cx_(tg.c),
-                y: cy_(tg.y),
-                x2: cx_(e.c),
-                y2: cy_(e.y),
-                life: 0.08,
-                max: 0.08,
-                kind: 3,
-                col: '#fff2a0',
+                x: cx_(tg.c), y: cy_(tg.y), x2: cx_(e.c), y2: cy_(e.y),
+                life: 0.08, max: 0.08, kind: 3, col: '#fff2a0'
               });
               hurt(e, dmg * 0.7, u);
             }
@@ -399,10 +437,7 @@ function update(dt) {
         }
         tone(
           mg ? 700 + Math.random() * 100 : 1100 + Math.random() * 200,
-          0.03,
-          'square',
-          mg ? 0.025 : 0.04,
-          0.4
+          0.03, 'square', mg ? 0.025 : 0.04, 0.4
         );
       } else {
         const ty = tg.y + tg.spd * 0.7;
