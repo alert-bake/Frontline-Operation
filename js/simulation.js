@@ -295,9 +295,10 @@ function update(dt) {
                   Math.min(BALANCE.economy.depotInterestCap, S.supply * (pcx(u).int || 0))) *
                 10
             ) / 10;
-          S.supply += g * DEBUG_CHEATS.supply;
+          const payout = g * DEBUG_CHEATS.supply;
+          S.supply += payout;
           u.punch = 0.5;
-          txt(cx_(c), cy_(r) - CS * 0.3, '+' + g, PAL.gold, 0.7);
+          txt(cx_(c), cy_(r) - CS * 0.3, '+' + payout, PAL.gold, 0.7);
           for (const [dc, dr] of BALANCE.behavior.tower.depot.adjacentOffsets) {
             const n = S.cells[r + dr] && S.cells[r + dr][c + dc];
             if (n && n.hp < n.max) {
@@ -378,10 +379,10 @@ function update(dt) {
           u.bq--;
           u.cd =
             u.bq > 0
-              ? BALANCE.behavior.tower.burst.shotInterval
+              ? BALANCE.behavior.tower.burst.shotInterval / DEBUG_CHEATS.attackSpeed
               : ncd * BALANCE.behavior.tower.burst.endCooldownMultiplier;
         } else u.cd = ncd;
-        if (px_.free && Math.random() < px_.free) u.cd = BALANCE.behavior.tower.freeReloadCooldown;
+        if (px_.free && Math.random() < px_.free) u.cd = BALANCE.behavior.tower.freeReloadCooldown / DEBUG_CHEATS.attackSpeed;
       }
       u.aim = Math.atan2(cy_(tg.y) - cy_(r), cx_(tg.c) - cx_(c));
       const dmg =
