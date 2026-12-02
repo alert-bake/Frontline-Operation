@@ -51,7 +51,7 @@ function rifleProjectileHit(target, damage, tower, range, options = {}) {
         enemy.y > target.y &&
         enemy.y > -0.3 &&
         enemy !== target &&
-        (enemy.c - c) ** 2 + (enemy.y - r) ** 2 <= range * range
+        (enemy.c - target.c) ** 2 + (enemy.y - target.y) ** 2 <= range * range
       )
       .sort((a, b) => (a.y - target.y) - (b.y - target.y))
       .slice(0, upgrades.splitBullets);
