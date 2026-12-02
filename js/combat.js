@@ -30,7 +30,7 @@ function hurt(e, d, u, hitMeta = null) {
       e.bd = d * x.burn;
     }
     if (x.vuln) e.vuln = x.vuln;
-    if (x.bounty && e.hp - d <= 0) S.supply += x.bounty;
+    if (x.bounty && e.hp - d <= 0) S.supply += x.bounty * DEBUG_CHEATS.supply;
   }
   if (isRifle && x.armorShatterHits) {
     e.armorShatterCounter = (e.armorShatterCounter || 0) + 1;
