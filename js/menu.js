@@ -142,6 +142,9 @@ function menuView(v) {
           cheatSlider('range', 'Global tower range', 0.25, 4, 0.05) +
           cheatSlider('enemyHealth', 'Enemy health', 0.1, 10, 0.1) +
           cheatSlider('enemySpeed', 'Enemy movement speed', 0.1, 5, 0.1) +
+          cheatSlider('enemyArmor', 'Enemy armor', 0, 5, 0.1) +
+          cheatSlider('enemyCount', 'Enemies per wave', 0.1, 3, 0.1) +
+          cheatSlider('hqDamage', 'Enemy HQ damage', 0.1, 5, 0.1) +
           cheatSlider('supply', 'Supply gain', 0, 10, 0.1) + '</div>';
       } else if (debugTab === 'diagnostics') {
         debugBody = '<div class="debug-tool"><b>FAKE LOADING SCREEN</b><small>Load fake objects at a controlled rate to test progress UI and frame pacing.</small>' +
@@ -283,6 +286,9 @@ $('menu').addEventListener('input', (e) => {
     } else if (S && previous > 0 && cheat === 'enemySpeed') {
       const ratio = DEBUG_CHEATS.enemySpeed / previous;
       for (const enemy of S.enemies) enemy.spd *= ratio;
+    } else if (S && previous > 0 && cheat === 'enemyArmor') {
+      const ratio = DEBUG_CHEATS.enemyArmor / previous;
+      for (const enemy of S.enemies) enemy.armor *= ratio;
     } else if (S && previous > 0 && cheat === 'damage') {
       const ratio = DEBUG_CHEATS.damage / previous;
       for (const enemy of S.enemies) if (enemy.burn > 0 && enemy.bd > 0) enemy.bd *= ratio;
