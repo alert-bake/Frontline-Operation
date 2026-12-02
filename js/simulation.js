@@ -74,6 +74,26 @@ function rifleProjectileHit(target, damage, tower, range, options = {}) {
 }
 
 // Advance one simulation step. dt is seconds and is capped by the browser loop upstream.
+function rifleSupport(c, r, tower, tier) {
+  let advanced = tower.t === 'rifle' && !!pcx(tower).advancedTargeting;
+  let rangeMultiplier = 1;
+  for (let row = 0; row < ROWS; row++) {
+    for (let col = 0; col < COLS; col++) {
+      const source = S.cells[row][col];
+      if (!source || source === tower || source.t !== 'rifle') continue;
+      const effects = pcx(source);
+      if (!effects.advancedTargetingAura) continue;
+      const sourceRange = TYPES.rifle.range + (effects.rangeBonus || 0);
+      const dx = col - c, dy = row - r;
+      if (dx * dx + dy * dy > sourceRange * sourceRange) continue;
+      if (tower.t === 'rifle') advanced = true;
+      if (tier <= 4 && effects.nearbyRangeBonus)
+        rangeMultiplier = Math.max(rangeMultiplier, 1 + effects.nearbyRangeBonus);
+    }
+  }
+  return { advanced, rangeMultiplier };
+}
+
 function update(dt) {
   if (wikiOn) return;
   if (bannerT > 0 && (bannerT -= dt) <= 0) hideBanner();
@@ -112,7 +132,7 @@ function update(dt) {
     }
     return;
   }
-  S.supply += dt * BALANCE.economy.passiveSupplyPerSecondPerOpenRow * (ROWS - S.frontier);
+  S.supply += dt * BALANCE.economy.passiveSupplyPerSecondPerOpenRow * (ROWS - S.frontier) * DEBUG_CHEATS.supply;
 
   if (S.breakT > 0) {
     S.breakT -= dt;
@@ -294,10 +314,13 @@ function update(dt) {
       if (u.cd > 0) continue;
       let tg = null,
         bestY = -99,
-        bestDistance = -1;
+        bestDistance = -1,
+        bestThreat = Infinity,
+        bestBlocked = true;
       const px_ = pcx(u),
-        rg = T.range + (px_.rangeBonus || 0) + (px_.rng || 0),
         towerTier = Math.max(u.pa | 0, u.pb | 0, u.pc | 0, u.pd | 0),
+        support = rifleSupport(c, r, u, towerTier),
+        rg = (T.range + (px_.rangeBonus || 0) + (px_.rng || 0)) * DEBUG_CHEATS.range * support.rangeMultiplier,
         cloakRange = px_.fullCloakDetection
           ? 1
           : towerTier <= 2
@@ -314,7 +337,13 @@ function update(dt) {
         if (distanceSquared <= detectionRange(e) ** 2) {
           const mode = u.targetMode || (u.t === 'sniper' ? 'strongest' : 'basic');
           let better = false;
-          if (mode === 'farthest') better = distanceSquared > bestDistance;
+          if (support.advanced) {
+            const nextRow = Math.floor(e.y) + 1;
+            const blocked = nextRow >= 0 && nextRow < ROWS && !!S.cells[nextRow][e.c];
+            const eta = (ROWS - e.y) / Math.max(0.001, e.spd);
+            better = !tg || (bestBlocked && !blocked) || (bestBlocked === blocked && eta < bestThreat);
+            if (better) { bestBlocked = blocked; bestThreat = eta; }
+          } else if (mode === 'farthest') better = distanceSquared > bestDistance;
           else if (mode === 'closest') better = bestDistance < 0 || distanceSquared < bestDistance;
           else if (mode === 'strongest') better = !tg || e.hp > bestY;
           else if (mode === 'weakest') better = !tg || e.hp < bestY;
@@ -332,7 +361,7 @@ function update(dt) {
         continue;
       }
       {
-        const ncd = T.rate / (1 + (px_.fireRateBonus || 0)) / (px_.rate || 1);
+        const ncd = T.rate / (1 + (px_.fireRateBonus || 0)) / (px_.rate || 1) / DEBUG_CHEATS.attackSpeed;
         if (px_.burst) {
           if (!(u.bq > 0)) u.bq = px_.burst;
           u.bq--;
@@ -348,7 +377,7 @@ function update(dt) {
         T.dmg *
         (1 + (px_.damageBonus || 0)) *
         (px_.finalDamageMultiplier || 1) *
-        (px_.dmg || 1);
+        (px_.dmg || 1) * DEBUG_CHEATS.damage;
       if (u.t === 'flame') {
         u.punch = 0.2;
         for (const e of S.enemies)
@@ -574,7 +603,7 @@ function update(dt) {
           e.burnCloakPending = false;
         }
       }
-      hurt(e, e.bd * elapsed);
+      hurt(e, e.bd * elapsed, null, { damageOverTime: true });
     }
   }
   if (SB.on) {
