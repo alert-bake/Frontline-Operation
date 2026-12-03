@@ -7,6 +7,9 @@ let running = false,
   fps = 0,
   fpsFrames = 0,
   fpsStamp = 0;
+let domUnderlay = null,
+  domUnderlayCols = 0;
+const domUnderlayCells = [];
 // Browser animation loop: update gameplay with a capped delta, then render the latest state.
 function loop(t) {
   if (!running) {
@@ -88,9 +91,7 @@ function cellAt(e) {
 }
 
 // Invisible, accessible DOM cells mirror the canvas board when Tiny Fish Compatibility is enabled.
-const domUnderlay = $('dom-underlay');
-let domUnderlayCols = 0;
-const domUnderlayCells = [];
+domUnderlay = $('dom-underlay');
 function syncDomUnderlayLayout() {
   if (!domUnderlay) return;
   if (domUnderlayCols !== COLS || domUnderlayCells.length !== ROWS * COLS) {
