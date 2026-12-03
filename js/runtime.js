@@ -24,6 +24,7 @@ function loop(t) {
   }
   if (!inMenu) update(dt * spd);
   render();
+  syncDomUnderlayState();
 }
 const startLoop = () => {
     if (raf) return;
@@ -85,20 +86,96 @@ $('controls').addEventListener('click', (e) => {
 function cellAt(e) {
   return { c: Math.floor((e.clientX - OX) / CS), r: Math.floor((e.clientY - OY) / CS) };
 }
+
+// Invisible, accessible DOM cells mirror the canvas board when Tiny Fish Compatibility is enabled.
+const domUnderlay = $('dom-underlay');
+let domUnderlayCols = 0;
+const domUnderlayCells = [];
+function syncDomUnderlayLayout() {
+  if (!domUnderlay) return;
+  if (domUnderlayCols !== COLS || domUnderlayCells.length !== ROWS * COLS) {
+    domUnderlay.replaceChildren();
+    domUnderlayCells.length = 0;
+    domUnderlayCols = COLS;
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = 'dom-underlay-cell';
+        cell.id = 'fo-cell-' + r + '-' + c;
+        cell.dataset.row = String(r);
+        cell.dataset.column = String(c);
+        cell.tabIndex = -1;
+        cell.addEventListener('click', (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          activateBoardCell(c, r);
+        });
+        domUnderlay.append(cell);
+        domUnderlayCells.push(cell);
+      }
+    }
+  }
+  domUnderlay.style.left = OX + 'px';
+  domUnderlay.style.top = OY + 'px';
+  domUnderlay.style.width = COLS * CS + 'px';
+  domUnderlay.style.height = ROWS * CS + 'px';
+  for (const cell of domUnderlayCells) {
+    const c = Number(cell.dataset.column);
+    const r = Number(cell.dataset.row);
+    cell.style.left = c * CS + 'px';
+    cell.style.top = r * CS + 'px';
+    cell.style.width = CS + 'px';
+    cell.style.height = CS + 'px';
+  }
+  syncDomUnderlayState();
+}
+function syncDomUnderlayState() {
+  if (!domUnderlay) return;
+  const enabled = !!sets.tinyFishCompatibility && !inMenu && $('wiki').style.display !== 'block';
+  domUnderlay.hidden = !enabled;
+  domUnderlay.setAttribute('aria-hidden', String(!enabled));
+  if (!enabled || !S) return;
+  for (const cell of domUnderlayCells) {
+    const r = Number(cell.dataset.row);
+    const c = Number(cell.dataset.column);
+    const tower = S.cells[r] && S.cells[r][c];
+    const selected = !!(S.pick && S.pick.r === r && S.pick.c === c);
+    const state = tower ? 'occupied' : 'empty';
+    const type = tower ? tower.t : '';
+    const label = 'Grid cell row ' + (r + 1) + ', column ' + (c + 1) + ': ' +
+      (tower ? 'occupied by ' + (NAMES[type] || type) : r < S.frontier ? 'hostile territory, unavailable for placement' : 'empty build cell') +
+      (selected ? ', selected' : '');
+    const signature = state + '|' + type + '|' + selected + '|' + (r < S.frontier) + '|' + !!S.over;
+    if (cell.dataset.signature !== signature) {
+      cell.dataset.signature = signature;
+      cell.dataset.state = state;
+      cell.dataset.occupied = String(!!tower);
+      cell.dataset.tower = type;
+      cell.dataset.placeable = String(!!tower || (r >= S.frontier && !S.over));
+      cell.setAttribute('aria-label', label);
+      cell.setAttribute('aria-pressed', String(selected));
+    }
+  }
+}
+function activateBoardCell(c, r) {
+  if (!S || inMenu || c < 0 || c >= COLS || r < 0 || r >= ROWS) return;
+  if (SB.on && SB.lane && c >= 0 && c < COLS && r < S.frontier) {
+    S.cur = { c, r };
+    spawn(SB.sel, c, r + 0.5);
+    tone(300, 0.08, 'square', 0.05, 1);
+  } else {
+    S.cur = { c, r };
+    place(c, r);
+  }
+  syncDomUnderlayState();
+}
 cv.addEventListener(
   'pointerdown',
   (e) => {
     e.preventDefault();
     const p = cellAt(e);
-    if (SB.on && SB.lane && p.c >= 0 && p.c < COLS && p.r >= 0 && p.r < S.frontier) {
-      spawn(SB.sel, p.c, p.r + 0.5);
-      tone(300, 0.08, 'square', 0.05, 1);
-      return;
-    }
-    if (p.c >= 0 && p.c < COLS && p.r >= 0 && p.r < ROWS) {
-      S.cur = p;
-      place(p.c, p.r);
-    }
+    activateBoardCell(p.c, p.r);
   },
   { passive: false }
 );
@@ -210,4 +287,5 @@ resize();
 reset();
 menuView('main');
 render();
+syncDomUnderlayState();
 startLoop();
