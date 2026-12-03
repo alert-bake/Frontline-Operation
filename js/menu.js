@@ -187,6 +187,7 @@ function menuView(v) {
       body = toggle('keyHints', 'Keyboard hints', 'Show desktop shortcut reminders') +
         toggle('showFPS', 'Performance counter', 'Display approximate frames per second') +
         toggle('debugTools', 'Debug Tools', 'Enables debug tab with certain shenanigans') +
+        toggle('tinyFishCompatibility', 'Tiny Fish Compatibility', 'Adds invisible HTML DOM underlays beneath the canvas for browser automation.') +
         '<p class="snote">The HUD and tower controls remain visible during gameplay.</p>';
     } else {
       body = toggle('keyHints', 'Keyboard hints', 'Show desktop shortcut reminders') +
@@ -261,6 +262,7 @@ $('menu').addEventListener('click', (e) => {
     else if (k === 'startSpeed') sets.startSpeed = sets.startSpeed === 1 ? 2 : sets.startSpeed === 2 ? 3 : 1;
     else sets[k] = sets[k] ? 0 : 1;
     mset();
+    if (k === 'tinyFishCompatibility' && typeof syncDomUnderlayState === 'function') syncDomUnderlayState();
     if (k === 'autoDeselect') { uiCache = ''; updUI(); }
     applySettings();
     if (k === 'inputMode') setUI(sets.inputMode === 'touch' || (sets.inputMode === 'auto' && ('ontouchstart' in window || navigator.maxTouchPoints > 0 || matchMedia('(pointer:coarse)').matches)));
