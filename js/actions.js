@@ -7,8 +7,15 @@ function unlocked(t) {
 // Create an enemy using the current wave and mode scaling; optional coordinates support sandbox spawns.
 // Handle both placement and selecting an occupied cell for upgrades.
 function place(c, r) {
-  if (S.over || !S.sel) return;
-  if (r < S.frontier || r >= ROWS || c < 0 || c >= COLS) return;
+  if (S.over || r < 0 || r >= ROWS || c < 0 || c >= COLS) return;
+  const u = S.cells[r][c];
+  if (u) {
+    S.pick = { c, r };
+    drawUp();
+    tone(600, 0.05, 'square', 0.06);
+    return;
+  }
+  if (!S.sel || r < S.frontier) return;
   const x = cx_(c),
     y = cy_(r);
   if (S.sel === 'air') {
@@ -26,14 +33,7 @@ function place(c, r) {
     deny(x, y, 'LOCKED');
     return;
   }
-  const T = TYPES[S.sel],
-    u = S.cells[r][c];
-  if (u) {
-    S.pick = { c, r };
-    drawUp();
-    tone(600, 0.05, 'square', 0.06);
-    return;
-  }
+  const T = TYPES[S.sel];
   if (S.supply < T.cost) {
     deny(x, y, 'NEED ' + T.cost);
     return;
