@@ -182,5 +182,5 @@ body.high-contrast .tower-btn,body.high-contrast #selected-tower-info{border-wid
 /* Invisible HTML controls that mirror the canvas board for browser automation. */
 #dom-underlay{position:fixed;z-index:1;pointer-events:none;overflow:hidden}
 #dom-underlay[hidden]{display:none}
-.dom-underlay-cell{position:absolute;box-sizing:border-box;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:transparent;opacity:0;pointer-events:auto;touch-action:none;appearance:none;-webkit-appearance:none}
+.dom-underlay-cell{position:absolute;box-sizing:border-box;margin:0;padding:0;border:0;border-radius:0;background:rgba(255,255,255,.001);color:transparent;opacity:.01;pointer-events:auto;touch-action:none;appearance:none;-webkit-appearance:none}
 .dom-underlay-cell:focus{outline:none}
