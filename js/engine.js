@@ -37,6 +37,7 @@ const SET_DEF = {
   showFPS: 0,
   rtx: 0,
   debugTools: 0,
+  tinyFishCompatibility: 0,
   forceLegacySkins: 0,
 };
 const sets = Object.assign({}, SET_DEF);
@@ -251,6 +252,7 @@ function resize() {
   g.addColorStop(1, 'rgba(0,0,0,.6)');
   vx.fillStyle = g;
   vx.fillRect(0, 0, vgc.width, vgc.height);
+  if (typeof syncDomUnderlayLayout === 'function') syncDomUnderlayLayout();
 }
 const cx_ = (c) => OX + (c + 0.5) * CS,
   cy_ = (r) => OY + (r + 0.5) * CS;
