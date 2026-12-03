@@ -259,7 +259,7 @@ The D path develops the Rifle into a close-range shotgun, trading accuracy and r
 - Replaces D2's fragmentation behavior with 5 bullets fired simultaneously.
 - -12% damage
 - +4 projectiles
-- -50% accuracy
+- -30% accuracy
 - -10% range
 - **Shotgun flash:** A very short-range muzzle flash attack that hits nearby enemies and applies Burn.
 - Burn lasts 2.5 seconds and deals 5 total damage.
@@ -275,7 +275,7 @@ The D path develops the Rifle into a close-range shotgun, trading accuracy and r
 **Effects:**
 - +100% attack speed
 - +3 projectiles
-- -20% accuracy
+- -15% accuracy
 
 **Status:** Defined
 
@@ -294,12 +294,23 @@ The D path develops the Rifle into a close-range shotgun, trading accuracy and r
 
 **Status:** Defined
 
+### Shotgun accuracy calculation
+
+Accuracy modifiers are additive and the raw accuracy stat is not clamped. Only the accuracy value used by the firing calculation is clamped to 0–100%. This means values above 100% remain visible in the raw stat but behave as 100% accuracy when firing; values below 0% behave as 0%.
+
+With the D path alone, the raw accuracy values are:
+- D1 Better Platform: 105% (effective firing accuracy: 100%)
+- D2 Fragmentations: 105% (effective firing accuracy: 100%)
+- D3 Buckshot: 75%
+- D4 Double Barrel: 60%
+- D5 AA-88: 70%
+
 ## Path D
 
 | Tier | Upgrade | Description | Effects | Status |
 |---|---|---|---|---|
 | D:1 | Better Platform | Clunkier Internals make it more stable but slower | +5% accuracy; -5% fire rate | Defined |
 | D:2 | Fragmentations | Why is our munitions unstable | 10% base chance to fragment into 3 projectiles dealing 33% damage each; -5% fire rate. Replaced entirely by D3. | Defined |
-| D:3 | Buckshot | Some kind of Buckshot Roulette | Replaces fragmentation with 5 simultaneous bullets; -12% damage; +4 projectiles; -50% accuracy; -10% range; short-range shotgun flash applies Burn (2.5 seconds, 5 total damage) and removes Cloaked after 1.5 seconds or immediately if Burn is removed. | Defined |
-| D:4 | Double Barrel | Ah yes the nifty double barrel shotgun | +100% attack speed; +3 projectiles; -20% accuracy | Defined |
+| D:3 | Buckshot | Some kind of Buckshot Roulette | Replaces fragmentation with 5 simultaneous bullets; -12% damage; +4 projectiles; -30% accuracy; -10% range; short-range shotgun flash applies Burn (2.5 seconds, 5 total damage) and removes Cloaked after 1.5 seconds or immediately if Burn is removed. | Defined |
+| D:4 | Double Barrel | Ah yes the nifty double barrel shotgun | +100% attack speed; +3 projectiles; -15% accuracy | Defined |
 | D:5 | AA-88 | <INITIATIVE>DESTROY ALL ENEMIES<INITIATIVE/> | +50% attack speed; +130% damage; +3 projectiles; +10% accuracy; +50% range; +3 damage; +20 percentage points armor piercing | Defined |
