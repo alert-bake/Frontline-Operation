@@ -274,7 +274,7 @@
               "modifiers": {
                 "damageBonus": -0.12,
                 "projectileBonus": 4,
-                "accuracyBonus": -0.5,
+                "accuracyBonus": -0.3,
                 "rangeBonus": -0.1
               }
             },
@@ -288,7 +288,7 @@
               "modifiers": {
                 "fireRateBonus": 1,
                 "projectileBonus": 3,
-                "accuracyBonus": -0.2
+                "accuracyBonus": -0.15
               }
             },
             {
